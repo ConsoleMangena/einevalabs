@@ -157,6 +157,7 @@
             </div>
               <p class="project-desc">A complete framework combining Tauri's cross-platform performance with native Solana integration and AI capabilities to run complex, secure surveying workflows.</p>
               <a href="{{ route('projects.sitesurveyor') }}" class="project-link">Explore SiteSurveyor &rarr;</a>
+              <a href="https://sitesurveyor.tech" class="project-link" target="_blank" rel="noopener">Visit sitesurveyor.tech &#8599;</a>
             </div>
           </div>
         </div>
