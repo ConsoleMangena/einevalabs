@@ -129,13 +129,11 @@
         </p>
       </div>
 
-    <div class="campus-viewer" id="campus-viewer">
-      <div class="campus-viewer__stage" id="campus-stage">
-        <div class="campus-viewer__loading" id="campus-loading">Loading campus model…<span id="campus-progress"></span></div>
-      </div>
-      <div class="campus-viewer__bar">
-        <strong>Campus.glb — live 3D preview</strong>
-        <span>Auto-rotating · drag to orbit · scroll to zoom</span>
+    <div class="video-embed">
+      <div style="position:relative; width:100%; height:0px; padding-bottom:56.250%"><iframe allow="fullscreen" allowfullscreen height="100%" src="https://streamable.com/e/zxbzhi?" width="100%" style="border:none; width:100%; height:100%; position:absolute; left:0px; top:0px; overflow:hidden;"></iframe></div>
+      <div class="video-embed__bar">
+        <strong>Showreel — Immersive CGI &amp; Film</strong>
+        <span>Animation, CGI, VR/AR and films by EINEVA Labs</span>
       </div>
     </div>
 
@@ -326,19 +324,4 @@
       Not sure which capability fits? <a href="{{ route('contact') }}">Tell us the problem</a> and we
       will tell you which parts of the lab it needs.
     </p>
-@endsection
-
-@section('scripts')
-  <script>
-    window.CAMPUS_MODEL_URL = "{{ asset('assets/models/Campus.glb') }}";
-  </script>
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "{{ asset('assets/vendor/three/three.module.js') }}",
-        "three/addons/": "{{ asset('assets/vendor/three/addons/') }}/"
-      }
-    }
-  </script>
-  <script type="module" src="{{ asset('assets/campus-viewer.js') }}"></script>
 @endsection
