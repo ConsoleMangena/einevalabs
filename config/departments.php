@@ -16,12 +16,6 @@
 
 return [
 
-    'cyber' => [
-        'slug' => 'cyber',
-        'label' => 'Cybersecurity',
-        'blurb' => 'Offensive and defensive security',
-    ],
-
     'software' => [
         'slug' => 'software',
         'label' => 'Software Engineering',
@@ -30,8 +24,14 @@ return [
 
     'three_d' => [
         'slug' => 'three_d',
-        'label' => 'Creative Technology',
-        'blurb' => 'Animation, motion design and frontend development',
+        'label' => 'Immersive CGI & Film',
+        'blurb' => 'CGI/VFX, VR/AR, 3D & 2D animation and film',
+    ],
+
+    'cyber' => [
+        'slug' => 'cyber',
+        'label' => 'Cybersecurity',
+        'blurb' => 'Offensive and defensive security',
     ],
 
 ];

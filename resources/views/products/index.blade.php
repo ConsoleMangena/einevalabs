@@ -2,6 +2,7 @@
 
 @section('title', 'EINEVA Marketplace - EINEVA Labs')
 @section('description', 'Hardened workstations, secured handsets, lab prototyping hardware, and apparel for security engineers, software developers, and creators.')
+@section('og_image', asset('assets/images/og/og-store.png'))
 
 @section('content')
 <style>

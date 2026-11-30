@@ -20,6 +20,7 @@ Route::get('/privacy', [PageController::class, 'privacy'])->name('privacy');
 Route::get('/ethics', [PageController::class, 'ethics'])->name('ethics');
 
 Route::get('/projects/sitesurveyor', [PageController::class, 'sitesurveyor'])->name('projects.sitesurveyor');
+Route::get('/sitemap.xml', [PageController::class, 'sitemap'])->name('sitemap');
 
 Route::post('/newsletter/subscribe', [NewsletterController::class, 'subscribe'])
     ->middleware('throttle:newsletter')

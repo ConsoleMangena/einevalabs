@@ -6,6 +6,7 @@
 @section('og_url', 'https://eineva.co.zw/services')
 @section('og_title', 'Capabilities - Software Engineering, Immersive CGI & Film, Cybersecurity - EINEVA Labs')
 @section('og_description', 'Custom software and product engineering, immersive CGI & film — CGI/VFX, 3D & 2D animation, films, VR/AR — plus authorised offensive and defensive security. All from one lab, with no handovers between specialists.')
+@section('og_image', asset('assets/images/og/og-services.png'))
 
 @section('content')
     <div class="logo">
@@ -13,6 +14,12 @@
     </div>
     <h1 class="page-title">Capabilities</h1>
     <p class="page-sub">Software engineering, immersive CGI &amp; film — CGI/VFX, 3D &amp; 2D animation, films, VR/AR — and cybersecurity, delivered with authorisation and care</p>
+
+    <nav class="dept-nav" aria-label="Capabilities">
+      <a href="#dept-software">Software Engineering</a>
+      <a href="#dept-3d">Immersive CGI &amp; Film</a>
+      <a href="#dept-cyber">Cybersecurity</a>
+    </nav>
 
     <div class="mv-section" style="margin-bottom: var(--section-gap);">
       <div class="row g-4">
@@ -61,6 +68,7 @@
       <div style="background: var(--color-bg-sunken); border: 1px solid var(--color-border); border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 2.5rem;">
         <div class="dept-heading" style="margin-bottom: 1rem;">
           <h2 style="margin: 0;">Software Engineering</h2>
+          <a href="{{ route('contact', ['subject' => 'Software Engineering enquiry', 'dept' => 'software']) }}" class="btn btn-primary dept-cta">Request a quote</a>
         </div>
         <p style="color: var(--color-text-dim); margin-bottom: 0; font-size: 1.05rem;">
           Applications, APIs and products, from the first prototype through handover and
@@ -120,6 +128,7 @@
       <div style="background: var(--color-bg-sunken); border: 1px solid var(--color-border); border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 2.5rem;">
         <div class="dept-heading" style="margin-bottom: 1rem;">
           <h2 style="margin: 0;">Immersive CGI &amp; Film</h2>
+          <a href="{{ route('contact', ['subject' => 'Immersive CGI & Film enquiry', 'dept' => 'three_d']) }}" class="btn btn-primary dept-cta">Request a quote</a>
         </div>
         <p style="color: var(--color-text-dim); margin-bottom: 0; font-size: 1.05rem;">
           CGI and VFX, 3D and 2D animation, films, virtual reality and augmented reality — the
@@ -206,6 +215,7 @@
       <div style="background: var(--color-bg-sunken); border: 1px solid var(--color-border); border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 2.5rem;">
         <div class="dept-heading" style="margin-bottom: 1rem;">
           <h2 style="margin: 0;">Cybersecurity</h2>
+          <a href="{{ route('contact', ['subject' => 'Cybersecurity enquiry', 'dept' => 'cyber']) }}" class="btn btn-primary dept-cta">Request a quote</a>
         </div>
         <p style="color: var(--color-text-dim); margin-bottom: 0; font-size: 1.05rem;">
           Offensive and defensive security, delivered with authorisation and care. Security is two-sided,

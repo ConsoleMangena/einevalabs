@@ -73,13 +73,13 @@
               <select id="contact-department" name="department" style="width: 100%; border: 1px solid rgba(118,118,118,0.35); padding: 0.75rem 1rem; border-radius: 8px; background: transparent; color: inherit; font-family: inherit; font-size: 0.95rem;">
                 <option value="">Not sure / not specified</option>
                 @foreach(config('departments', []) as $department)
-                  <option value="{{ $department['slug'] }}" @selected(old('department') === $department['slug'])>{{ $department['label'] }}: {{ $department['blurb'] }}</option>
+                  <option value="{{ $department['slug'] }}" @selected(old('department', request('dept')) === $department['slug'])>{{ $department['label'] }}: {{ $department['blurb'] }}</option>
                 @endforeach
               </select>
             </div>
             <div class="field">
               <label for="contact-subject">Subject</label>
-              <input type="text" id="contact-subject" name="subject" placeholder="What's it about?">
+              <input type="text" id="contact-subject" name="subject" placeholder="What's it about?" value="{{ old('subject', request('subject')) }}">
             </div>
             <div class="field">
               <label for="contact-message">Message</label>
