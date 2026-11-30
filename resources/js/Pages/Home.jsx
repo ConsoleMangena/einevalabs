@@ -2,7 +2,9 @@ import { Head, Link, useForm } from '@inertiajs/react';
 import App from '@/Layouts/App';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Card } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
 
 const TECH = [
   ['https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rust/rust-original.svg', 'Rust', 'tech-logo--mono'],
@@ -92,55 +94,36 @@ export default function Home() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSONLD) }} />
       </Head>
 
-      <div className="hero-section" style={{ background: 'var(--color-bg-sunken)', border: '1px solid var(--color-border)', borderRadius: 16, padding: '2rem' }}>
-        <div className="row align-items-center g-5">
-          <div className="col-lg-7">
-            <h1 className="glitch-text">Software engineering, immersive CGI &amp; film, and cybersecurity.</h1>
-            <p className="hero-sub">
-              <strong>Technology Research Lab</strong>. We investigate complex systems, build what should exist, and make it all visible. Three disciplines under one roof, because the hard problems need all three.
-            </p>
-            <p className="hero-sub" style={{ fontSize: '0.95rem', marginTop: '1rem' }}>
-              Every engagement is carried out ethically, with written authorisation and an agreed scope.
-            </p>
-          </div>
-          <div className="col-lg-5 text-center text-lg-end">
-            <div className="hero-logo">
-              <img src="/assets/logo/einevalabs.png" alt="EINEVA Labs" width="150" height="150" loading="eager" style={{ maxWidth: '100%', height: 'auto', display: 'inline-block' }} />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Capabilities */}
-      <div className="capabilities-section" style={{ marginBottom: 'var(--section-gap)' }}>
-        <h2 className="section-title">One Lab. No Handovers.</h2>
-        <p style={{ color: 'var(--color-text-dim)', maxWidth: 760, margin: '0 auto 2.5rem', textAlign: 'center', fontSize: '1.05rem' }}>
-          Investigate it, build it, then show it. Most of this work needs more than one discipline, which is the entire reason they sit together instead of in three companies.
+      {/* Landing hero — centered, shadcn landing pattern */}
+      <section className="flex flex-col items-center text-center" style={{ padding: '4.5rem 0 var(--section-gap)' }}>
+        <Badge variant="secondary" className="mb-6 gap-2 px-3 py-1 text-[0.72rem] uppercase tracking-[0.12em]">
+          <span className="size-1.5 rounded-full bg-primary!" aria-hidden="true" />
+          Technology Research Lab
+        </Badge>
+        <h1 className="glitch-text max-w-3xl" style={{ fontSize: 'clamp(2.2rem, 5vw, 3.4rem)' }}>
+          Software engineering, immersive CGI &amp; film, and cybersecurity.
+        </h1>
+        <p className="hero-sub max-w-2xl" style={{ fontSize: '1.1rem', marginTop: '1.5rem' }}>
+          We investigate complex systems, build what should exist, and make it all visible. Three disciplines under one roof, because the hard problems need all three.
         </p>
-        <div className="row g-4">
-          {DEPTS.map((d) => (
-            <div className="col-lg-4" key={d.dept}>
-              <Card className="mv-card h-100 dept-block" data-dept={d.dept} style={{ background: 'var(--color-bg-card)', border: '1px solid var(--color-border)' }}>
-                <div className="mv-icon" aria-hidden="true">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d={d.icon} />
-                  </svg>
-                </div>
-                <p className="mv-label">{d.label}</p>
-                <p>{d.text}</p>
-              </Card>
-            </div>
-          ))}
-        </div>
-        <div style={{ textAlign: 'center', marginTop: '2rem' }}>
-          <Button asChild variant="secondary">
-            <Link href="/services">View all services</Link>
-          </Button>
-        </div>
-      </div>
+        <p className="max-w-xl" style={{ color: 'var(--color-text-dim)', fontSize: '0.95rem', marginTop: '1rem' }}>
+          Every engagement is carried out ethically, with written authorisation and an agreed scope.
+        </p>
+        <img
+          src="/assets/logo/einevalabs.png"
+          alt="EINEVA Labs"
+          width="120"
+          height="120"
+          loading="eager"
+          className="mt-10"
+          style={{ maxWidth: '100%', height: 'auto' }}
+        />
+      </section>
 
-      {/* Technologies Slider */}
-      <div className="tech-slider-container">
+      <Separator className="mb-12" />
+
+      {/* Technologies marquee */}
+      <section className="text-center" style={{ marginBottom: 'var(--section-gap)' }}>
         <h2 className="tech-slider-title">Technologies &amp; Platforms We Work With</h2>
         <div className="tech-slider">
           <div className="tech-slider-track">
@@ -149,65 +132,95 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Featured Projects */}
-      <div className="projects-preview-section" style={{ marginBottom: 'var(--section-gap)' }}>
-        <h2 className="section-title">Innovation &amp; Products</h2>
-        <div className="projects-grid">
-          <div className="row g-4">
-            <div className="col-lg-12">
-              <Card className="project-card h-100">
-                <div className="project-header">
-                  <img src="/assets/images/logos/sitesurveyor.jpeg" alt="SiteSurveyor logo" className="project-logo" width="80" height="80" loading="lazy" />
-                  <div>
-                    <h3 className="project-title">SiteSurveyor</h3>
-                    <p className="project-tagline">Blockchain &amp; AI for Surveying</p>
-                  </div>
-                  <span className="dept-tag" data-dept="software">Software</span>
+      {/* Capabilities — shadcn card grid */}
+      <section className="text-center" style={{ marginBottom: 'var(--section-gap)' }}>
+        <h2 className="section-title">One Lab. No Handovers.</h2>
+        <p className="mx-auto max-w-2xl" style={{ color: 'var(--color-text-dim)', margin: '0 auto 2.5rem', fontSize: '1.05rem' }}>
+          Investigate it, build it, then show it. Most of this work needs more than one discipline, which is the entire reason they sit together instead of in three companies.
+        </p>
+        <div className="grid gap-4 text-left md:grid-cols-3">
+          {DEPTS.map((d) => (
+            <Card key={d.dept} className="dept-block h-full" data-dept={d.dept}>
+              <CardHeader>
+                <div className="mv-icon" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d={d.icon} />
+                  </svg>
                 </div>
-                <p className="project-desc">A complete framework combining Tauri's cross-platform performance with native Solana integration and AI capabilities to run complex, secure surveying workflows.</p>
-                <Link href="/projects/sitesurveyor" className="project-link">Explore SiteSurveyor &rarr;</Link>
-                <a href="https://sitesurveyor.tech" className="project-link" target="_blank" rel="noopener">Visit sitesurveyor.tech &#8599;</a>
-              </Card>
-            </div>
-          </div>
+                <CardTitle className="mv-label" style={{ fontSize: '1rem' }}>{d.label}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription style={{ fontSize: '0.95rem', lineHeight: 1.7 }}>{d.text}</CardDescription>
+              </CardContent>
+            </Card>
+          ))}
         </div>
-      </div>
-
-      {/* Approach / Methodology */}
-      <div className="approach-section" style={{ marginBottom: 'var(--section-gap)' }}>
-        <div className="row g-5 align-items-center">
-          <div className="col-lg-6">
-            <h2 className="section-title" style={{ marginLeft: 0 }}>Our Approach</h2>
-            <h3 className="page-title" style={{ textAlign: 'left', fontSize: 'clamp(1.8rem, 3vw, 2.2rem)', marginBottom: '1.5rem' }}>Investigate, Build, Show</h3>
-            <p style={{ color: 'var(--color-text-dim)', marginBottom: '1.5rem', fontSize: '1.05rem' }}>
-              We adjust our assessments and recommendations based on the specific infrastructure and regulatory requirements of each client.
-            </p>
-            <p style={{ color: 'var(--color-text-dim)', marginBottom: '1.5rem', fontSize: '1.05rem' }}>
-              We identify existing weaknesses and work directly with engineering teams to implement permanent fixes, then build the tooling that keeps them fixed.
-            </p>
-            <p style={{ color: 'var(--color-text-dim)', marginBottom: '2rem', fontSize: '1.05rem' }}>
-              Every offensive technique we use is authorised, scoped, and applied in service of a defensive outcome. Every system we build is designed to be explained, so the same insight that proves the weakness also tells you how to close it.
-            </p>
-          </div>
-          <div className="col-lg-6">
-            <div className="row g-3">
-              {STEPS.map(([dept, n, label]) => (
-                <div className="col-sm-6" key={n}>
-                  <div className="stat-card dept-block" data-dept={dept} style={{ padding: '1.8rem 1.5rem', height: '100%' }}>
-                    <div className="stat-number" style={{ fontSize: '2.2rem' }}>{n}</div>
-                    <div className="stat-label">{label}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+        <div className="mt-8">
+          <Button asChild variant="secondary">
+            <Link href="/services">View all services</Link>
+          </Button>
         </div>
-      </div>
+      </section>
 
-      {/* Newsletter */}
-      <div className="notify notify-band">
+      <Separator className="mb-12" />
+
+      {/* Featured product */}
+      <section style={{ marginBottom: 'var(--section-gap)' }}>
+        <h2 className="section-title text-center">Innovation &amp; Products</h2>
+        <Card className="project-card mx-auto mt-10 max-w-3xl">
+          <CardHeader>
+            <div className="project-header">
+              <img src="/assets/images/logos/sitesurveyor.jpeg" alt="SiteSurveyor logo" className="project-logo" width="80" height="80" loading="lazy" />
+              <div>
+                <CardTitle className="project-title">SiteSurveyor</CardTitle>
+                <CardDescription className="project-tagline">Blockchain &amp; AI for Surveying</CardDescription>
+              </div>
+              <span className="dept-tag" data-dept="software">Software</span>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <CardDescription className="project-desc" style={{ fontSize: '0.95rem', lineHeight: 1.7 }}>
+              A complete framework combining Tauri's cross-platform performance with native Solana integration and AI capabilities to run complex, secure surveying workflows.
+            </CardDescription>
+            <div className="mt-4 flex flex-wrap gap-4">
+              <Link href="/projects/sitesurveyor" className="project-link">Explore SiteSurveyor &rarr;</Link>
+              <a href="https://sitesurveyor.tech" className="project-link" target="_blank" rel="noopener">Visit sitesurveyor.tech &#8599;</a>
+            </div>
+          </CardContent>
+        </Card>
+      </section>
+
+      <Separator className="mb-12" />
+
+      {/* Approach */}
+      <section className="grid items-center gap-10 lg:grid-cols-2" style={{ marginBottom: 'var(--section-gap)' }}>
+        <div>
+          <h2 className="section-title" style={{ marginLeft: 0 }}>Our Approach</h2>
+          <h3 className="page-title" style={{ textAlign: 'left', fontSize: 'clamp(1.8rem, 3vw, 2.2rem)', marginBottom: '1.5rem' }}>Investigate, Build, Show</h3>
+          <p style={{ color: 'var(--color-text-dim)', marginBottom: '1.5rem', fontSize: '1.05rem' }}>
+            We adjust our assessments and recommendations based on the specific infrastructure and regulatory requirements of each client.
+          </p>
+          <p style={{ color: 'var(--color-text-dim)', marginBottom: '1.5rem', fontSize: '1.05rem' }}>
+            We identify existing weaknesses and work directly with engineering teams to implement permanent fixes, then build the tooling that keeps them fixed.
+          </p>
+          <p style={{ color: 'var(--color-text-dim)', fontSize: '1.05rem' }}>
+            Every offensive technique we use is authorised, scoped, and applied in service of a defensive outcome. Every system we build is designed to be explained, so the same insight that proves the weakness also tells you how to close it.
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          {STEPS.map(([dept, n, label]) => (
+            <Card key={n} className={`stat-card dept-block p-6`} data-dept={dept}>
+              <div className="stat-number" style={{ fontSize: '2.2rem' }}>{n}</div>
+              <div className="stat-label">{label}</div>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Newsletter band */}
+      <section className="notify notify-band">
         <div className="row align-items-center g-4">
           <div className="col-lg-5">
             <p className="notify-title">Stay informed</p>
@@ -223,7 +236,7 @@ export default function Home() {
             </form>
           </div>
         </div>
-      </div>
+      </section>
     </App>
   );
 }
