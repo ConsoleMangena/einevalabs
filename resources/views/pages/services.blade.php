@@ -129,6 +129,16 @@
         </p>
       </div>
 
+    <div class="campus-viewer" id="campus-viewer">
+      <div class="campus-viewer__stage" id="campus-stage">
+        <div class="campus-viewer__loading" id="campus-loading">Loading campus model…<span id="campus-progress"></span></div>
+      </div>
+      <div class="campus-viewer__bar">
+        <strong>Campus.glb — live 3D preview</strong>
+        <span>Auto-rotating · drag to orbit · scroll to zoom</span>
+      </div>
+    </div>
+
     <details class="category" open>
       <summary class="category-header">
         <div class="category-accent" aria-hidden="true"></div>
@@ -316,4 +326,19 @@
       Not sure which capability fits? <a href="{{ route('contact') }}">Tell us the problem</a> and we
       will tell you which parts of the lab it needs.
     </p>
+@endsection
+
+@section('scripts')
+  <script>
+    window.CAMPUS_MODEL_URL = "{{ asset('assets/models/Campus.glb') }}";
+  </script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "{{ asset('assets/vendor/three/three.module.js') }}",
+        "three/addons/": "{{ asset('assets/vendor/three/addons/') }}/"
+      }
+    }
+  </script>
+  <script type="module" src="{{ asset('assets/campus-viewer.js') }}"></script>
 @endsection
