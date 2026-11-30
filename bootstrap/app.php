@@ -26,6 +26,14 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
         /*
+         | Inertia shares the root view and the page props (cart count,
+         | departments, flash messages) for the React front end.
+         */
+        $middleware->web(append: [
+            App\Http\Middleware\HandleInertiaRequests::class,
+        ]);
+
+        /*
          | The gateway callback is server-to-server and cannot hold a CSRF
          | token, so excluding it is correct. ValidateCsrfToken trims the
          | leading slash and matches against the decoded path, so the bare
@@ -61,4 +69,15 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        /* 404s render the React error page instead of the Blade one. */
+        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\NotFoundHttpException $e, Request $request) {
+            if ($request->expectsJson() || $request->is('api/*')) {
+                return null;
+            }
+
+            return \Inertia\Inertia::render('Errors/404')
+                ->toResponse($request)
+                ->setStatusCode(404);
+        });
     })->create();

@@ -2,36 +2,38 @@
 
 namespace App\Http\Controllers;
 
+use Inertia\Inertia;
+
 class PageController extends Controller
 {
     public function home()
     {
-        return view('pages.home');
+        return Inertia::render('Home');
     }
 
     public function about()
     {
-        return view('pages.about');
+        return Inertia::render('About');
     }
 
     public function services()
     {
-        return view('pages.services');
+        return Inertia::render('Services');
     }
 
     public function projects()
     {
-        return view('pages.projects');
+        return Inertia::render('Projects');
     }
 
     public function team()
     {
-        return view('pages.team');
+        return Inertia::render('Team');
     }
 
     public function contact()
     {
-        return view('pages.contact');
+        return Inertia::render('Contact');
     }
 
     /**
@@ -73,17 +75,17 @@ class PageController extends Controller
 
     public function privacy()
     {
-        return view('pages.privacy');
+        return Inertia::render('Privacy');
     }
 
     public function ethics()
     {
-        return view('pages.ethics');
+        return Inertia::render('Ethics');
     }
 
     public function sitesurveyor()
     {
-        return view('projects.sitesurveyor');
+        return Inertia::render('SiteSurveyor');
     }
 
 }
