@@ -5,7 +5,7 @@
 @section('canonical', 'https://eineva.co.zw/contact')
 @section('og_url', 'https://eineva.co.zw/contact')
 @section('og_title', 'Contact - EINEVA Labs | Technology Research, Zimbabwe')
-@section('og_description', 'Reach EINEVA Labs in Gweru, Zimbabwe for cybersecurity, software engineering, or animation and frontend work. Tell us what you need or describe the problem.')
+@section('og_description', 'Reach EINEVA Labs in Gweru, Zimbabwe for software engineering, animation and frontend work, or cybersecurity. Tell us what you need or describe the problem.')
 
 @section('content')
     <!-- Hero -->

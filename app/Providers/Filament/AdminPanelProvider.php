@@ -28,7 +28,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('EINEVA Labs')
-            ->font('Figtree')
+            ->font('DM Sans')
             ->colors([
                 'primary' => '#FF5A5F', // Airbnb Rausch
             ])

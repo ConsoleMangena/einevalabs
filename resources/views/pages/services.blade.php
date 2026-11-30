@@ -1,18 +1,18 @@
 @extends('layouts.app')
 
-@section('title', 'Capabilities - Cybersecurity, Software Engineering, Animation & Motion - EINEVA Labs')
-@section('description', 'EINEVA Labs capabilities: authorised penetration testing and red teaming, custom software and API development, and 3D, animation, motion design and frontend development.')
+@section('title', 'Capabilities - Software Engineering, Animation & Motion, Cybersecurity - EINEVA Labs')
+@section('description', 'EINEVA Labs capabilities: custom software and API development, 3D, animation, motion design and frontend development, and authorised penetration testing and red teaming.')
 @section('canonical', 'https://eineva.co.zw/services')
 @section('og_url', 'https://eineva.co.zw/services')
-@section('og_title', 'Capabilities - Cybersecurity, Software Engineering, Animation & Motion - EINEVA Labs')
-@section('og_description', 'Authorised offensive and defensive security, custom software and product engineering, and animation, motion design and frontend development - all from one lab, with no handovers between specialists.')
+@section('og_title', 'Capabilities - Software Engineering, Animation & Motion, Cybersecurity - EINEVA Labs')
+@section('og_description', 'Custom software and product engineering, animation, motion design and frontend development, plus authorised offensive and defensive security - all from one lab, with no handovers between specialists.')
 
 @section('content')
     <div class="logo">
       <img src="{{ asset('assets/logo/einevalabs.png') }}" alt="EINEVA Labs" width="150" height="150" loading="eager" style="max-width: 100%; height: auto; display: inline-block;">
     </div>
     <h1 class="page-title">Capabilities</h1>
-    <p class="page-sub">Cybersecurity, software engineering, and animation, motion design &amp; frontend development, delivered with authorisation and care</p>
+    <p class="page-sub">Software engineering, animation, motion design &amp; frontend development, and cybersecurity, delivered with authorisation and care</p>
 
     <div class="mv-section" style="margin-bottom: var(--section-gap);">
       <div class="row g-4">
@@ -56,6 +56,112 @@
     <p style="color: var(--color-text-dim); max-width: 760px; margin: 0 auto 2.5rem; text-align: center; font-size: 1.05rem;">
       Pick the capability that matches your problem. Most of our engagements touch more than one.
     </p>
+
+    <div class="dept-block" data-dept="software" id="dept-software">
+      <div style="background: var(--color-bg-sunken); border: 1px solid var(--color-border); border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 2.5rem;">
+        <div class="dept-heading" style="margin-bottom: 1rem;">
+          <h2 style="margin: 0;">Software Engineering</h2>
+        </div>
+        <p style="color: var(--color-text-dim); margin-bottom: 0; font-size: 1.05rem;">
+          Applications, APIs and products, from the first prototype through handover and
+          maintenance. This team built SiteSurveyor, so the way we work is visible in
+          shipped software rather than promised in a brochure.
+        </p>
+      </div>
+
+    <details class="category" open>
+      <summary class="category-header">
+        <div class="category-accent" aria-hidden="true"></div>
+        <h3>Custom Software Development</h3>
+      </summary>
+      <div class="category-services">
+        <div class="service">
+          <h3><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0 0 21 18V6a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 6v12a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>Application Development</h3>
+          <p>Web, desktop and mobile applications built against a stated specification, with handover documentation and a maintenance plan attached rather than offered later.</p>
+        </div>
+        <div class="service">
+            <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>API &amp; Backend Systems</h3>
+          <p>REST and event-driven services, data modelling, and third-party API integration. It is the layer most products actually depend on.</p>
+        </div>
+        <div class="service">
+            <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Product &amp; Prototype Development</h3>
+          <p>Turning an idea into something that runs. SiteSurveyor started here, as a specification rather than a feature list.</p>
+        </div>
+        <div class="service">
+            <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Maintenance &amp; Support</h3>
+          <p>Dependency upgrades, bug fixing, monitoring and iteration on systems we built or systems we inherited. Being maintainable by whoever comes next is part of the deliverable.</p>
+        </div>
+      </div>
+    </details>
+
+    <details class="category">
+      <summary class="category-header">
+        <div class="category-accent" aria-hidden="true"></div>
+        <h3>Engineering Practice</h3>
+      </summary>
+      <div class="category-services">
+        <div class="service">
+            <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Architecture &amp; Code Review</h3>
+          <p>Design review and code review before the expensive stage, when a structural decision is still cheap to change.</p>
+        </div>
+        <div class="service">
+            <h3><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>Secure by Construction</h3>
+          <p>Every system we build is designed against the findings our security testing produces, so the defects we already know how to find are never introduced in the first place.</p>
+        </div>
+        <div class="service">
+            <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Performance &amp; Scale</h3>
+          <p>Profiling and optimisation against real workloads, rather than assumptions about where the bottleneck is.</p>
+        </div>
+      </div>
+    </details>
+    </div><!-- /.dept-block software -->
+
+    <div class="dept-block" data-dept="three_d" id="dept-3d">
+      <div style="background: var(--color-bg-sunken); border: 1px solid var(--color-border); border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 2.5rem;">
+        <div class="dept-heading" style="margin-bottom: 1rem;">
+          <h2 style="margin: 0;">Creative Technology</h2>
+        </div>
+        <p style="color: var(--color-text-dim); margin-bottom: 0; font-size: 1.05rem;">
+          Making the invisible legible. An attack path, a system architecture or a survey dataset is
+          easier to act on when it can be seen. We animate and design the motion, model what needs to
+          be modelled, and build the frontend that runs it. One team, no handover between the
+          design and the code.
+        </p>
+      </div>
+
+    <details class="category" open>
+      <summary class="category-header">
+        <div class="category-accent" aria-hidden="true"></div>
+        <h3>Creative Technology Services</h3>
+      </summary>
+      <div class="category-services">
+        <div class="service">
+          <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>3D Modelling &amp; Asset Creation</h3>
+          <p>Hard-surface and organic assets, modelled, textured and optimised for web or real-time use, delivered at the resolution and topology the target actually needs.</p>
+        </div>
+        <div class="service">
+            <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>Animation &amp; Motion Design</h3>
+          <p>Motion graphics, 2D and 3D sequences that explain a system, a process or a finding to someone who does not already hold the context. Storyboarded, animated and delivered at the length and format the channel needs.</p>
+        </div>
+        <div class="service">
+            <h3><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0 0 21 18V6a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 6v12a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>Frontend Development</h3>
+          <p>The interface the animation lands in. Component-based builds, design systems, scroll and transition choreography, and accessibility, all in the same codebase as the motion work, so what ships is what was designed.</p>
+        </div>
+        <div class="service">
+            <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>Interactive 3D &amp; WebGL</h3>
+          <p>Real-time browser scenes: explorable configurations, architecture walkthroughs and data visualisations that respond to input rather than playing a fixed video.</p>
+        </div>
+        <div class="service">
+            <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>Mobile &amp; Responsive Interfaces</h3>
+          <p>The same discipline on a small screen. Touch-driven scenes, responsive layouts and performance budgets that hold on a mid-range Android, not just the machine it was designed on.</p>
+        </div>
+        <div class="service">
+            <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Brand &amp; Product Visualisation</h3>
+          <p>Product renders and visual assets for marketing, investor-facing material and technical documentation.</p>
+        </div>
+      </div>
+    </details>
+    </div><!-- /.dept-block three_d -->
 
     <div class="dept-block" data-dept="cyber" id="dept-cyber">
       <div style="background: var(--color-bg-sunken); border: 1px solid var(--color-border); border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 2.5rem;">
@@ -189,112 +295,6 @@
       </div>
     </details>
     </div><!-- /.dept-block cyber -->
-
-    <div class="dept-block" data-dept="software" id="dept-software">
-      <div style="background: var(--color-bg-sunken); border: 1px solid var(--color-border); border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 2.5rem;">
-        <div class="dept-heading" style="margin-bottom: 1rem;">
-          <h2 style="margin: 0;">Software Engineering</h2>
-        </div>
-        <p style="color: var(--color-text-dim); margin-bottom: 0; font-size: 1.05rem;">
-          Applications, APIs and products, from the first prototype through handover and
-          maintenance. This team built SiteSurveyor, so the way we work is visible in
-          shipped software rather than promised in a brochure.
-        </p>
-      </div>
-
-    <details class="category" open>
-      <summary class="category-header">
-        <div class="category-accent" aria-hidden="true"></div>
-        <h3>Custom Software Development</h3>
-      </summary>
-      <div class="category-services">
-        <div class="service">
-          <h3><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0 0 21 18V6a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 6v12a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>Application Development</h3>
-          <p>Web, desktop and mobile applications built against a stated specification, with handover documentation and a maintenance plan attached rather than offered later.</p>
-        </div>
-        <div class="service">
-            <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>API &amp; Backend Systems</h3>
-          <p>REST and event-driven services, data modelling, and third-party API integration. It is the layer most products actually depend on.</p>
-        </div>
-        <div class="service">
-            <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Product &amp; Prototype Development</h3>
-          <p>Turning an idea into something that runs. SiteSurveyor started here, as a specification rather than a feature list.</p>
-        </div>
-        <div class="service">
-            <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Maintenance &amp; Support</h3>
-          <p>Dependency upgrades, bug fixing, monitoring and iteration on systems we built or systems we inherited. Being maintainable by whoever comes next is part of the deliverable.</p>
-        </div>
-      </div>
-    </details>
-
-    <details class="category">
-      <summary class="category-header">
-        <div class="category-accent" aria-hidden="true"></div>
-        <h3>Engineering Practice</h3>
-      </summary>
-      <div class="category-services">
-        <div class="service">
-            <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Architecture &amp; Code Review</h3>
-          <p>Design review and code review before the expensive stage, when a structural decision is still cheap to change.</p>
-        </div>
-        <div class="service">
-            <h3><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>Secure by Construction</h3>
-          <p>Every system we build is designed against the findings our security testing produces, so the defects we already know how to find are never introduced in the first place.</p>
-        </div>
-        <div class="service">
-            <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Performance &amp; Scale</h3>
-          <p>Profiling and optimisation against real workloads, rather than assumptions about where the bottleneck is.</p>
-        </div>
-      </div>
-    </details>
-    </div><!-- /.dept-block software -->
-
-    <div class="dept-block" data-dept="three_d" id="dept-3d">
-      <div style="background: var(--color-bg-sunken); border: 1px solid var(--color-border); border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 2.5rem;">
-        <div class="dept-heading" style="margin-bottom: 1rem;">
-          <h2 style="margin: 0;">Creative Technology</h2>
-        </div>
-        <p style="color: var(--color-text-dim); margin-bottom: 0; font-size: 1.05rem;">
-          Making the invisible legible. An attack path, a system architecture or a survey dataset is
-          easier to act on when it can be seen. We animate and design the motion, model what needs to
-          be modelled, and build the frontend that runs it. One team, no handover between the
-          design and the code.
-        </p>
-      </div>
-
-    <details class="category" open>
-      <summary class="category-header">
-        <div class="category-accent" aria-hidden="true"></div>
-        <h3>Creative Technology Services</h3>
-      </summary>
-      <div class="category-services">
-        <div class="service">
-          <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>3D Modelling &amp; Asset Creation</h3>
-          <p>Hard-surface and organic assets, modelled, textured and optimised for web or real-time use, delivered at the resolution and topology the target actually needs.</p>
-        </div>
-        <div class="service">
-            <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>Animation &amp; Motion Design</h3>
-          <p>Motion graphics, 2D and 3D sequences that explain a system, a process or a finding to someone who does not already hold the context. Storyboarded, animated and delivered at the length and format the channel needs.</p>
-        </div>
-        <div class="service">
-            <h3><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0 0 21 18V6a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 6v12a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>Frontend Development</h3>
-          <p>The interface the animation lands in. Component-based builds, design systems, scroll and transition choreography, and accessibility, all in the same codebase as the motion work, so what ships is what was designed.</p>
-        </div>
-        <div class="service">
-            <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>Interactive 3D &amp; WebGL</h3>
-          <p>Real-time browser scenes: explorable configurations, architecture walkthroughs and data visualisations that respond to input rather than playing a fixed video.</p>
-        </div>
-        <div class="service">
-            <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>Mobile &amp; Responsive Interfaces</h3>
-          <p>The same discipline on a small screen. Touch-driven scenes, responsive layouts and performance budgets that hold on a mid-range Android, not just the machine it was designed on.</p>
-        </div>
-        <div class="service">
-            <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Brand &amp; Product Visualisation</h3>
-          <p>Product renders and visual assets for marketing, investor-facing material and technical documentation.</p>
-        </div>
-      </div>
-    </details>
-    </div><!-- /.dept-block three_d -->
 
     <p style="color: var(--color-text-dim); font-size: 0.95rem; margin: 3rem 0 0; text-align: center;">
       Not sure which capability fits? <a href="{{ route('contact') }}">Tell us the problem</a> and we
