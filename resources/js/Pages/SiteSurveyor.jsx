@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import App from '@/Layouts/App';
+import { Button } from '@/components/ui/button';
 
 export default function SiteSurveyor() {
   return (
@@ -24,8 +25,12 @@ export default function SiteSurveyor() {
               <strong>AI Automation &amp; Solana Blockchain for Surveying Systems</strong>. SiteSurveyor is a framework for developing surveying software. It uses Tauri for cross-platform applications, the Solana blockchain for data integrity, and OpenClaw AI for automation. The framework provides tools for project planning, coordinate geometry computations, and secure file storage.
             </p>
             <div className="hero-actions" style={{ marginTop: '2rem' }}>
-              <a href="https://sitesurveyor.tech" className="btn btn-primary" style={{ padding: '0.5rem 1rem', fontSize: '0.85rem', marginRight: '0.5rem' }} target="_blank" rel="noopener">View Site</a>
-              <a href="https://github.com/ConsoleMangena/sitesurveyor-framework" className="btn btn-secondary" style={{ padding: '0.5rem 1rem', fontSize: '0.85rem' }} target="_blank" rel="noopener">View on GitHub</a>
+              <Button asChild>
+                <a href="https://sitesurveyor.tech" target="_blank" rel="noopener">View Site</a>
+              </Button>
+              <Button asChild variant="secondary">
+                <a href="https://github.com/ConsoleMangena/sitesurveyor-framework" target="_blank" rel="noopener">View on GitHub</a>
+              </Button>
             </div>
           </div>
           <div className="col-lg-5">

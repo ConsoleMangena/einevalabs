@@ -4,6 +4,13 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 
 export default function Contact() {
   const { departments } = usePage().props;
@@ -98,18 +105,21 @@ export default function Contact() {
               </div>
               <div className="field">
                 <Label htmlFor="contact-department">What do you need? <span style={{ color: 'var(--color-text-muted)', fontWeight: 400 }}>(optional)</span></Label>
-                <select
-                  id="contact-department"
+                <Select
                   name="department"
-                  value={form.data.department}
-                  onChange={(e) => form.setData('department', e.target.value)}
-                  style={{ width: '100%', border: '1px solid rgba(118,118,118,0.35)', padding: '0.75rem 1rem', borderRadius: 8, background: 'transparent', color: 'inherit', fontFamily: 'inherit', fontSize: '0.95rem' }}
+                  value={form.data.department || '__none__'}
+                  onValueChange={(v) => form.setData('department', v === '__none__' ? '' : v)}
                 >
-                  <option value="">Not sure / not specified</option>
-                  {Object.values(departments || {}).map((d) => (
-                    <option key={d.slug} value={d.slug}>{d.label}: {d.blurb}</option>
-                  ))}
-                </select>
+                  <SelectTrigger id="contact-department" aria-label="What do you need?">
+                    <SelectValue placeholder="Not sure / not specified" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="__none__">Not sure / not specified</SelectItem>
+                    {Object.values(departments || {}).map((d) => (
+                      <SelectItem key={d.slug} value={d.slug}>{d.label}: {d.blurb}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
               <div className="field">
                 <Label htmlFor="contact-subject">Subject</Label>

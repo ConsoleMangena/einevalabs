@@ -1,5 +1,8 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import App from '@/Layouts/App';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Card } from '@/components/ui/card';
 
 const TECH = [
   ['https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rust/rust-original.svg', 'Rust', 'tech-logo--mono'],
@@ -100,12 +103,12 @@ export default function Home() {
               Every engagement is carried out ethically, with written authorisation and an agreed scope.
             </p>
             <div className="hero-actions" style={{ marginTop: '2rem' }}>
-              <Link href="/services" className="btn btn-primary" style={{ padding: '0.5rem 1rem', fontSize: '0.85rem' }}>
-                Explore capabilities &rarr;
-              </Link>
-              <Link href="/contact" className="btn btn-secondary" style={{ padding: '0.5rem 1rem', fontSize: '0.85rem' }}>
-                Get in touch
-              </Link>
+              <Button asChild>
+                <Link href="/services">Explore capabilities &rarr;</Link>
+              </Button>
+              <Button asChild variant="secondary">
+                <Link href="/contact">Get in touch</Link>
+              </Button>
             </div>
           </div>
           <div className="col-lg-5 text-center text-lg-end">
@@ -125,7 +128,7 @@ export default function Home() {
         <div className="row g-4">
           {DEPTS.map((d) => (
             <div className="col-lg-4" key={d.dept}>
-              <div className="mv-card h-100 dept-block" data-dept={d.dept} style={{ background: 'var(--color-bg-card)', border: '1px solid var(--color-border)' }}>
+              <Card className="mv-card h-100 dept-block" data-dept={d.dept} style={{ background: 'var(--color-bg-card)', border: '1px solid var(--color-border)' }}>
                 <div className="mv-icon" aria-hidden="true">
                   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d={d.icon} />
@@ -133,12 +136,14 @@ export default function Home() {
                 </div>
                 <p className="mv-label">{d.label}</p>
                 <p>{d.text}</p>
-              </div>
+              </Card>
             </div>
           ))}
         </div>
         <div style={{ textAlign: 'center', marginTop: '2rem' }}>
-          <Link href="/services" className="btn btn-secondary">View all services</Link>
+          <Button asChild variant="secondary">
+            <Link href="/services">View all services</Link>
+          </Button>
         </div>
       </div>
 
@@ -160,7 +165,7 @@ export default function Home() {
         <div className="projects-grid">
           <div className="row g-4">
             <div className="col-lg-12">
-              <div className="project-card h-100">
+              <Card className="project-card h-100">
                 <div className="project-header">
                   <img src="/assets/images/logos/sitesurveyor.jpeg" alt="SiteSurveyor logo" className="project-logo" width="80" height="80" loading="lazy" />
                   <div>
@@ -172,7 +177,7 @@ export default function Home() {
                 <p className="project-desc">A complete framework combining Tauri's cross-platform performance with native Solana integration and AI capabilities to run complex, secure surveying workflows.</p>
                 <Link href="/projects/sitesurveyor" className="project-link">Explore SiteSurveyor &rarr;</Link>
                 <a href="https://sitesurveyor.tech" className="project-link" target="_blank" rel="noopener">Visit sitesurveyor.tech &#8599;</a>
-              </div>
+              </Card>
             </div>
           </div>
         </div>
@@ -193,7 +198,9 @@ export default function Home() {
             <p style={{ color: 'var(--color-text-dim)', marginBottom: '2rem', fontSize: '1.05rem' }}>
               Every offensive technique we use is authorised, scoped, and applied in service of a defensive outcome. Every system we build is designed to be explained, so the same insight that proves the weakness also tells you how to close it.
             </p>
-            <Link href="/about" className="btn btn-primary">Learn about our mission</Link>
+            <Button asChild>
+              <Link href="/about">Learn about our mission</Link>
+            </Button>
           </div>
           <div className="col-lg-6">
             <div className="row g-3">
@@ -221,9 +228,9 @@ export default function Home() {
           <div className="col-lg-7">
             <form className="notify-form" onSubmit={subscribe} aria-label="Subscribe to newsletter">
               <label className="sr-only" htmlFor="notify-email">Email address</label>
-              <input id="notify-email" type="email" name="email" placeholder="your@email.com" autoComplete="email" required value={news.data.email} onChange={(e) => news.setData('email', e.target.value)} />
+              <Input id="notify-email" type="email" name="email" placeholder="your@email.com" autoComplete="email" required value={news.data.email} onChange={(e) => news.setData('email', e.target.value)} />
               <input type="checkbox" name="botcheck" className="hidden" readOnly tabIndex={-1} aria-hidden="true" />
-              <button type="submit" disabled={news.processing}>Subscribe</button>
+              <Button type="submit" disabled={news.processing}>Subscribe</Button>
             </form>
           </div>
         </div>

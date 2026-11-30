@@ -1,5 +1,7 @@
 import { Head } from '@inertiajs/react';
 import App from '@/Layouts/App';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
 
 const MEMBERS = [
   {
@@ -65,7 +67,7 @@ export default function Team() {
 
       <div className="team-grid">
         {MEMBERS.map((m) => (
-          <div className="team-card" key={m.name}>
+          <Card className="team-card" key={m.name}>
             {m.img ? (
               <img src={m.img} alt={m.alt} className="team-img" width="100" height="100" loading="lazy" />
             ) : (
@@ -85,9 +87,11 @@ export default function Team() {
             </div>
             <p>{m.text}</p>
             {!m.status && (
-              <a href={`mailto:${m.mail}`} className="apply-btn">Apply now &rarr;</a>
+              <Button asChild variant="secondary" size="sm">
+                <a href={`mailto:${m.mail}`}>Apply now &rarr;</a>
+              </Button>
             )}
-          </div>
+          </Card>
         ))}
       </div>
 
