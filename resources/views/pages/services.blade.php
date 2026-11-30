@@ -58,7 +58,7 @@
     </p>
 
     <div class="dept-block" data-dept="cyber" id="dept-cyber">
-      <div style="background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.94)), url('{{ asset('assets/images/cyber_bg.jpg') }}'); background-size: cover; background-position: center; border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 2.5rem; border: 1px solid var(--border);">
+      <div style="background: var(--color-bg-sunken); border: 1px solid var(--color-border); border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 2.5rem;">
         <div class="dept-heading" style="margin-bottom: 1rem;">
           <h2 style="margin: 0;">Cybersecurity</h2>
         </div>
@@ -191,13 +191,13 @@
     </div><!-- /.dept-block cyber -->
 
     <div class="dept-block" data-dept="software" id="dept-software">
-      <div style="background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.94)), url('{{ asset('assets/images/software_bg.jpg') }}'); background-size: cover; background-position: center; border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 2.5rem; border: 1px solid var(--border);">
+      <div style="background: var(--color-bg-sunken); border: 1px solid var(--color-border); border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 2.5rem;">
         <div class="dept-heading" style="margin-bottom: 1rem;">
           <h2 style="margin: 0;">Software Engineering</h2>
         </div>
         <p style="color: var(--color-text-dim); margin-bottom: 0; font-size: 1.05rem;">
           Applications, APIs and products, from the first prototype through handover and
-          maintenance. This team built BizIntel and SiteSurveyor, so the way we work is visible in
+          maintenance. This team built SiteSurveyor, so the way we work is visible in
           shipped software rather than promised in a brochure.
         </p>
       </div>
@@ -218,7 +218,7 @@
         </div>
         <div class="service">
             <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Product &amp; Prototype Development</h3>
-          <p>Turning an idea into something that runs. BizIntel and SiteSurveyor both started here, as specifications rather than feature lists.</p>
+          <p>Turning an idea into something that runs. SiteSurveyor started here, as a specification rather than a feature list.</p>
         </div>
         <div class="service">
             <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Maintenance &amp; Support</h3>
@@ -250,7 +250,7 @@
     </div><!-- /.dept-block software -->
 
     <div class="dept-block" data-dept="three_d" id="dept-3d">
-      <div style="background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.94)), url('{{ asset('assets/images/three_d_bg.jpg') }}'); background-size: cover; background-position: center; border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 2.5rem; border: 1px solid var(--border);">
+      <div style="background: var(--color-bg-sunken); border: 1px solid var(--color-border); border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 2.5rem;">
         <div class="dept-heading" style="margin-bottom: 1rem;">
           <h2 style="margin: 0;">Creative Technology</h2>
         </div>

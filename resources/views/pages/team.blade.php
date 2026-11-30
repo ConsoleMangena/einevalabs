@@ -57,7 +57,7 @@
           <span class="dept-tag" data-dept="software" style="margin-bottom: 0;">Software Engineering</span>
           <span class="status vacant" style="margin-bottom: 0;">Vacant</span>
         </div>
-        <p>Build the services our products run on: REST and event-driven APIs, data models, and third-party integrations. Strong PHP, Python, Rust or Go, and opinions about testing. You'll work on our own products, BizIntel and SiteSurveyor, not just client work.</p>
+        <p>Build the services our products run on: REST and event-driven APIs, data models, and third-party integrations. Strong PHP, Python, Rust or Go, and opinions about testing. You'll work on our own product, SiteSurveyor, not just client work.</p>
         <a href="mailto:careers@eineva.co.zw?subject=Backend%20API%20Engineer%20Application" class="apply-btn">Apply now &rarr;</a>
       </div>
 

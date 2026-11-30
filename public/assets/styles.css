@@ -896,7 +896,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
 
 /* --------------------------------------------------------------------------
    11. Capability accordion
-   Shared by services.html, bizintel.html and sitesurveyor.html.
+   Shared by services.html and sitesurveyor.html.
    -------------------------------------------------------------------------- */
 .category {
   max-width: 1000px;
@@ -1092,7 +1092,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
 }
 
 /* --------------------------------------------------------------------------
-   12. Product hero + status banner (bizintel, sitesurveyor)
+   12. Product hero + status banner (sitesurveyor)
    -------------------------------------------------------------------------- */
 .product-hero {
   margin-bottom: 56px;
