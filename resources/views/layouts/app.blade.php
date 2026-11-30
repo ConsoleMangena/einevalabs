@@ -7,7 +7,7 @@
   <title>@yield('title', 'EINEVA Labs | Cybersecurity, Software Engineering & Animation - Zimbabwe')</title>
   <meta name="description" content="@yield('description', 'Cybersecurity research, software engineering, animation and frontend development. EINEVA Labs is an African technology research lab building, securing and explaining complex systems.')">
   <meta name="author" content="EINEVA Labs">
-  <meta name="theme-color" content="#0a0a0f">
+  <meta name="theme-color" content="#ffffff">
   <meta name="csrf-token" content="{{ csrf_token() }}">
   @if(View::hasSection('canonical'))
   <link rel="canonical" href="@yield('canonical')">
@@ -76,7 +76,8 @@
 
         <div class="topbar__actions">
           <a href="{{ route('products.index') }}" class="btn btn-primary topbar__cta" title="EINEVA Marketplace" aria-label="EINEVA Marketplace, EINEVA Labs store">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <span class="topbar__cta-label">Marketplace</span>
             <span class="sr-only">EINEVA Marketplace</span>
           </a>
 
@@ -103,13 +104,13 @@
   <div class="container">
 
     @if(session('success'))
-    <div class="alert-success" role="alert" style="background:rgba(0,200,100,.12);border:1px solid rgba(0,200,100,.3);color:#0c6;padding:1rem 1.5rem;border-radius:.75rem;margin:2rem 0;text-align:center;font-weight:500;">
+    <div class="alert-success" role="alert" style="background:rgba(0,166,153,.10);border:1px solid rgba(0,166,153,.35);color:#00776E;padding:1rem 1.5rem;border-radius:.75rem;margin:2rem 0;text-align:center;font-weight:500;">
       {{ session('success') }}
     </div>
     @endif
 
     @if(session('error'))
-    <div class="alert-error" role="alert" style="background:rgba(255,60,60,.12);border:1px solid rgba(255,60,60,.3);color:#f44;padding:1rem 1.5rem;border-radius:.75rem;margin:2rem 0;text-align:center;font-weight:500;">
+    <div class="alert-error" role="alert" style="background:rgba(255,90,95,.10);border:1px solid rgba(255,90,95,.35);color:#E0484D;padding:1rem 1.5rem;border-radius:.75rem;margin:2rem 0;text-align:center;font-weight:500;">
       {{ session('error') }}
     </div>
     @endif
@@ -120,7 +121,7 @@
       <div class="row g-4">
         <div class="col-lg-4 col-md-6">
           <a href="{{ route('home') }}" class="topbar__brand" style="display: inline-flex; align-items: center; gap: 0.65rem; font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--color-heading); margin-bottom: 1.5rem; text-decoration: none;">
-            <img src="{{ asset('assets/logo/einevalabs.png') }}" alt="" width="36" height="36" style="border-radius: var(--radius-sm); border: 1px solid var(--color-border-hover); filter: drop-shadow(0 4px 12px rgba(239, 68, 68, 0.22));">
+            <img src="{{ asset('assets/logo/einevalabs.png') }}" alt="" width="36" height="36" style="border-radius: var(--radius-sm); border: 1px solid var(--color-border-hover); filter: drop-shadow(0 4px 12px rgba(255, 90, 95, 0.22));">
             <span>EINEVA <span style="color: var(--color-red);">LABS</span></span>
           </a>
           <p style="color: var(--color-text-dim); font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.6;">@yield('footer_tagline', 'Technology research, engineering and visualisation for Africa')</p>

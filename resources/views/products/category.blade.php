@@ -8,7 +8,7 @@
     .store-hero {
         text-align: center;
         padding: 3rem 1rem;
-        background: linear-gradient(180deg, rgba(239, 68, 68, 0.05) 0%, transparent 100%);
+        background: linear-gradient(180deg, rgba(255, 90, 95, 0.05) 0%, transparent 100%);
         border-radius: var(--radius-lg);
         margin-bottom: 3rem;
         border: 1px solid var(--color-border);

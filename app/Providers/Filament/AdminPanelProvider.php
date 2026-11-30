@@ -10,7 +10,6 @@ use Filament\Navigation\NavigationGroup;
 use Filament\Pages;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Support\Colors\Color;
 use Filament\Widgets;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -29,8 +28,9 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('EINEVA Labs')
+            ->font('Figtree')
             ->colors([
-                'primary' => Color::Red,
+                'primary' => '#FF5A5F', // Airbnb Rausch
             ])
             ->navigationGroups([
                 NavigationGroup::make('Store'),

@@ -1,19 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap');
 
 /* ==========================================================================
    EINEVA Labs — shared stylesheet
    --------------------------------------------------------------------------
-   UI language inherited from the NexusAI Bootstrap 5 build:
+   UI language in the Airbnb design language:
 
-     · token-driven dark surfaces (--color-bg / -elevated / -card / -sunken)
-     · a single brand gradient reused by buttons, icons, dividers and numbers
+     · Figtree as the typeface — the closest free match to Airbnb Cereal
+     · the Airbnb DLS palette: Rausch #FF5A5F primary, Babu #00A699 accent,
+       Hof #484848 text, Foggy #767676 secondary, #DDDDDD borders on white
+     · light surfaces (--color-bg / -elevated / -card / -sunken)
+     · the signature rausch→magenta brand gradient on buttons and figures
      · an 8 / 12 / 18 / 26px radius scale instead of ad-hoc corners
-     · a fixed, blurred, always-visible navbar with a scroll state
-     · cards that lift 3px and glow on hover, never restyle per page
+     · a fixed, blurred, always-visible white navbar with a scroll state
+     · cards that lift and soften on hover, never restyle per page
      · scroll-reveal motion (`.rv` / `.in`, driven by loader.js)
      · numbered step markers, gradient text figures, uppercase micro-labels
 
-   The palette is untouched: #0b0b10 base, #ef4444 primary, #2dd4bf accent.
+   The palette is the Airbnb brand: #ffffff base, #FF5A5F rausch, #00A699 babu.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -71,60 +74,70 @@ img, svg, video { display: block; max-width: 100%; }
 /* --------------------------------------------------------------------------
    2. Tokens
    --------------------------------------------------------------------------
-   Split in two. The first block is the brand: colours, gradients, radii,
-   motion. It is identical in both themes and never overridden.
+   Split in two. The first block is the brand: the Airbnb palette, gradients,
+   radii and motion.
 
    The second block is the theme: every neutral surface, text tone, border,
    shadow and chrome colour the components actually consume. Components only
-   ever reference these, never a literal, so switching themes is a matter of
-   redefining this one block — see 2b for the light theme.
+   ever reference these, never a literal, so re-theming is a matter of
+   redefining this one block — it currently carries the Airbnb light theme.
    -------------------------------------------------------------------------- */
 :root {
-  --font-heading: 'Space Grotesk', -apple-system, sans-serif;
-  --font-body:    'Space Grotesk', -apple-system, sans-serif;
+  color-scheme: light;
+
+  /* Figtree is the closest free match to Airbnb Cereal, the proprietary
+     Airbnb typeface: same geometric-humanist skeleton, open weights. */
+  --font-heading: 'Figtree', -apple-system, 'Segoe UI', sans-serif;
+  --font-body:    'Figtree', -apple-system, 'Segoe UI', sans-serif;
   --font-mono:    'Fira Code', 'JetBrains Mono', 'SF Mono', monospace;
 
-  /* --- Brand: fixed in both themes --- */
-  --color-red:        #ef4444;
-  --color-red-bright: #f87171;
-  --color-red-deep:   #dc2626;
-  --color-red-dim:    rgba(239, 68, 68, 0.12);
-  --color-red-dim-strong: rgba(239, 68, 68, 0.16);
-  --color-red-glow:   rgba(239, 68, 68, 0.35);
-  --color-red-border: rgba(239, 68, 68, 0.25);
+  /* --- Brand: the Airbnb DLS palette --- */
+  /* Rausch #FF5A5F is the Airbnb primary red. -bright is the deeper step
+     (#E0484D) that keeps small red text readable on white; -deep is the
+     pressed/hover step for filled controls. */
+  --color-red:        #FF5A5F;
+  --color-red-bright: #E0484D;
+  --color-red-deep:   #C2374B;
+  --color-red-dim:    rgba(255, 90, 95, 0.10);
+  --color-red-dim-strong: rgba(255, 90, 95, 0.16);
+  --color-red-glow:   rgba(255, 90, 95, 0.35);
+  --color-red-border: rgba(255, 90, 95, 0.35);
 
-  --color-teal:      #2dd4bf;
-  --color-teal-dim:  rgba(45, 212, 191, 0.12);
-  --color-teal-bd:   rgba(45, 212, 191, 0.25);
+  /* Babu #00A699 — Airbnb's secondary teal */
+  --color-teal:      #00A699;
+  --color-teal-dim:  rgba(0, 166, 153, 0.10);
+  --color-teal-bd:   rgba(0, 166, 153, 0.30);
 
-  /* Department accent. Red stays the brand colour for chrome (see --color-red
-     above); teal is the software engineering accent, and violet marks the 3D
-     and motion work. Nothing else uses violet, so a violet tag always reads
-     as "3D". */
-  --color-violet:      #a78bfa;
-  --color-violet-bright: #c4b5fd;
-  --color-violet-dim:  rgba(167, 139, 250, 0.12);
-  --color-violet-bd:   rgba(167, 139, 250, 0.28);
+  /* Department accent. Rausch stays the brand colour for chrome (see
+     --color-red above); babu teal is the software engineering accent, and
+     violet marks the 3D and motion work. Nothing else uses violet, so a
+     violet tag always reads as "3D". */
+  --color-violet:      #8B5CF6;
+  --color-violet-bright: #7C3AED;
+  --color-violet-dim:  rgba(139, 92, 246, 0.10);
+  --color-violet-bd:   rgba(139, 92, 246, 0.28);
 
-  --color-amber:      #eab308;
-  --color-amber-dim:  rgba(234, 179, 8, 0.1);
-  --color-amber-bd:   rgba(234, 179, 8, 0.2);
-  --color-amber-text: #fbbf24;
-  --color-amber-soft: rgba(234, 179, 8, 0.4);
+  --color-amber:      #D97706;
+  --color-amber-dim:  rgba(217, 119, 6, 0.10);
+  --color-amber-bd:   rgba(217, 119, 6, 0.25);
+  --color-amber-text: #B45309;
+  --color-amber-soft: rgba(217, 119, 6, 0.40);
 
   --color-green:        #25D366;
   --color-green-hover:  #1da851;
   --color-green-glow:   rgba(37, 211, 102, 0.25);
 
-  /* Brand gradients — the single accent system, reused everywhere */
-  --grad:       linear-gradient(135deg, #ef4444, #dc2626);
-  --grad-hover: linear-gradient(135deg, #f87171, #ef4444);
-  --grad-accent: linear-gradient(135deg, #ef4444, #2dd4bf);
+  /* Brand gradients — the signature Airbnb Bélo gradient (rausch → magenta),
+     reused everywhere */
+  --grad:       linear-gradient(135deg, #FF5A5F 0%, #D70466 100%);
+  --grad-hover: linear-gradient(135deg, #FF7A7E 0%, #E31C5F 100%);
+  --grad-accent: linear-gradient(135deg, #FF5A5F 0%, #00A699 100%);
 
-  /* Same hue family, one step deeper, for any filled control that carries a
-     small text label. Drives buttons and form submits, never display type. */
-  --grad-fill:       linear-gradient(135deg, #dc2626, #b91c1c);
-  --grad-fill-hover: linear-gradient(135deg, #b91c1c, #991b1b);
+  /* The Airbnb search-button fill: E61E4D → E31C5F → D70466, one step deeper
+     on hover, for any filled control that carries a small text label.
+     Drives buttons and form submits, never display type. */
+  --grad-fill:       linear-gradient(135deg, #E61E4D 0%, #E31C5F 50%, #D70466 100%);
+  --grad-fill-hover: linear-gradient(135deg, #D6153F 0%, #CC1758 50%, #C00460 100%);
 
   /* Radius scale */
   --radius-sm:   8px;
@@ -143,52 +156,54 @@ img, svg, video { display: block; max-width: 100%; }
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --dur: 0.3s;
 
-  /* --- Theme roles: the dark theme (default) --- */
-  --color-bg:          #0b0b10;   /* page */
-  --color-bg-elevated: #12121a;   /* raised chrome */
-  --color-bg-card:     rgba(255, 255, 255, 0.03);
-  --color-bg-hover:    rgba(255, 255, 255, 0.055);
-  --color-bg-sunken:   rgba(0, 0, 0, 0.28);
+  /* --- Theme roles: the Airbnb light theme --- */
+  /* White page, Hof #484848 body, Foggy #767676 secondary, #DDDDDD hairlines —
+     the neutrals Airbnb's DLS uses across airbnb.com. */
+  --color-bg:          #ffffff;   /* page */
+  --color-bg-elevated: #ffffff;   /* raised chrome */
+  --color-bg-card:     #ffffff;   /* cards sit on white, lifted by border + shadow */
+  --color-bg-hover:    #f7f7f7;   /* Airbnb's light gray hover wash */
+  --color-bg-sunken:   #f7f7f7;   /* inset wells, form fields */
 
-  --color-text:       #e8e8ef;    /* body copy */
-  --color-text-dim:   #9ca3af;    /* secondary copy */
-  --color-text-muted: #7d8595;    /* micro-labels, footnotes */
-  --color-heading:    #ffffff;    /* titles and figures */
+  --color-text:       #484848;    /* body copy — Hof */
+  --color-text-dim:   #767676;    /* secondary copy — Foggy */
+  --color-text-muted: #999999;    /* micro-labels, footnotes */
+  --color-heading:    #484848;    /* titles and figures */
   --color-on-brand:   #ffffff;    /* text sitting on a brand fill */
 
-  --color-border:       rgba(255, 255, 255, 0.06);
-  --color-border-hover: rgba(255, 255, 255, 0.12);
+  --color-border:       #dddddd; /* Airbnb hairline */
+  --color-border-hover: #b0b0b0;
 
   /* Chrome */
-  --color-nav:        rgba(11, 11, 16, 0.78);
-  --color-nav-solid:  rgba(11, 11, 16, 0.98);
-  --color-nav-scrolled: rgba(11, 11, 16, 0.94);
-  --color-nav-text:   #e6eaf0;
-  --color-brand-text: #f0f2f5;
-  --color-icon:       #c0c8d0;
-  --color-placeholder: #565b66;
-  --color-scrollbar:  #2a2a35;
-  --color-scrollbar-hover: #3f3f50;
-  --color-selection:  rgba(239, 68, 68, 0.85);
-  --color-separator:  #444;
+  --color-nav:        rgba(255, 255, 255, 0.85);
+  --color-nav-solid:  #ffffff;
+  --color-nav-scrolled: rgba(255, 255, 255, 0.96);
+  --color-nav-text:   #484848;
+  --color-brand-text: #484848;
+  --color-icon:       #767676;
+  --color-placeholder: #b0b0b0;
+  --color-scrollbar:  #e5e5e5;
+  --color-scrollbar-hover: #c9c9c9;
+  --color-selection:  rgba(255, 90, 95, 0.25);
+  --color-separator:  #ebebeb;
 
-  /* Shadows: on a dark page they read as lift, not as a black outline. */
-  --shadow-nav:   0 4px 28px rgba(0, 0, 0, 0.4);
-  --shadow-card:  0 16px 50px rgba(0, 0, 0, 0.28);
-  --shadow-panel: 0 24px 60px rgba(0, 0, 0, 0.5);
-  --shadow-fab:   0 10px 30px rgba(0, 0, 0, 0.45);
-  --shadow-fab-hover: 0 14px 34px rgba(0, 0, 0, 0.5);
-  --shadow-drop:  0 20px 50px rgba(239, 68, 68, 0.22);
-  --shadow-drop-soft: 0 14px 36px rgba(239, 68, 68, 0.2);
-  --shadow-drop-lg: 0 28px 70px rgba(0, 0, 0, 0.5);
-  --shadow-drop-lg-hover: 0 34px 88px rgba(0, 0, 0, 0.55);
-  --shadow-card-inset: 0 12px 40px rgba(0, 0, 0, 0.25);
+  /* Shadows: on a light page they read as soft lift, never a black outline. */
+  --shadow-nav:   0 2px 16px rgba(0, 0, 0, 0.08);
+  --shadow-card:  0 6px 20px rgba(0, 0, 0, 0.08);
+  --shadow-panel: 0 16px 40px rgba(0, 0, 0, 0.12);
+  --shadow-fab:   0 6px 16px rgba(0, 0, 0, 0.18);
+  --shadow-fab-hover: 0 8px 22px rgba(0, 0, 0, 0.22);
+  --shadow-drop:  0 20px 50px rgba(255, 90, 95, 0.20);
+  --shadow-drop-soft: 0 14px 36px rgba(255, 90, 95, 0.18);
+  --shadow-drop-lg: 0 28px 70px rgba(0, 0, 0, 0.14);
+  --shadow-drop-lg-hover: 0 34px 88px rgba(0, 0, 0, 0.18);
+  --shadow-card-inset: 0 2px 10px rgba(0, 0, 0, 0.05);
 
-  /* Ambient light behind the page */
-  --aurora: radial-gradient(680px circle at 10% -8%,  rgba(239, 68, 68, 0.15), transparent 68%),
-            radial-gradient(560px circle at 94% 6%,   rgba(45, 212, 191, 0.08), transparent 68%),
-            radial-gradient(720px circle at 48% 110%, rgba(239, 68, 68, 0.07), transparent 70%);
-  --grain-opacity: 0.022;
+  /* Ambient light behind the page — faint rausch/babu washes on white */
+  --aurora: radial-gradient(680px circle at 10% -8%,  rgba(255, 90, 95, 0.07), transparent 68%),
+            radial-gradient(560px circle at 94% 6%,   rgba(0, 166, 153, 0.06), transparent 68%),
+            radial-gradient(720px circle at 48% 110%, rgba(215, 4, 102, 0.05), transparent 70%);
+  --grain-opacity: 0.015;
 }
 
 
@@ -207,14 +222,14 @@ img, svg, video { display: block; max-width: 100%; }
   --bs-border-color: var(--color-border);
   --bs-link-color: var(--color-red);
   --bs-link-hover-color: var(--color-red-bright);
-  --bs-link-color-rgb: 239, 68, 68;
-  --bs-link-hover-color-rgb: 248, 113, 113;
+  --bs-link-color-rgb: 255, 90, 95;
+  --bs-link-hover-color-rgb: 224, 72, 77;
   --bs-emphasis-color: var(--color-text);
   --bs-secondary-color: var(--color-text-dim);
-  --bs-secondary-bg: var(--color-bg-card);
+  --bs-secondary-bg: var(--color-bg-sunken);
   --bs-tertiary-color: var(--color-text-muted);
   --bs-heading-color: var(--color-heading);
-  --bs-emphasis-color-rgb: 232, 232, 239;
+  --bs-emphasis-color-rgb: 72, 72, 72;
 }
 
 /* .container is deliberately NOT remapped here: it is the body wrapper on
@@ -341,8 +356,7 @@ body::after {
   height: 34px;
   object-fit: contain;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--color-border-hover);
-  filter: drop-shadow(0 4px 12px rgba(239, 68, 68, 0.22));
+  filter: drop-shadow(0 4px 12px rgba(255, 90, 95, 0.35));
 }
 .topbar__brand .brand-accent { color: var(--color-red); }
 
@@ -354,7 +368,7 @@ body::after {
   padding: 0;
   background: none;
   border: 1px solid var(--color-border-hover);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   cursor: pointer;
   align-items: center;
   justify-content: center;
@@ -397,7 +411,7 @@ body::after {
   color: var(--color-icon);
   background: none;
   border: 1px solid var(--color-border-hover);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   cursor: pointer;
   transition: color 0.2s, border-color 0.2s, background 0.2s, transform 0.2s var(--ease);
 }
@@ -453,19 +467,20 @@ body::after {
 }
 .topbar__list a {
   display: block;
-  padding: 9px 14px;
-  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
   font-family: var(--font-heading);
   font-size: 0.9rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--color-text-dim);
   white-space: nowrap;
   transition: color 0.2s, background 0.2s;
 }
 .topbar__list a:hover,
-.topbar__list a:focus-visible { color: var(--color-nav-text); background: var(--color-bg-hover); }
+.topbar__list a:focus-visible { color: var(--color-text); background: var(--color-bg-hover); }
 .topbar__list a.active {
-  color: var(--color-heading);
+  color: var(--color-red-bright);
+  font-weight: 700;
   background: var(--color-red-dim);
   box-shadow: inset 0 0 0 1px var(--color-red-border);
 }
@@ -475,9 +490,38 @@ body::after {
 .topbar .topbar__cta {
   margin-top: 10px;
   padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-pill);
   font-size: 0.85rem;
   text-align: center;
   white-space: nowrap;
+}
+/* The text label only appears on the desktop bar; on mobile the CTA is an
+   icon-only tile inside the dropdown. */
+.topbar__cta-label { display: none; }
+
+/* Cart: a ghost circle button with a rausch badge, Airbnb-style. Written as
+   .topbar .topbar__cta--cart so it outranks the .topbar .topbar__cta padding. */
+.topbar .topbar__cta--cart {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  margin-top: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-card);
+  color: var(--color-icon);
+  box-shadow: none;
+}
+.topbar .topbar__cta--cart:hover,
+.topbar .topbar__cta--cart:focus-visible {
+  background: var(--color-red-dim);
+  border-color: var(--color-red-border);
+  color: var(--color-red);
+  box-shadow: none;
+  transform: none;
 }
 
 /* Desktop: horizontal bar, menu always visible.
@@ -501,6 +545,7 @@ body::after {
   /* Paired selectors: .btn sets display at (0,1,0) later in this file, so
      the CTA needs (0,2,0) to be able to change it. */
   .topbar .topbar__cta { display: inline-flex; margin-top: 0; margin-left: 0.5rem; }
+  .topbar .topbar__cta .topbar__cta-label { display: inline; }
   /* The hamburger is out of the row, so the toggle no longer needs to hold
      the row open on its own. */
   .topbar__theme { margin-left: 0.5rem; }
@@ -536,13 +581,11 @@ body::after {
     -webkit-transform: translateZ(0);
     transform: translateZ(0);
   }
-  .topbar .topbar__cta { display: flex; align-items: center; justify-content: center; padding: 0.75rem 1rem; }
-  .topbar .topbar__cta span.sr-only {
-      position: static; width: auto; height: auto; margin-left: 0.5rem; overflow: visible; clip: auto;
-  }
+  .topbar .topbar__cta { display: flex; align-items: center; justify-content: center; padding: 0.75rem 1rem; border-radius: var(--radius-pill); }
+  .topbar .topbar__cta--cart { width: 44px; height: 44px; padding: 0; }
   .topbar__actions {
     display: flex;
-    align-items: stretch;
+    align-items: center;
     gap: 0.75rem;
     margin: 0.75rem 0 0;
   }
@@ -639,14 +682,12 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.5rem 1.15rem;
+  padding: 0.65rem 1.35rem;
   border: 1px solid transparent;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   font-family: var(--font-heading);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
@@ -668,11 +709,11 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   --bs-btn-active-bg: var(--color-red-deep);
   --bs-btn-active-border-color: transparent;
   --bs-btn-disabled-bg: var(--color-red-deep);
-  --bs-btn-focus-shadow-rgb: 239, 68, 68;
+  --bs-btn-focus-shadow-rgb: 255, 90, 95;
   background: var(--grad-fill);
   border-color: transparent;
   color: var(--color-on-brand);
-  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.28);
+  box-shadow: 0 6px 20px rgba(255, 90, 95, 0.28);
 }
 .btn-primary:hover,
 .btn-primary:focus-visible {
@@ -680,7 +721,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   border-color: transparent;
   color: var(--color-on-brand);
   transform: translateY(-1px);
-  box-shadow: 0 10px 26px rgba(239, 68, 68, 0.4);
+  box-shadow: 0 10px 26px rgba(255, 90, 95, 0.4);
 }
 .btn-primary:active { transform: translateY(0); }
 
@@ -692,7 +733,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   --bs-btn-hover-bg: var(--color-red-dim);
   --bs-btn-hover-border-color: var(--color-red-border);
   --bs-btn-active-bg: var(--color-red-dim);
-  --bs-btn-focus-shadow-rgb: 239, 68, 68;
+  --bs-btn-focus-shadow-rgb: 255, 90, 95;
   background: transparent;
   border-color: var(--color-border-hover);
   color: var(--color-text);
@@ -703,7 +744,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   border-color: var(--color-red-border);
   color: var(--color-red-bright);
   transform: translateY(-1px);
-  box-shadow: 0 8px 22px rgba(239, 68, 68, 0.12);
+  box-shadow: 0 8px 22px rgba(255, 90, 95, 0.12);
 }
 .btn-secondary:active { transform: translateY(0); }
 
@@ -841,8 +882,8 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   animation: dotPulse 2s var(--ease) infinite;
 }
 @keyframes dotPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
-  70%      { box-shadow: 0 0 0 7px rgba(239, 68, 68, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 90, 95, 0.45); }
+  70%      { box-shadow: 0 0 0 7px rgba(255, 90, 95, 0); }
 }
 
 /* Standalone brand mark above inner-page titles. */
@@ -854,7 +895,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   transition: filter 0.45s var(--ease), transform 0.45s var(--ease);
 }
 .logo img:hover {
-  filter: drop-shadow(0 18px 48px rgba(239, 68, 68, 0.32));
+  filter: drop-shadow(0 18px 48px rgba(255, 90, 95, 0.32));
   transform: translateY(-3px);
 }
 
@@ -1121,12 +1162,12 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   max-width: 200px;
   height: auto;
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-drop-lg), 0 0 60px rgba(239, 68, 68, 0.14);
+  box-shadow: var(--shadow-drop-lg), 0 0 60px rgba(255, 90, 95, 0.14);
   transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
 }
 .product-hero-img img:hover {
   transform: translateY(-4px) scale(1.02);
-  box-shadow: var(--shadow-drop-lg-hover), 0 0 80px rgba(239, 68, 68, 0.2);
+  box-shadow: var(--shadow-drop-lg-hover), 0 0 80px rgba(255, 90, 95, 0.2);
 }
 
 .hero-desc {
@@ -1192,7 +1233,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
 .notify-band:hover {
   border-color: var(--color-red-border);
   transform: translateY(-3px);
-  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.12);
 }
 .notify-title {
   font-family: var(--font-heading);
@@ -1223,14 +1264,14 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.28);
+  box-shadow: 0 6px 20px rgba(255, 90, 95, 0.28);
   transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
               background var(--dur) var(--ease);
 }
 .notify-form button:hover {
   background: var(--grad-fill-hover);
   transform: translateY(-1px);
-  box-shadow: 0 10px 26px rgba(239, 68, 68, 0.4);
+  box-shadow: 0 10px 26px rgba(255, 90, 95, 0.4);
 }
 
 /* --------------------------------------------------------------------------
@@ -1256,7 +1297,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   :is(input:not([type="hidden"]):not([type="checkbox"]), textarea):focus {
   border-color: var(--color-red);
   background: var(--color-bg-hover);
-  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+  box-shadow: 0 0 0 3px rgba(255, 90, 95, 0.12);
 }
 
 .notify-form input { max-width: 320px; }
@@ -1288,26 +1329,27 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
 .social a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 14px;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   background: var(--color-bg-card);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: 50%;
   color: var(--color-text-dim);
-  font-family: var(--font-heading);
-  font-size: 0.83rem;
-  font-weight: 500;
   transition: color 0.25s var(--ease), border-color 0.25s var(--ease),
-              background 0.25s var(--ease), transform 0.25s var(--ease);
+              background 0.25s var(--ease), transform 0.25s var(--ease),
+              box-shadow 0.25s var(--ease);
 }
 .social a:hover,
 .social a:focus-visible {
-  color: var(--color-red-bright);
+  color: var(--color-red);
   border-color: var(--color-red-border);
   background: var(--color-red-dim);
   transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 90, 95, 0.15);
 }
-.social a svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
+.social a svg { width: 17px; height: 17px; fill: currentColor; flex-shrink: 0; }
 
 .footer-tagline {
   font-family: var(--font-heading);
@@ -1392,7 +1434,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   background: var(--grad-fill);
   border-color: transparent;
   color: var(--color-on-brand);
-  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.28);
+  box-shadow: 0 6px 20px rgba(255, 90, 95, 0.28);
 }
 .error-actions a:hover,
 .error-actions a:focus-visible {
@@ -1406,7 +1448,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   background: var(--grad-fill-hover);
   border-color: transparent;
   color: var(--color-on-brand);
-  box-shadow: 0 10px 26px rgba(239, 68, 68, 0.4);
+  box-shadow: 0 10px 26px rgba(255, 90, 95, 0.4);
 }
 
 /* --------------------------------------------------------------------------
@@ -1466,19 +1508,19 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   inset: 0;
   border-radius: 50%;
 }
-.biz-spinner::before { border: 3px solid rgba(239, 68, 68, 0.1); }
+.biz-spinner::before { border: 3px solid rgba(255, 90, 95, 0.1); }
 .biz-spinner::after {
   border: 3px solid transparent;
   border-top-color: var(--color-red);
   border-right-color: var(--color-red);
   animation: spin 0.85s linear infinite;
-  filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.5));
+  filter: drop-shadow(0 0 6px rgba(255, 90, 95, 0.5));
 }
-.biz-spinner-ring { position: absolute; border-radius: 50%; border: 1px solid rgba(239, 68, 68, 0.2); }
+.biz-spinner-ring { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 90, 95, 0.2); }
 .biz-spinner-ring--outer { inset: -10px; animation: ringPulse 2.2s ease-in-out infinite; }
 .biz-spinner-ring--inner {
   inset: 6px;
-  border-top-color: rgba(239, 68, 68, 0.4);
+  border-top-color: rgba(255, 90, 95, 0.4);
   border-right-color: transparent;
   border-bottom-color: transparent;
   border-left-color: transparent;
@@ -1492,7 +1534,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   height: 8px;
   border-radius: 50%;
   background: var(--color-red);
-  box-shadow: 0 0 10px rgba(239, 68, 68, 0.8);
+  box-shadow: 0 0 10px rgba(255, 90, 95, 0.8);
   animation: dotBreath 1.4s ease-in-out infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -1824,7 +1866,7 @@ textarea:focus-visible { outline-offset: 1px; }
 .project-card:hover .project-logo {
   transform: scale(1.05);
   border-color: var(--color-red-border);
-  box-shadow: 0 0 24px rgba(239, 68, 68, 0.18);
+  box-shadow: 0 0 24px rgba(255, 90, 95, 0.18);
 }
 .project-title {
   font-family: var(--font-heading);
@@ -1869,7 +1911,7 @@ textarea:focus-visible { outline-offset: 1px; }
   background: var(--grad);
   border-color: transparent;
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.32);
+  box-shadow: 0 8px 24px rgba(255, 90, 95, 0.32);
 }
 
 /* --- Team cards ---------------------------------------------------------- */
@@ -1999,7 +2041,7 @@ textarea:focus-visible { outline-offset: 1px; }
   background: var(--color-amber-dim);
   border-color: var(--color-amber);
   transform: translateY(-2px);
-  box-shadow: 0 0 20px rgba(234, 179, 8, 0.18);
+  box-shadow: 0 0 20px rgba(217, 119, 6, 0.18);
 }
 
 /* Closing line under the team grid. */
@@ -2112,14 +2154,14 @@ textarea:focus-visible { outline-offset: 1px; }
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.28);
+  box-shadow: 0 6px 20px rgba(255, 90, 95, 0.28);
   transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
               transform var(--dur) var(--ease);
 }
 .contact-form button:hover {
   background: var(--grad-fill-hover);
   transform: translateY(-1px);
-  box-shadow: 0 10px 26px rgba(239, 68, 68, 0.4);
+  box-shadow: 0 10px 26px rgba(255, 90, 95, 0.4);
 }
 .contact-form button:active { transform: translateY(0); }
 

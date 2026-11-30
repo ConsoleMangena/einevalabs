@@ -70,7 +70,7 @@
                   values cannot drift apart. Leaving it blank is fine.
               --}}
               <label for="contact-department">What do you need? <span style="color: var(--color-text-muted); font-weight: 400;">(optional)</span></label>
-              <select id="contact-department" name="department" style="width: 100%; border: 1px solid rgba(100,116,139,0.3); padding: 0.75rem 1rem; border-radius: 8px; background: transparent; color: inherit; font-family: inherit; font-size: 0.95rem;">
+              <select id="contact-department" name="department" style="width: 100%; border: 1px solid rgba(118,118,118,0.35); padding: 0.75rem 1rem; border-radius: 8px; background: transparent; color: inherit; font-family: inherit; font-size: 0.95rem;">
                 <option value="">Not sure / not specified</option>
                 @foreach(config('departments', []) as $department)
                   <option value="{{ $department['slug'] }}" @selected(old('department') === $department['slug'])>{{ $department['label'] }}: {{ $department['blurb'] }}</option>
@@ -117,7 +117,7 @@
             <form action="{{ route('newsletter.subscribe') }}" method="post" class="subscribe-form" aria-label="Subscribe to newsletter">
               @csrf
               <div class="field" style="margin-bottom: 0.75rem;">
-                <input type="email" name="email" placeholder="your@email.com" required style="width: 100%; border: 1px solid rgba(100,116,139,0.3); padding: 0.75rem 1rem; border-radius: 8px; background: transparent; color: inherit; font-family: inherit;">
+                <input type="email" name="email" placeholder="your@email.com" required style="width: 100%; border: 1px solid rgba(118,118,118,0.35); padding: 0.75rem 1rem; border-radius: 8px; background: transparent; color: inherit; font-family: inherit;">
               </div>
               <input type="checkbox" name="botcheck" class="hidden">
               <button type="submit" style="width: 100%; padding: 0.75rem; border-radius: 8px; font-weight: 600; cursor: pointer;">Subscribe</button>
