@@ -6,6 +6,7 @@
 @section('og_url', 'https://eineva.co.zw/projects')
 @section('og_title', 'Projects - EINEVA Labs | Software, Security & Visualisation')
 @section('og_description', 'Explore projects by EINEVA Labs - including SiteSurveyor for Engineers, with Personal and Enterprise accounts.')
+@section('og_image', asset('assets/images/og/og-projects.png'))
 
 @section('content')
     <div class="logo">

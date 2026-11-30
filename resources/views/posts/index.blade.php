@@ -2,6 +2,7 @@
 
 @section('title', 'Blog - EINEVA Labs')
 @section('description', 'Cybersecurity research, threat intelligence and security engineering writing from EINEVA Labs.')
+@section('og_image', asset('assets/images/og/og-blog.png'))
 
 @section('content')
 <style>

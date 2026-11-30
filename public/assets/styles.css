@@ -2421,3 +2421,54 @@ textarea:focus-visible { outline-offset: 1px; }
   color: var(--color-text-dim);
   font-variant-numeric: tabular-nums;
 }
+
+/* --------------------------------------------------------------------------
+   20. Services sub-nav + per-department quote CTA
+   -------------------------------------------------------------------------- */
+.dept-nav {
+  position: sticky;
+  top: calc(var(--nav) + 10px);
+  z-index: 900;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 2.5rem;
+  padding: 0.4rem;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.dept-nav a {
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-dim);
+  white-space: nowrap;
+  transition: color 0.2s, background 0.2s;
+}
+.dept-nav a:hover,
+.dept-nav a:focus-visible {
+  color: var(--color-text);
+  background: var(--color-bg-hover);
+}
+.dept-block { scroll-margin-top: calc(var(--nav) + 84px); }
+.dept-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.dept-cta { flex: 0 0 auto; }
+@media (max-width: 576px) {
+  .dept-nav { top: calc(var(--nav) + 6px); }
+  .dept-nav a { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
+}

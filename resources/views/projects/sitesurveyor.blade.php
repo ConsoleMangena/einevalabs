@@ -6,6 +6,7 @@
 @section('og_url', 'https://eineva.co.zw/sitesurveyor')
 @section('og_title', 'SiteSurveyor Framework - EINEVA Labs')
 @section('og_description', 'A complete framework for developing surveying systems with OpenClaw AI automation and Solana blockchain, built with Rust, Tauri, and WebAssembly.')
+@section('og_image', asset('assets/images/og/og-projects.png'))
 
 @section('footer_tagline', 'Technology research, engineering and visualisation for Africa')
 
