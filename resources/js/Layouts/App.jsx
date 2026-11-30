@@ -26,9 +26,18 @@ const NAV = [
   { href: '/services', name: 'services', label: 'Services' },
   { href: '/projects', name: 'projects', label: 'Projects' },
   { href: '/team', name: 'team', label: 'Team' },
-  { href: '/blog', name: 'posts.index', label: 'Blog', prefix: '/blog' },
+  { href: '/blog', name: 'posts.index', label: 'Blog', prefix: '/blog', plain: true },
   { href: '/contact', name: 'contact', label: 'Contact' },
 ];
+
+
+/* Blade-rendered destinations (/store, /cart, /blog) are not Inertia pages:
+   an Inertia visit to them returns 200 HTML the router can't swap, so the
+   click silently does nothing. Use a plain anchor (full page load) for those. */
+function NavAnchor({ item, children, ...props }) {
+  if (item.plain) return <a href={item.href} {...props}>{children}</a>;
+  return <Link href={item.href} {...props}>{children}</Link>;
+}
 
 function Brand({ className = '' }) {
   return (
@@ -81,9 +90,9 @@ export default function App({ children }) {
               {NAV.map((item) => (
                 <NavigationMenuItem key={item.name}>
                   <NavigationMenuLink asChild data-active={isActive(item) || undefined}>
-                    <Link href={item.href} aria-current={isActive(item) ? 'page' : undefined}>
+                    <NavAnchor item={item} aria-current={isActive(item) ? 'page' : undefined}>
                       {item.label}
-                    </Link>
+                    </NavAnchor>
                   </NavigationMenuLink>
                 </NavigationMenuItem>
               ))}
@@ -92,16 +101,16 @@ export default function App({ children }) {
 
           <div className="flex items-center gap-2">
             <Button asChild size="sm" title="EINEVA Marketplace" className="max-sm:hidden">
-              <Link href="/store" aria-label="EINEVA Marketplace, EINEVA Labs store">
+              <a href="/store" aria-label="EINEVA Marketplace, EINEVA Labs store">
                 <ShoppingCart size={16} strokeWidth={2.2} aria-hidden="true" />
                 <span>Marketplace</span>
                 <span className="sr-only">EINEVA Marketplace</span>
-              </Link>
+              </a>
             </Button>
 
             {cartCount > 0 && (
               <Button asChild variant="ghost" size="icon" className="relative" aria-label={`Cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}>
-                <Link href="/cart">
+                <a href="/cart">
                   <ShoppingCart size={20} strokeWidth={2} aria-hidden="true" />
                   <span
                     aria-hidden="true"
@@ -109,7 +118,7 @@ export default function App({ children }) {
                   >
                     {cartCount}
                   </span>
-                </Link>
+                </a>
               </Button>
             )}
 
@@ -129,23 +138,23 @@ export default function App({ children }) {
                 <nav className="flex flex-col gap-1 px-6" aria-label="Mobile">
                   {NAV.map((item) => (
                     <SheetClose asChild key={item.name}>
-                      <Link
-                        href={item.href}
+                      <NavAnchor
+                        item={item}
                         aria-current={isActive(item) ? 'page' : undefined}
                         className={`rounded-md px-3 py-2.5 text-[0.95rem] font-medium transition-colors hover:bg-accent hover:text-accent-foreground ${
                           isActive(item) ? 'bg-accent text-accent-foreground' : 'text-foreground/80'
                         }`}
                       >
                         {item.label}
-                      </Link>
+                      </NavAnchor>
                     </SheetClose>
                   ))}
                   <SheetClose asChild>
                     <Button asChild className="mt-3 w-full">
-                      <Link href="/store">
+                      <a href="/store">
                         <ShoppingCart size={16} strokeWidth={2.2} aria-hidden="true" />
                         Marketplace
-                      </Link>
+                      </a>
                     </Button>
                   </SheetClose>
                 </nav>
@@ -181,7 +190,7 @@ export default function App({ children }) {
               <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.95rem' }}>
                 <li><Link href="/" style={{ color: 'var(--color-text-dim)', textDecoration: 'none' }}>Home</Link></li>
                 <li><Link href="/services" style={{ color: 'var(--color-text-dim)', textDecoration: 'none' }}>Services</Link></li>
-                <li><Link href="/blog" style={{ color: 'var(--color-text-dim)', textDecoration: 'none' }}>Blog</Link></li>
+                <li><a href="/blog" style={{ color: 'var(--color-text-dim)', textDecoration: 'none' }}>Blog</a></li>
                 <li><Link href="/ethics" style={{ color: 'var(--color-text-dim)', textDecoration: 'none' }}>Ethics</Link></li>
                 <li><Link href="/contact" style={{ color: 'var(--color-text-dim)', textDecoration: 'none' }}>Contact Us</Link></li>
               </ul>
