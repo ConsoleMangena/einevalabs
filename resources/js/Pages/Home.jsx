@@ -102,14 +102,6 @@ export default function Home() {
             <p className="hero-sub" style={{ fontSize: '0.95rem', marginTop: '1rem' }}>
               Every engagement is carried out ethically, with written authorisation and an agreed scope.
             </p>
-            <div className="hero-actions" style={{ marginTop: '2rem' }}>
-              <Button asChild>
-                <Link href="/services">Explore capabilities &rarr;</Link>
-              </Button>
-              <Button asChild variant="secondary">
-                <Link href="/contact">Get in touch</Link>
-              </Button>
-            </div>
           </div>
           <div className="col-lg-5 text-center text-lg-end">
             <div className="hero-logo">
