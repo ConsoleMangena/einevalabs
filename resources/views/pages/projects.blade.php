@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
 @section('title', 'Projects - EINEVA Labs | Software, Security & Visualisation')
-@section('description', 'Explore projects by EINEVA Labs: SiteSurveyor for Engineers and BizIntel, both built by our software engineers using AI and blockchain.')
+@section('description', 'Explore projects by EINEVA Labs: SiteSurveyor for Engineers, built by our software engineers using AI and blockchain.')
 @section('canonical', 'https://eineva.co.zw/projects')
 @section('og_url', 'https://eineva.co.zw/projects')
 @section('og_title', 'Projects - EINEVA Labs | Software, Security & Visualisation')
-@section('og_description', 'Explore projects by EINEVA Labs - including SiteSurveyor for Engineers, with Personal and Enterprise accounts, and the open-source BizIntel enterprise intelligence platform.')
+@section('og_description', 'Explore projects by EINEVA Labs - including SiteSurveyor for Engineers, with Personal and Enterprise accounts.')
 
 @section('content')
     <div class="logo">
@@ -18,7 +18,7 @@
     <div class="projects-grid" style="margin-bottom: var(--section-gap);">
       <div class="row g-4">
         <div class="col-lg-6">
-          <div class="project-card h-100" style="background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.94)), url('{{ asset('assets/images/software_bg.jpg') }}'); background-size: cover; background-position: center; border: 1px solid var(--border);">
+          <div class="project-card h-100" style="background: var(--color-bg-card); border: 1px solid var(--color-border);">
             <div class="project-header">
               <img src="{{ asset('assets/images/logos/sitesurveyor.jpeg') }}" alt="SiteSurveyor for Engineers logo" class="project-logo" width="80" height="80" loading="lazy">
               <div>
@@ -29,20 +29,6 @@
             </div>
             <p class="project-desc">A framework for surveying systems. Built with Rust, WebAssembly, and Tauri, it integrates OpenClaw AI for automation and the Solana blockchain for secure records.</p>
             <a href="{{ route('projects.sitesurveyor') }}" class="project-link">View SiteSurveyor details &rarr;</a>
-          </div>
-        </div>
-        <div class="col-lg-6">
-          <div class="project-card h-100" style="background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.94)), url('{{ asset('assets/images/software_bg.jpg') }}'); background-size: cover; background-position: center; border: 1px solid var(--border);">
-            <div class="project-header">
-              <img src="{{ asset('assets/images/logos/bizintel2.png') }}" alt="BizIntel logo" class="project-logo" width="80" height="80" loading="lazy">
-              <div>
-                <h2 class="project-title">BizIntel Framework</h2>
-                <p class="project-tagline">AI-Powered Enterprise Intelligence System</p>
-              </div>
-              <span class="dept-tag" data-dept="software">Software</span>
-            </div>
-            <p class="project-desc">An open-source enterprise intelligence platform. It uses the Solana blockchain for data integrity and OpenClaw AI for market monitoring and operational analysis.</p>
-            <a href="{{ route('projects.bizintel') }}" class="project-link">View BizIntel details &rarr;</a>
           </div>
         </div>
       </div>

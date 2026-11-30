@@ -49,8 +49,4 @@ class PageController extends Controller
         return view('projects.sitesurveyor');
     }
 
-    public function bizintel()
-    {
-        return view('projects.bizintel');
-    }
 }

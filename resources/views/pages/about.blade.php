@@ -144,7 +144,7 @@
         </div>
         <div class="timeline-item">
           <h4>Shipping Products</h4>
-          <p>Turning that capability into our own tools rather than only client work. BizIntel and SiteSurveyor are live, and they are how we test our own methods.</p>
+          <p>Turning that capability into our own tools rather than only client work. SiteSurveyor is live, and it is how we test our own methods.</p>
         </div>
         <div class="timeline-item">
           <h4>Full Operations</h4>
