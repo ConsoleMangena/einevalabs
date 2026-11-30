@@ -35,7 +35,7 @@ function Brand({ className = '' }) {
     <Link href="/" className={`flex items-center gap-2.5 font-bold text-lg text-foreground no-underline ${className}`} aria-label="EINEVA Labs home">
       <img src="/assets/logo/einevalabs.png" alt="" width="32" height="32" />
       <span>
-        EINEVA <span className="text-primary">LABS</span>
+        EINEVA <span className="text-primary!">LABS</span>
       </span>
     </Link>
   );
@@ -70,13 +70,13 @@ export default function App({ children }) {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 w-full border-b border-border bg-background/85 backdrop-blur-md transition-shadow ${scrolled ? 'shadow-sm' : ''}`}
+        className={`sticky top-0 z-40 w-full border-b border-border bg-background/85 backdrop-blur-md transition-shadow ${scrolled ? 'shadow-sm!' : ''}`}
       >
         <div className="mx-auto flex h-[68px] w-full max-w-[1160px] items-center justify-between gap-4 px-4 sm:px-8">
           <Brand />
 
           {/* Desktop navigation */}
-          <NavigationMenu viewport={false} className="hidden lg:flex">
+          <NavigationMenu viewport={false} className="max-lg:hidden">
             <NavigationMenuList>
               {NAV.map((item) => (
                 <NavigationMenuItem key={item.name}>
@@ -91,7 +91,7 @@ export default function App({ children }) {
           </NavigationMenu>
 
           <div className="flex items-center gap-2">
-            <Button asChild size="sm" title="EINEVA Marketplace" className="hidden sm:inline-flex">
+            <Button asChild size="sm" title="EINEVA Marketplace" className="max-sm:hidden">
               <Link href="/store" aria-label="EINEVA Marketplace, EINEVA Labs store">
                 <ShoppingCart size={16} strokeWidth={2.2} aria-hidden="true" />
                 <span>Marketplace</span>
@@ -105,7 +105,7 @@ export default function App({ children }) {
                   <ShoppingCart size={20} strokeWidth={2} aria-hidden="true" />
                   <span
                     aria-hidden="true"
-                    className="absolute -top-1 -right-1 flex min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[0.65rem] font-bold leading-none text-primary-foreground"
+                    className="absolute -top-1 -right-1 flex min-w-4 items-center justify-center rounded-full bg-primary! px-1 text-[0.65rem] font-bold leading-none text-primary-foreground"
                   >
                     {cartCount}
                   </span>
