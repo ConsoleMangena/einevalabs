@@ -1,0 +1,138 @@
+import { Head, Link } from '@inertiajs/react';
+import App from '@/Layouts/App';
+
+export default function About() {
+  return (
+    <App>
+      <Head
+        title="About - EINEVA Labs | Technology Research Lab"
+        description="EINEVA Labs is a technology research lab in Gweru, Zimbabwe. We investigate complex systems, build what should exist, and make it all visible — across software engineering, immersive CGI & film, frontend development, and cybersecurity."
+      >
+        <link rel="canonical" href="https://eineva.co.zw/about" />
+        <meta property="og:url" content="https://eineva.co.zw/about" />
+        <meta property="og:title" content="About - EINEVA Labs | Technology Research Lab" />
+        <meta property="og:description" content="A technology research lab in Gweru, Zimbabwe. We investigate complex systems, build what should exist, and make it all visible." />
+      </Head>
+
+      <div className="about-hero">
+        <div className="row align-items-center g-5">
+          <div className="col-lg-7">
+            <div className="hero-badge">About Us</div>
+            <h1 className="page-title" style={{ textAlign: 'left' }}>About EINEVA Labs</h1>
+            <p style={{ fontSize: '1.1rem', color: 'var(--color-text-dim)' }}>
+              We are a technology research lab in Gweru, Zimbabwe. We investigate complex systems, build
+              what should exist, and make it all visible. That work covers software engineering,
+              immersive CGI &amp; film, frontend development, and cybersecurity. Startups, businesses, public institutions and
+              independent developers draw on every part of it.
+            </p>
+            <p style={{ fontSize: '1.1rem', color: 'var(--color-text-dim)' }}>
+              These capabilities sit together because the hard problems straddle them. A breach nobody
+              understands does not get fixed. A system that is never visualised does not get adopted. An
+              explanation not built on a real finding is just decoration. Most engagements need more than
+              one of these, which is the entire reason for the structure.
+            </p>
+            <p style={{ fontSize: '1.1rem', color: 'var(--color-text-dim)' }}>
+              None of it changes how we work. Every engagement is authorised in writing, scoped in advance,
+              and bounded by agreed rules. Those are conditions, not optional extras. And every
+              offensive technique we use to prove a weakness is the same technique we then use to close it.
+            </p>
+          </div>
+          <div className="col-lg-5 text-center text-lg-end">
+            <div className="hero-logo">
+              <img src="/assets/logo/einevalabs.png" alt="EINEVA Labs" width="150" height="150" loading="eager" style={{ maxWidth: '100%', height: 'auto', display: 'inline-block' }} />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Stats */}
+      <div className="stats-row">
+        <div className="row g-3">
+          {[
+            ['software', '2', 'Products Shipped'],
+            ['three_d', '100%', 'Authorised Work'],
+            ['cyber', '3', 'Practices'],
+            [null, 'ZW', 'Based In'],
+          ].map(([dept, num, label]) => (
+            <div className="col-6 col-md-3" key={label}>
+              <div className={`stat-card${dept ? ' dept-block' : ''}`} data-dept={dept || undefined}>
+                <div className="stat-number">{num}</div>
+                <div className="stat-label">{label}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Mission & Vision */}
+      <div className="mv-section">
+        <div className="row g-4">
+          <div className="col-md-6">
+            <div className="mv-card">
+              <div className="mv-icon" aria-hidden="true"><svg width="28" height="28" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3v1.5M3 21v-6m0 0 2.77-.693a9 9 0 0 1 6.208.682l.108.054a9 9 0 0 0 6.086.71l3.114-.732a48.524 48.524 0 0 1-.005-10.499l-3.11.732a9 9 0 0 1-6.085-.711l-.108-.054a9 9 0 0 0-6.208-.682L3 4.5M3 15V4.5"/></svg></div>
+              <p className="mv-label">Our Mission</p>
+              <p>
+                To put high-quality security research, engineering and technical expertise where it matters
+                most. Secure, well-built and clearly explained systems should be available to Africa's
+                products, infrastructure and institutions, not only to the ones who can afford a
+                large vendor.
+              </p>
+            </div>
+          </div>
+          <div className="col-md-6">
+            <div className="mv-card">
+              <div className="mv-icon" aria-hidden="true"><svg width="28" height="28" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"/></svg></div>
+              <p className="mv-label">Our Vision</p>
+              <p>
+                A digitally capable Africa where organisations of any size can build secure software,
+                verify it properly and explain it clearly, with world-class research, tools and
+                talent available locally, and applied globally.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* How We Work */}
+      <div className="timeline-section">
+        <h2 className="section-title">How We Work</h2>
+        <div className="row g-4">
+          {[
+            ['M11.42 15.17L17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.665-4.665M18.75 10.5h.008v.008h-.008V10.5zm-15-7.5l4.665 4.665m0 0a1.5 1.5 0 0 1 0 2.121l-3 3a1.5 1.5 0 0 1-2.121 0l-3-3a1.5 1.5 0 0 1 0-2.121l3-3a1.5 1.5 0 0 1 2.121 0h.008z', 'Investigate, Build, Show', 'We find the weakness with authorised offensive testing, build the fix rather than only recommending it, then render the result so the people who own the system can see exactly what changed.'],
+            ['M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z', 'Authorised & Scoped', 'No engagement starts without written permission, a verified scope, and agreed rules of engagement. We work inside those boundaries at all times.'],
+            ['M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z', 'Responsible Disclosure', 'We report findings to the client first and support them through remediation. We do not sell access, hold data hostage, or build tools meant to cause harm.'],
+          ].map(([icon, label, text]) => (
+            <div className="col-md-4" key={label}>
+              <div className="mv-card h-100">
+                <div className="mv-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={icon} /></svg></div>
+                <p className="mv-label">{label}</p>
+                <p>{text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p style={{ color: 'var(--color-text-dim)', fontSize: '0.95rem', margin: '1.75rem 0 0', textAlign: 'center' }}>
+          The full detail sits in our <Link href="/ethics">ethics &amp; responsible security policy</Link>.
+        </p>
+      </div>
+
+      {/* Timeline */}
+      <div className="timeline-section">
+        <h2 className="section-title">Our Journey</h2>
+        <div className="timeline">
+          {[
+            ['Research & Foundation', "Defining the vision, researching Africa's unique cybersecurity landscape, and laying the groundwork for the lab."],
+            ['Building Capability', 'Authorised offensive security and red teaming alongside defensive monitoring and incident response; software and product engineering; and immersive CGI & film and frontend development.'],
+            ['Shipping Products', 'Turning that capability into our own tools rather than only client work. SiteSurveyor is live, and it is how we test our own methods.'],
+            ['Full Operations', 'Open for engagements across Southern Africa, with pilots run alongside delivery so the methods keep improving under real conditions.'],
+          ].map(([h, p], i) => (
+            <div className="timeline-item" key={h}>
+              <h4>{h}</h4>
+              <p>{i === 2 ? (<>{'Turning that capability into our own tools rather than only client work. '}<a href="https://sitesurveyor.tech" target="_blank" rel="noopener">SiteSurveyor</a>{' is live, and it is how we test our own methods.'}</>) : p}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </App>
+  );
+}

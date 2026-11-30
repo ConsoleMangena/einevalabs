@@ -3,7 +3,46 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
-@theme {
-    --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+/* shadcn/ui theme tokens mapped onto the EINEVA Airbnb-style light palette.
+   The front-site design system lives in public/assets/styles.css (loaded by
+   the root template); these variables only serve shadcn components. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Same font as the rest of the site: DM Sans (Airbnb Cereal stand-in). */
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #ffffff;
+  --foreground: #484848;
+  --card: #ffffff;
+  --card-foreground: #484848;
+  --primary: #ff5a5f;
+  --primary-foreground: #ffffff;
+  --secondary: #f7f7f7;
+  --secondary-foreground: #484848;
+  --muted: #f7f7f7;
+  --muted-foreground: #767676;
+  --accent: rgba(255, 90, 95, 0.1);
+  --accent-foreground: #e0484d;
+  --border: #dddddd;
+  --input: #dddddd;
+  --ring: #ff5a5f;
 }
