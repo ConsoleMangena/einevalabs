@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'EINEVA Labs | Cybersecurity, Software Engineering & Digital Design - Zimbabwe')
-@section('description', 'Cybersecurity research, software engineering, and digital design. EINEVA Labs is an African technology research lab building, securing and explaining complex systems.')
+@section('title', 'EINEVA Labs | Software Engineering, Digital Design & Cybersecurity - Zimbabwe')
+@section('description', 'Software engineering, digital design, and cybersecurity research. EINEVA Labs is an African technology research lab building, securing and explaining complex systems.')
 @section('canonical', 'https://eineva.co.zw/')
 @section('og_url', 'https://eineva.co.zw/')
-@section('og_title', 'EINEVA Labs | Cybersecurity, Software Engineering & Digital Design - Zimbabwe')
-@section('og_description', 'An African technology research lab. Cybersecurity, software engineering, and digital design — under one roof, because the hard problems need all three.')
+@section('og_title', 'EINEVA Labs | Software Engineering, Digital Design & Cybersecurity - Zimbabwe')
+@section('og_description', 'An African technology research lab. Software engineering, digital design, and cybersecurity — under one roof, because the hard problems need all three.')
 
 @section('structured_data')
 <script type="application/ld+json">
@@ -16,7 +16,7 @@
   "name": "EINEVA Labs",
   "url": "https://eineva.co.zw/",
   "logo": "https://eineva.co.zw/assets/logo/einevalabs.png",
-  "description": "EINEVA Labs is a technology research lab. We investigate complex systems, build what should exist, and make it all visible, across cybersecurity, software engineering, and digital design.",
+  "description": "EINEVA Labs is a technology research lab. We investigate complex systems, build what should exist, and make it all visible, across software engineering, digital design, and cybersecurity.",
   "email": "info@eineva.co.zw",
   "telephone": "+263789575175",
   "address": {
@@ -46,7 +46,7 @@
               the data-text pair must match the visible text or the CSS glitch
               effect animates a different word.
           --}}
-          <h1 class="glitch-text" data-text="Cybersecurity, software engineering, and digital design.">Cybersecurity, software engineering, and digital design.</h1>
+          <h1 class="glitch-text" data-text="Software engineering, digital design, and cybersecurity.">Software engineering, digital design, and cybersecurity.</h1>
 
           <p class="hero-sub">
             <strong>Technology Research Lab</strong>. We investigate complex systems, build what should exist, and make it all visible. Three disciplines under one roof, because the hard problems need all three.
@@ -78,13 +78,6 @@
       </p>
       <div class="row g-4">
         <div class="col-lg-4">
-          <div class="mv-card h-100 dept-block" data-dept="cyber" style="background: var(--color-bg-card); border: 1px solid var(--color-border);">
-            <div class="mv-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg></div>
-            <p class="mv-label">Cybersecurity</p>
-            <p>Authorised penetration testing and red teaming on one side; continuous monitoring, detection engineering, hardening and incident response on the other. Security is two-sided, and we work both sides.</p>
-          </div>
-        </div>
-        <div class="col-lg-4">
           <div class="mv-card h-100 dept-block" data-dept="software" style="background: var(--color-bg-card); border: 1px solid var(--color-border);">
             <div class="mv-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0 0 21 18V6a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 6v12a2.25 2.25 0 0 0 2.25 2.25Z"/></svg></div>
             <p class="mv-label">Software Engineering</p>
@@ -96,6 +89,13 @@
             <div class="mv-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/></svg></div>
             <p class="mv-label">Creative Technology</p>
             <p>Animation, motion design and frontend development. Attack paths, architectures and datasets rendered as sequences or built as interactive scenes, plus the interface that carries them.</p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="mv-card h-100 dept-block" data-dept="cyber" style="background: var(--color-bg-card); border: 1px solid var(--color-border);">
+            <div class="mv-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg></div>
+            <p class="mv-label">Cybersecurity</p>
+            <p>Authorised penetration testing and red teaming on one side; continuous monitoring, detection engineering, hardening and incident response on the other. Security is two-sided, and we work both sides.</p>
           </div>
         </div>
       </div>

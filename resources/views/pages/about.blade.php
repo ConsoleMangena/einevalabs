@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'About - EINEVA Labs | Technology Research Lab')
-@section('description', 'EINEVA Labs is a technology research lab in Gweru, Zimbabwe. We investigate complex systems, build what should exist, and make it all visible — across cybersecurity, software engineering, and animation, motion design and frontend development.')
+@section('description', 'EINEVA Labs is a technology research lab in Gweru, Zimbabwe. We investigate complex systems, build what should exist, and make it all visible — across software engineering, animation, motion design, frontend development, and cybersecurity.')
 @section('canonical', 'https://eineva.co.zw/about')
 @section('og_url', 'https://eineva.co.zw/about')
 @section('og_title', 'About - EINEVA Labs | Technology Research Lab')
@@ -16,8 +16,8 @@
           <h1 class="page-title" style="text-align: left;">About EINEVA Labs</h1>
           <p style="font-size: 1.1rem; color: var(--color-text-dim);">
             We are a technology research lab in Gweru, Zimbabwe. We investigate complex systems, build
-            what should exist, and make it all visible. That work covers cybersecurity, software
-            engineering, and animation, motion design and frontend development. Startups, businesses, public institutions and
+            what should exist, and make it all visible. That work covers software engineering,
+            animation, motion design and frontend development, and cybersecurity. Startups, businesses, public institutions and
             independent developers draw on every part of it.
           </p>
           <p style="font-size: 1.1rem; color: var(--color-text-dim);">
@@ -44,12 +44,6 @@
     <div class="stats-row">
       <div class="row g-3">
         <div class="col-6 col-md-3">
-          <div class="stat-card dept-block" data-dept="cyber">
-            <div class="stat-number">3</div>
-            <div class="stat-label">Practices</div>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
           <div class="stat-card dept-block" data-dept="software">
             <div class="stat-number">2</div>
             <div class="stat-label">Products Shipped</div>
@@ -59,6 +53,12 @@
           <div class="stat-card dept-block" data-dept="three_d">
             <div class="stat-number">100%</div>
             <div class="stat-label">Authorised Work</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card dept-block" data-dept="cyber">
+            <div class="stat-number">3</div>
+            <div class="stat-label">Practices</div>
           </div>
         </div>
         <div class="col-6 col-md-3">
