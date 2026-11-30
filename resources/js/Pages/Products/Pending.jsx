@@ -1,0 +1,73 @@
+import { Head, Link } from '@inertiajs/react';
+import App from '@/Layouts/App';
+import { Button } from '@/components/ui/button';
+import { Clock, XCircle } from 'lucide-react';
+
+export default function Pending({ order, referenceNumber, failed = false }) {
+  return (
+    <App>
+      <Head
+        title={(failed ? 'Payment not completed' : 'Confirming your payment') + ' - EINEVA Marketplace'}
+        description={failed ? 'The payment provider reported that the payment was not completed.' : 'We are confirming your payment with the provider.'}
+      >
+        <meta name="robots" content="noindex, nofollow" />
+      </Head>
+
+      <div className="checkout-container">
+        <div style={{ textAlign: 'center', padding: '3.5rem 2rem', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border)' }}>
+          <div style={{
+            width: 72, height: 72,
+            border: `2px solid ${failed ? 'var(--color-red)' : 'var(--color-text-dim)'}`,
+            color: failed ? 'var(--color-red)' : 'var(--color-text-dim)',
+            borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem',
+          }}>
+            {failed ? <XCircle size={34} aria-hidden="true" /> : <Clock size={34} aria-hidden="true" />}
+          </div>
+
+          <h1 style={{ marginBottom: '0.5rem', fontSize: '1.75rem', fontFamily: 'var(--font-heading)' }}>
+            {failed ? 'Payment not completed' : 'Confirming your payment'}
+          </h1>
+
+          {failed ? (
+            <p style={{ color: 'var(--color-text-dim)', marginBottom: '1.5rem', lineHeight: 1.6 }}>
+              The payment provider reported that this payment was not completed, so nothing has been charged.
+              You can try again, or get in touch if the money has left your account and we have not seen it.
+            </p>
+          ) : (
+            <>
+              <p style={{ color: 'var(--color-text-dim)', marginBottom: '1.5rem', lineHeight: 1.6 }}>
+                Your bank or mobile-money provider is still confirming this payment. This page updates automatically
+                once it settles, and we will email a receipt to{' '}
+                <strong>{order.customer_email || 'the address you supplied'}</strong>.
+              </p>
+              <p style={{ color: 'var(--color-text-dim)', fontSize: '0.85rem', marginBottom: '2rem' }}>
+                Nothing has been lost. If the payment did go through it will be applied to this order automatically.
+              </p>
+            </>
+          )}
+
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--color-text-muted)', marginBottom: '2rem' }}>
+            Order {order.ulid}
+            {referenceNumber && (<><br />Payment reference {referenceNumber}</>)}
+          </p>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', maxWidth: 320, margin: '0 auto' }}>
+            {!failed && (
+              <Button asChild>
+                <Link href="/checkout/return">Check again</Link>
+              </Button>
+            )}
+            <Button asChild variant="outline">
+              <Link href={failed ? '/cart' : '/store'}>{failed ? 'Back to your cart' : 'Back to the store'}</Link>
+            </Button>
+          </div>
+
+          <p style={{ marginTop: '2rem', fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>
+            Still not resolved after a few minutes?{' '}
+            <Link href="/contact" style={{ color: 'var(--color-red)' }}>Contact us</Link> and quote the order reference above.
+          </p>
+        </div>
+      </div>
+    </App>
+  );
+}

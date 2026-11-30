@@ -3,7 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Illuminate\Support\Str;
 use League\CommonMark\Environment\Environment;
 use League\CommonMark\Extension\CommonMark\CommonMarkCoreExtension;
 use League\CommonMark\Extension\ExternalLink\ExternalLinkExtension;
@@ -42,19 +43,28 @@ class PostController extends Controller
         $this->markdown = new MarkdownConverter($environment);
     }
 
-    public function index(): View
+    public function index()
     {
         // Scoped to published posts: an admin draft is a draft, not a page.
         $posts = Post::query()
             ->published()
             ->latest('published_at')
             ->paginate(10)
-            ->withQueryString();
+            ->withQueryString()
+            ->through(fn (Post $post) => [
+                'id' => $post->id,
+                'title' => $post->title,
+                'slug' => $post->slug,
+                'excerpt' => $post->excerpt ?? Str::limit(strip_tags($post->content), 140),
+                'image_url' => $post->image_url,
+                'published_at' => $post->published_at?->toIso8601String(),
+                'published_at_human' => $post->published_at?->format('M d, Y'),
+            ]);
 
-        return view('posts.index', compact('posts'));
+        return Inertia::render('Posts/Index', ['posts' => $posts]);
     }
 
-    public function show(Post $post): View
+    public function show(Post $post)
     {
         abort_unless($post->isPublished(), 404);
 
@@ -62,8 +72,20 @@ class PostController extends Controller
         // before handing it to the markdown parser.
         $source = str_replace(['\\n', "\r\n"], "\n", (string) $post->content);
 
-        $post->content = $this->markdown->convert($source)->getContent();
+        // The parser runs with html_input=escape and allow_unsafe_links=false,
+        // so this HTML is safe to render unescaped in the React page.
+        $contentHtml = $this->markdown->convert($source)->getContent();
 
-        return view('posts.show', compact('post'));
+        return Inertia::render('Posts/Show', [
+            'post' => [
+                'title' => $post->title,
+                'slug' => $post->slug,
+                'excerpt' => $post->excerpt,
+                'image_url' => $post->image_url,
+                'published_at' => $post->published_at?->toIso8601String(),
+                'published_at_human' => $post->published_at?->format('F d, Y'),
+                'content_html' => $contentHtml,
+            ],
+        ]);
     }
 }

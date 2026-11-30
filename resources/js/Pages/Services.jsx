@@ -138,6 +138,7 @@ function ZoomableCampus() {
         <iframe
           id="campus-frame"
           src="https://kroscloud.com/3d/Campus/3i2t"
+          loading="lazy"
           frameBorder="0"
           sandbox="allow-top-navigation allow-scripts allow-forms allow-same-origin allow-popups allow-modals"
           allowFullScreen
@@ -292,7 +293,7 @@ export default function Services() {
               <div className="video-embed">
                 <div style={{ position: 'relative', width: '100%', height: 0, paddingBottom: '56.250%' }}>
                   <iframe
-                    allow="fullscreen" allowFullScreen height="100%" src="https://streamable.com/e/zxbzhi?" width="100%"
+                    allow="fullscreen" allowFullScreen height="100%" src="https://streamable.com/e/zxbzhi?" width="100%" loading="lazy"
                     style={{ border: 'none', width: '100%', height: '100%', position: 'absolute', left: 0, top: 0, overflow: 'hidden' }}
                     title="EINEVA Labs showreel"
                   ></iframe>

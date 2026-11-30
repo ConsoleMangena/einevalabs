@@ -11,14 +11,14 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
-use Illuminate\View\View;
+use Inertia\Inertia;
 use RuntimeException;
 
 class ProductController extends Controller
 {
     public function __construct(private readonly CheckoutService $checkout) {}
 
-    public function index(): View
+    public function index()
     {
         // Count in the database rather than loading every product to group it
         // in PHP; only one representative image per category is needed for the
@@ -30,32 +30,38 @@ class ProductController extends Controller
             ->orderBy('category')
             ->pluck('aggregate', 'category');
 
-        return view('products.index', [
+        return Inertia::render('Products/Index', [
             'categories' => $categories,
             'previews' => $this->categoryPreviewImages($categories->keys()),
         ]);
     }
 
-    public function category(string $category): View
+    public function category(string $category)
     {
         $products = Product::query()
             ->where('category', $category)
             ->latest('id')
             ->paginate(24)
-            ->withQueryString();
+            ->withQueryString()
+            ->through(fn (Product $product) => $this->productSummary($product));
 
         if ($products->isEmpty()) {
             abort(404);
         }
 
-        return view('products.category', compact('products', 'category'));
+        return Inertia::render('Products/Category', [
+            'products' => $products,
+            'category' => $category,
+        ]);
     }
 
-    public function show(string $slug): View
+    public function show(string $slug)
     {
         $product = Product::where('slug', $slug)->firstOrFail();
 
-        return view('products.show', compact('product'));
+        return Inertia::render('Products/Show', [
+            'product' => $this->productSummary($product),
+        ]);
     }
 
     /**
@@ -95,13 +101,17 @@ class ProductController extends Controller
         return back()->with('success', 'Added '.$product->name.' to cart.');
     }
 
-    public function cart(): View
+    public function cart()
     {
         $cart = $this->cartFromSession();
         $items = $this->hydrateCart($cart);
 
-        return view('products.cart', [
-            'items' => $items,
+        return Inertia::render('Products/Cart', [
+            'items' => $items->map(fn (array $line) => [
+                'product' => $this->productSummary($line['product']),
+                'quantity' => $line['quantity'],
+                'line_total' => $line['line_total'],
+            ])->values()->all(),
             'total' => $this->cartTotal($items),
         ]);
     }
@@ -175,7 +185,7 @@ class ProductController extends Controller
      * from the session and then verified against the gateway. Only a verified
      * settlement renders a success page; anything else is stated as such.
      */
-    public function checkoutSuccess(Request $request): View|RedirectResponse
+    public function checkoutSuccess(Request $request): RedirectResponse|\Inertia\Response
     {
         /*
          * get(), not pull(). The pending page tells the customer to hit
@@ -222,8 +232,8 @@ class ProductController extends Controller
              * finished settling. Say so rather than claiming a payment
              * succeeded, and let the webhook confirm it.
              */
-            return view('products.pending', [
-                'order' => $order,
+            return Inertia::render('Products/Pending', [
+                'order' => $this->orderSummary($order),
                 'referenceNumber' => $order->reference_number,
             ]);
         }
@@ -233,15 +243,15 @@ class ProductController extends Controller
             // page for it, and do not keep inviting the customer to re-check.
             $request->session()->forget('checkout_order_ulid');
 
-            return view('products.pending', [
-                'order' => $order,
+            return Inertia::render('Products/Pending', [
+                'order' => $this->orderSummary($order),
                 'referenceNumber' => $order->reference_number,
                 'failed' => true,
             ]);
         }
 
-        return view('products.checkout', [
-            'order' => $order,
+        return Inertia::render('Products/CheckoutSuccess', [
+            'order' => $this->orderSummary($order),
             'total' => (float) $order->total,
         ]);
     }
@@ -287,6 +297,40 @@ class ProductController extends Controller
         }
 
         return response()->json(['status' => $order->fresh()->isPaid() ? 'paid' : 'pending']);
+    }
+
+    /**
+     * The storefront fields a product page needs, resolved through the model
+     * accessors so prices and image URLs cannot drift from the database.
+     */
+    private function productSummary(Product $product): array
+    {
+        return [
+            'id' => $product->id,
+            'name' => $product->name,
+            'slug' => $product->slug,
+            'category' => $product->category,
+            'description' => $product->description,
+            'price' => $product->price !== null ? (float) $product->price : null,
+            'formatted_price' => $product->formatted_price,
+            'purchasable' => $product->isPurchasable(),
+            'image_url' => $product->image_url,
+            'gallery_urls' => $product->gallery_urls,
+            'specs' => $product->specs,
+        ];
+    }
+
+    private function orderSummary(Order $order): array
+    {
+        return [
+            'ulid' => $order->ulid,
+            'reference_number' => $order->reference_number,
+            'customer_email' => $order->customer_email,
+            'currency' => $order->currency,
+            'formatted_total' => $order->formatted_total,
+            'total' => (float) $order->total,
+            'items' => $order->items ?? [],
+        ];
     }
 
     /**

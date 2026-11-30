@@ -6,6 +6,8 @@ use App\Models\Post;
 use App\Models\Product;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
+use Inertia\Testing\AssertableInertia as Assert;
+
 
 class StorefrontTest extends TestCase
 {
@@ -73,7 +75,9 @@ class StorefrontTest extends TestCase
 
         $this->get(route('products.show', $product->slug))
             ->assertOk()
-            ->assertSee(asset('storage/products/laptop.png'), false);
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Products/Show')
+                ->where('product.image_url', asset('storage/products/laptop.png')));
     }
 
     /*
@@ -89,15 +93,18 @@ class StorefrontTest extends TestCase
 
         $this->get(route('products.index'))
             ->assertOk()
-            ->assertSee('Workstations')
-            ->assertSee('Comms');
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Products/Index')
+                ->where('categories', fn ($categories) => isset($categories['Workstations'], $categories['Comms'])));
     }
 
     public function test_the_store_index_says_so_when_it_is_empty(): void
     {
         $this->get(route('products.index'))
             ->assertOk()
-            ->assertSee('being stocked');
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Products/Index')
+                ->where('categories', []));
     }
 
     public function test_a_category_page_paginates_and_404s_when_empty(): void
@@ -157,8 +164,11 @@ class StorefrontTest extends TestCase
         $this->withSession(['cart' => [$product->slug => ['quantity' => 2]]])
             ->get(route('products.cart'))
             ->assertOk()
-            ->assertSee('Hardened Laptop')
-            ->assertSee('2,400.00');
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Products/Cart')
+                ->where('items.0.product.name', 'Hardened Laptop')
+                ->where('items.0.product.formatted_price', '1,200.00')
+                ->where('items.0.line_total', 2400));
     }
 
     public function test_the_cart_drops_lines_whose_product_disappeared(): void

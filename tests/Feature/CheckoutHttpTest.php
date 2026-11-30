@@ -9,6 +9,8 @@ use App\Services\Pesepay\Pesepay;
 use App\Services\Pesepay\Response;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
+use Inertia\Testing\AssertableInertia as Assert;
+
 
 /**
  * The HTTP surface of checkout.
@@ -133,8 +135,9 @@ class CheckoutHttpTest extends TestCase
         $this->withSession(['checkout_order_ulid' => $order->ulid])
             ->get(route('checkout.return'))
             ->assertOk()
-            ->assertViewIs('products.checkout')
-            ->assertSee('REF-1234');
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Products/CheckoutSuccess')
+                ->where('order.reference_number', 'REF-1234'));
 
         $this->assertTrue($order->refresh()->isPaid());
     }
@@ -150,8 +153,7 @@ class CheckoutHttpTest extends TestCase
         $this->withSession(['checkout_order_ulid' => $order->ulid])
             ->get(route('checkout.return'))
             ->assertOk()
-            ->assertViewIs('products.pending')
-            ->assertViewMissing('products.checkout');
+            ->assertInertia(fn (Assert $page) => $page->component('Products/Pending'));
 
         $this->assertTrue($order->refresh()->isPending());
         $this->assertFalse($order->refresh()->isPaid());
@@ -168,8 +170,8 @@ class CheckoutHttpTest extends TestCase
 
         $this->withSession(['checkout_order_ulid' => $order->ulid]);
 
-        $this->get(route('checkout.return'))->assertViewIs('products.pending');
-        $this->get(route('checkout.return'))->assertViewIs('products.pending');
+        $this->get(route('checkout.return'))->assertInertia(fn (Assert $page) => $page->component('Products/Pending'));
+        $this->get(route('checkout.return'))->assertInertia(fn (Assert $page) => $page->component('Products/Pending'));
     }
 
     public function test_the_return_page_redirects_when_the_session_has_no_order(): void
@@ -188,8 +190,9 @@ class CheckoutHttpTest extends TestCase
         $this->withSession(['checkout_order_ulid' => $order->ulid])
             ->get(route('checkout.return'))
             ->assertOk()
-            ->assertViewIs('products.pending')
-            ->assertViewHas('failed', true);
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Products/Pending')
+                ->where('failed', true));
 
         $this->assertTrue($order->refresh()->isFailed());
     }
