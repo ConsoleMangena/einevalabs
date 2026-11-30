@@ -1,6 +1,20 @@
 import { useState } from 'react';
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, useForm } from '@inertiajs/react';
 import App from '@/Layouts/App';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
 import {
   Code2, Server, Box, Wrench, Settings, ShieldCheck, Zap, Cloud, Cpu, FileText,
   Target, Globe, Boxes, Video, Clapperboard, Glasses, ScanFace, Monitor, Smartphone,
@@ -151,6 +165,66 @@ function ServiceIcon({ name }) {
   return <Icon className="service-icon" width={20} height={20} strokeWidth={2} aria-hidden="true" />;
 }
 
+function QuoteDialog({ block }) {
+  const [open, setOpen] = useState(false);
+  const form = useForm({
+    name: '',
+    email: '',
+    department: block.cta.dept,
+    subject: block.cta.subject,
+    message: '',
+    botcheck: '',
+  });
+
+  const submit = (e) => {
+    e.preventDefault();
+    form.post('/contact', {
+      preserveScroll: true,
+      onSuccess: () => {
+        setOpen(false);
+        form.reset();
+      },
+    });
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button className="dept-cta">Request a quote</Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Request a quote — {block.title}</DialogTitle>
+          <DialogDescription>
+            Tell us a little about the engagement and we will come back with a scoped response. This sends the same form as the contact page.
+          </DialogDescription>
+        </DialogHeader>
+        <form onSubmit={submit} className="flex flex-col gap-4">
+          <div className="grid gap-2">
+            <Label htmlFor={`quote-name-${block.dept}`}>Name</Label>
+            <Input id={`quote-name-${block.dept}`} type="text" name="name" placeholder="Your name" autoComplete="name" required value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} />
+            {form.errors.name && <p className="text-sm" style={{ color: '#E0484D' }}>{form.errors.name}</p>}
+          </div>
+          <div className="grid gap-2">
+            <Label htmlFor={`quote-email-${block.dept}`}>Email</Label>
+            <Input id={`quote-email-${block.dept}`} type="email" name="email" placeholder="your@email.com" autoComplete="email" required value={form.data.email} onChange={(e) => form.setData('email', e.target.value)} />
+            {form.errors.email && <p className="text-sm" style={{ color: '#E0484D' }}>{form.errors.email}</p>}
+          </div>
+          <div className="grid gap-2">
+            <Label htmlFor={`quote-message-${block.dept}`}>What do you need?</Label>
+            <Textarea id={`quote-message-${block.dept}`} name="message" placeholder="Describe the problem or project..." required minLength={10} maxLength={5000} value={form.data.message} onChange={(e) => form.setData('message', e.target.value)} />
+            {form.errors.message && <p className="text-sm" style={{ color: '#E0484D' }}>{form.errors.message}</p>}
+          </div>
+          <input type="checkbox" name="botcheck" className="hidden" readOnly tabIndex={-1} aria-hidden="true" />
+          <DialogFooter>
+            <Button type="submit" disabled={form.processing}>{form.processing ? 'Sending...' : 'Send request'}</Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 export default function Services() {
   return (
     <App>
@@ -172,9 +246,9 @@ export default function Services() {
       <p className="page-sub">Software engineering, immersive CGI &amp; film — CGI/VFX, 3D &amp; 2D animation, films, VR/AR — and cybersecurity, delivered with authorisation and care</p>
 
       <nav className="dept-nav" aria-label="Capabilities">
-        <a href="#dept-software">Software Engineering</a>
-        <a href="#dept-3d">Immersive CGI &amp; Film</a>
-        <a href="#dept-cyber">Cybersecurity</a>
+        <Button asChild variant="secondary" size="sm"><a href="#dept-software">Software Engineering</a></Button>
+        <Button asChild variant="secondary" size="sm"><a href="#dept-3d">Immersive CGI &amp; Film</a></Button>
+        <Button asChild variant="secondary" size="sm"><a href="#dept-cyber">Cybersecurity</a></Button>
       </nav>
 
       <div className="mv-section" style={{ marginBottom: 'var(--section-gap)' }}>
@@ -184,11 +258,11 @@ export default function Services() {
             ['Defensive Security', 'We then help you close those gaps for good. Monitoring, detection engineering, hardening, incident response, and secure development turn a one-off test into a standing defence that keeps improving as your environment changes.'],
           ].map(([label, text]) => (
             <div className="col-md-6" key={label}>
-              <div className="mv-card h-100">
+              <Card className="mv-card h-100">
                 <div className="mv-icon" aria-hidden="true"><ShieldCheck width={28} height={28} strokeWidth={1.5} /></div>
                 <p className="mv-label">{label}</p>
                 <p>{text}</p>
-              </div>
+              </Card>
             </div>
           ))}
         </div>
@@ -208,12 +282,7 @@ export default function Services() {
           <div style={{ background: 'var(--color-bg-sunken)', border: '1px solid var(--color-border)', borderRadius: 12, padding: '2.5rem 2rem', marginBottom: '2.5rem' }}>
             <div className="dept-heading" style={{ marginBottom: '1rem' }}>
               <h2 style={{ margin: 0 }}>{block.title}</h2>
-              <Link
-                href={`/contact?subject=${encodeURIComponent(block.cta.subject)}&dept=${block.cta.dept}`}
-                className="btn btn-primary dept-cta"
-              >
-                Request a quote
-              </Link>
+              <QuoteDialog block={block} />
             </div>
             <p style={{ color: 'var(--color-text-dim)', marginBottom: 0, fontSize: '1.05rem' }}>{block.intro}</p>
           </div>
