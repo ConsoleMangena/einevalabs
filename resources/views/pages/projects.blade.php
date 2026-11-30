@@ -9,7 +9,7 @@
 
 @section('content')
     <div class="logo">
-      <img src="{{ asset('assets/logo/einevalabs.png') }}" alt="EINEVA Labs" width="150" height="150" loading="eager" style="max-width: 100%; height: auto; filter: drop-shadow(0 0 15px rgba(239, 68, 68, 0.15)); display: inline-block;">
+      <img src="{{ asset('assets/logo/einevalabs.png') }}" alt="EINEVA Labs" width="150" height="150" loading="eager" style="max-width: 100%; height: auto; filter: drop-shadow(0 0 15px rgba(255, 90, 95, 0.15)); display: inline-block;">
     </div>
     <h1 class="page-title">Our Projects</h1>
     <p class="page-sub">EINEVA Labs builds software products to address specific security and operational challenges, using artificial intelligence, blockchain, and 3D visualisation. Each project below is tagged with the team that owns it.</p>

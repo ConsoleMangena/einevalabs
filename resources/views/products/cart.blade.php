@@ -118,7 +118,7 @@
                         <span class="cart-item-price">${{ number_format($line['line_total'], 2) }}</span>
                         <form action="{{ route('products.removeFromCart', $product->slug) }}" method="POST" style="margin: 0;">
                             @csrf
-                            <button type="submit" style="background: none; border: none; color: var(--color-red, #ef4444); cursor: pointer; display: flex; align-items: center; font-size: 0.85rem;" aria-label="Remove {{ $product->name }} from cart" title="Remove">
+                            <button type="submit" style="background: none; border: none; color: var(--color-red, #FF5A5F); cursor: pointer; display: flex; align-items: center; font-size: 0.85rem;" aria-label="Remove {{ $product->name }} from cart" title="Remove">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 0.25rem;" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                                 Remove
                             </button>
