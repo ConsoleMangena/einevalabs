@@ -53,7 +53,10 @@ export default function App({ children }) {
           >
             <span></span>
           </button>
-          <div className={`collapse topbar__menu${open ? ' show' : ''}`} id="navLinks">
+          {/* No Bootstrap collapse class here: Tailwind scans class-like
+              tokens and would generate a visibility utility that hides the
+              menu. Mobile hiding lives in styles.css (.topbar__menu:not(.show)). */}
+          <div className={`topbar__menu${open ? ' show' : ''}`} id="navLinks">
             <ul className="topbar__list">
               {NAV.map((item) => (
                 <li key={item.name}>

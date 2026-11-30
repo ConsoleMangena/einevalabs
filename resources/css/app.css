@@ -46,3 +46,9 @@
   --input: #dddddd;
   --ring: #ff5a5f;
 }
+
+/* The legacy page shell (.container in styles.css) must beat Tailwind's
+   generated .container utility, which wins on source order otherwise. */
+.container {
+  max-width: 1160px;
+}

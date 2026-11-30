@@ -538,6 +538,10 @@ body {
 
 /* Mobile: the panel drops below the bar and spans the viewport. */
 @media (max-width: 991.98px) {
+  /* Mobile menu hidden until the hamburger adds .show (the React layout no
+     longer uses Bootstrap's .collapse, whose Tailwind-generated
+     `visibility: collapse` utility hid the menu entirely). */
+  .topbar__menu:not(.show) { display: none; }
   .topbar__inner { padding: 0 0.75rem; gap: 0.5rem; }
   .topbar__brand { font-size: 0.95rem; gap: 0.4rem; }
   .topbar__toggle { display: inline-flex; margin-left: 0; width: 36px; height: 36px; }
