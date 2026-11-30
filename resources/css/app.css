@@ -52,21 +52,3 @@
 .container {
   max-width: 1160px;
 }
-
-@custom-variant dark (&:is(.dark *));
-
-/* Dark theme for shadcn components (next-themes toggles .dark on <html>). */
-.dark {
-  --background: #0b0b10;
-  --foreground: #e8e8ef;
-  --card: #14141c;
-  --card-foreground: #e8e8ef;
-  --secondary: #1a1a24;
-  --secondary-foreground: #e8e8ef;
-  --muted: #1a1a24;
-  --muted-foreground: #9ca3af;
-  --accent: rgba(255, 90, 95, 0.15);
-  --accent-foreground: #ff8a8e;
-  --border: rgba(255, 255, 255, 0.08);
-  --input: rgba(255, 255, 255, 0.12);
-}
