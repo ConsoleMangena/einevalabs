@@ -1,125 +1,167 @@
-import { useState } from 'react';
-import { Link, usePage, useForm } from '@inertiajs/react';
-import { ShoppingCart } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link, usePage, useForm, router } from '@inertiajs/react';
+import { ShoppingCart, Menu, GitBranch } from 'lucide-react';
+
+/* lucide dropped brand icons; keep the real brand marks as inline SVGs. */
+const LinkedinIcon = (props) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" width={props.size || 22} height={props.size || 22} aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+);
+const FacebookIcon = (props) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" width={props.size || 22} height={props.size || 22} aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+);
+import { toast } from 'sonner';
+import {
+  NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuLink,
+} from '@/components/ui/navigation-menu';
+import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { Button } from '@/components/ui/button';
+import { Toaster } from '@/components/ui/sonner';
+import CommandPalette from '@/components/CommandPalette';
+import ThemeToggle from '@/components/ThemeToggle';
+import ProgressBar from '@/components/ProgressBar';
 
 const NAV = [
-  { href: '/', name: 'home', label: 'Home' },
-  { href: '/about', name: 'about', label: 'About' },
-  { href: '/services', name: 'services', label: 'Services' },
-  { href: '/projects', name: 'projects', label: 'Projects' },
-  { href: '/team', name: 'team', label: 'Team' },
-  { href: '/blog', name: 'posts.index', label: 'Blog', prefix: '/blog' },
-  { href: '/contact', name: 'contact', label: 'Contact' },
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/services', label: 'Services' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/team', label: 'Team' },
+  { href: '/blog', label: 'Blog', prefix: '/blog' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 export default function App({ children }) {
   const { cartCount, flash } = usePage().props;
   const pageUrl = usePage().url;
-  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  useState(() => {
+  useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  /* Flash messages become Sonner toasts; also fire on Inertia navigations. */
+  useEffect(() => {
+    if (flash?.success) toast.success(flash.success);
+    if (flash?.error) toast.error(flash.error);
+  }, [flash?.success, flash?.error]);
+
   const news = useForm({ email: '', botcheck: '' });
   const subscribe = (e) => {
     e.preventDefault();
-    news.post('/newsletter/subscribe', { preserveScroll: true });
+    news.post('/newsletter/subscribe', {
+      preserveScroll: true,
+      onSuccess: () => { news.reset(); toast.success('Subscribed — welcome aboard.'); },
+      onError: () => toast.error('Could not subscribe — check the email and try again.'),
+    });
   };
 
   const isActive = (item) => (item.prefix ? pageUrl.startsWith(item.prefix) : pageUrl === item.href || pageUrl.startsWith(item.href + '?'));
 
   return (
     <>
+      <ProgressBar />
+      <Toaster />
+
       <nav className={`topbar${scrolled ? ' is-scrolled' : ''}`} aria-label="Primary">
         <div className="topbar__inner">
-          <Link href="/" className="topbar__brand" aria-label="EINEVA Labs home">
+          <Link href="/" className="topbar__brand" aria-label="EINEVA Labs home" prefetch>
             <img src="/assets/logo/einevalabs.png" alt="" width="32" height="32" />
             <span>
               EINEVA <span className="brand-accent">LABS</span>
             </span>
           </Link>
 
-          <button
-            className="topbar__toggle"
-            type="button"
-            aria-label="Toggle navigation menu"
-            aria-controls="navLinks"
-            aria-expanded={open}
-            onClick={() => setOpen(!open)}
-          >
-            <span></span>
-          </button>
-          {/* No Bootstrap collapse class here: Tailwind scans class-like
-              tokens and would generate a visibility utility that hides the
-              menu. Mobile hiding lives in styles.css (.topbar__menu:not(.show)). */}
-          <div className={`topbar__menu${open ? ' show' : ''}`} id="navLinks">
-            <ul className="topbar__list">
-              {NAV.map((item) => (
-                <li key={item.name}>
-                  <Link
-                    href={item.href}
-                    className={isActive(item) ? 'active' : ''}
-                    aria-current={isActive(item) ? 'page' : undefined}
-                    onClick={() => setOpen(false)}
+          {/* Desktop navigation — shadcn NavigationMenu */}
+          <div className="topbar__menu topbar__menu--desktop">
+            <NavigationMenu>
+              <NavigationMenuList>
+                {NAV.map((item) => (
+                  <NavigationMenuItem key={item.href}>
+                    <NavigationMenuLink asChild aria-current={isActive(item) ? 'page' : undefined}>
+                      <Link href={item.href} prefetch>{item.label}</Link>
+                    </NavigationMenuLink>
+                  </NavigationMenuItem>
+                ))}
+              </NavigationMenuList>
+            </NavigationMenu>
+          </div>
+
+          <div className="topbar__actions" style={{ marginLeft: 'auto' }}>
+            <CommandPalette />
+            <ThemeToggle />
+            <Link href="/store" className="btn btn-primary topbar__cta" title="EINEVA Marketplace" aria-label="EINEVA Marketplace, EINEVA Labs store" prefetch>
+              <ShoppingCart size={18} strokeWidth={2.2} aria-hidden="true" />
+              <span className="topbar__cta-label">Marketplace</span>
+              <span className="sr-only">EINEVA Marketplace</span>
+            </Link>
+            {cartCount > 0 && (
+              <Link href="/cart" className="topbar__cta topbar__cta--cart" aria-label={`Cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`} prefetch>
+                <span aria-hidden="true" style={{ position: 'relative', display: 'inline-flex' }}>
+                  <ShoppingCart size={20} strokeWidth={2} aria-hidden="true" />
+                  <span
+                    className="topbar__cta-badge"
+                    style={{
+                      position: 'absolute', top: -8, right: -10, background: 'var(--color-red)',
+                      padding: '0.15rem 0.3rem', borderRadius: 9999, fontSize: '0.65rem', fontWeight: 700,
+                      color: '#fff', minWidth: '1rem', textAlign: 'center', lineHeight: 1,
+                    }}
                   >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <div className="topbar__actions">
-              <Link href="/store" className="btn btn-primary topbar__cta" title="EINEVA Marketplace" aria-label="EINEVA Marketplace, EINEVA Labs store">
-                <ShoppingCart size={18} strokeWidth={2.2} aria-hidden="true" />
-                <span className="topbar__cta-label">Marketplace</span>
-                <span className="sr-only">EINEVA Marketplace</span>
-              </Link>
-
-              {cartCount > 0 && (
-                <Link href="/cart" className="topbar__cta topbar__cta--cart">
-                  <span className="sr-only">Cart, {cartCount} {cartCount === 1 ? 'item' : 'items'}</span>
-                  <span aria-hidden="true" style={{ position: 'relative', display: 'inline-flex' }}>
-                    <ShoppingCart size={20} strokeWidth={2} aria-hidden="true" />
-                    <span
-                      className="topbar__cta-badge"
-                      style={{
-                        position: 'absolute', top: -8, right: -10, background: 'var(--color-red)',
-                        padding: '0.15rem 0.3rem', borderRadius: 9999, fontSize: '0.65rem', fontWeight: 700,
-                        color: '#fff', minWidth: '1rem', textAlign: 'center', lineHeight: 1,
-                      }}
-                    >
-                      {cartCount}
-                    </span>
+                    {cartCount}
                   </span>
-                </Link>
-              )}
-            </div>
+                </span>
+              </Link>
+            )}
+
+            {/* Mobile — shadcn Sheet */}
+            <Sheet>
+              <SheetTrigger asChild>
+                <button className="topbar__toggle" type="button" aria-label="Open menu">
+                  <Menu size={20} aria-hidden="true" />
+                </button>
+              </SheetTrigger>
+              <SheetContent side="right">
+                <SheetHeader>
+                  <SheetTitle>
+                    <Link href="/" className="topbar__brand" aria-label="EINEVA Labs home">
+                      <img src="/assets/logo/einevalabs.png" alt="" width="28" height="28" />
+                      <span>EINEVA <span className="brand-accent">LABS</span></span>
+                    </Link>
+                  </SheetTitle>
+                </SheetHeader>
+                <nav className="flex flex-col gap-1 mt-2" aria-label="Mobile">
+                  {NAV.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      prefetch
+                      aria-current={isActive(item) ? 'page' : undefined}
+                      className={`block rounded-lg px-3 py-2.5 text-sm font-semibold ${isActive(item) ? 'bg-accent text-primary' : 'text-muted-foreground hover:bg-accent hover:text-foreground'}`}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </nav>
+                <div className="mt-auto">
+                  <Button asChild className="w-full">
+                    <Link href="/store" prefetch><ShoppingCart size={16} /> Marketplace</Link>
+                  </Button>
+                </div>
+              </SheetContent>
+            </Sheet>
           </div>
         </div>
       </nav>
 
       <div className="container">
-        {flash?.success && (
-          <div className="alert-success" role="alert" style={{ background: 'rgba(0,166,153,.10)', border: '1px solid rgba(0,166,153,.35)', color: '#00776E', padding: '1rem 1.5rem', borderRadius: '.75rem', margin: '2rem 0', textAlign: 'center', fontWeight: 500 }}>
-            {flash.success}
-          </div>
-        )}
-        {flash?.error && (
-          <div className="alert-error" role="alert" style={{ background: 'rgba(255,90,95,.10)', border: '1px solid rgba(255,90,95,.35)', color: '#E0484D', padding: '1rem 1.5rem', borderRadius: '.75rem', margin: '2rem 0', textAlign: 'center', fontWeight: 500 }}>
-            {flash.error}
-          </div>
-        )}
-
         {children}
 
         <footer className="site-footer" style={{ padding: '5rem 0 2rem', marginTop: '5rem', borderTop: '1px solid var(--color-border)' }}>
           <div className="row g-4">
             <div className="col-lg-4 col-md-6">
-              <Link href="/" className="topbar__brand" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.65rem', fontFamily: 'var(--font-heading)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--color-heading)', marginBottom: '1.5rem', textDecoration: 'none' }}>
+              <Link href="/" className="topbar__brand" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.65rem', fontFamily: 'var(--font-heading)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--color-heading)', marginBottom: '1.5rem', textDecoration: 'none' }} prefetch>
                 <img src="/assets/logo/einevalabs.png" alt="" width="36" height="36" style={{ borderRadius: 'var(--radius-sm)', border: '1px solid var(--color-border-hover)' }} />
                 <span>
                   EINEVA <span style={{ color: 'var(--color-red)' }}>LABS</span>
@@ -127,26 +169,20 @@ export default function App({ children }) {
               </Link>
               <p style={{ color: 'var(--color-text-dim)', fontSize: '0.95rem', marginBottom: '1.5rem', lineHeight: 1.6 }}>Technology research, engineering and visualisation for Africa</p>
               <div className="social" aria-label="Social media links" style={{ display: 'flex', gap: '1rem' }}>
-                <a href="https://www.linkedin.com/in/consolemangena404/" target="_blank" rel="noopener" aria-label="LinkedIn" style={{ color: 'var(--color-icon)' }}>
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                </a>
-                <a href="https://www.facebook.com/einevalabs/" target="_blank" rel="noopener" aria-label="Facebook" style={{ color: 'var(--color-icon)' }}>
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                </a>
-                <a href="https://github.com/einevalabs" target="_blank" rel="noopener" aria-label="GitHub" style={{ color: 'var(--color-icon)' }}>
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                </a>
+                <a href="https://www.linkedin.com/in/consolemangena404/" target="_blank" rel="noopener" aria-label="LinkedIn" style={{ color: 'var(--color-icon)' }}><LinkedinIcon /></a>
+                <a href="https://www.facebook.com/einevalabs/" target="_blank" rel="noopener" aria-label="Facebook" style={{ color: 'var(--color-icon)' }}><FacebookIcon /></a>
+                <a href="https://github.com/einevalabs" target="_blank" rel="noopener" aria-label="GitHub" style={{ color: 'var(--color-icon)' }}><GitBranch size={22} aria-hidden="true" /></a>
               </div>
             </div>
 
             <div className="col-lg-2 col-md-3 col-6">
               <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.1rem', color: 'var(--color-heading)', marginBottom: '1.25rem' }}>Quick Links</h4>
               <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.95rem' }}>
-                <li><Link href="/" style={{ color: 'var(--color-text-dim)', textDecoration: 'none' }}>Home</Link></li>
-                <li><Link href="/services" style={{ color: 'var(--color-text-dim)', textDecoration: 'none' }}>Services</Link></li>
-                <li><Link href="/blog" style={{ color: 'var(--color-text-dim)', textDecoration: 'none' }}>Blog</Link></li>
-                <li><Link href="/ethics" style={{ color: 'var(--color-text-dim)', textDecoration: 'none' }}>Ethics</Link></li>
-                <li><Link href="/contact" style={{ color: 'var(--color-text-dim)', textDecoration: 'none' }}>Contact Us</Link></li>
+                <li><Link href="/" prefetch style={{ color: 'var(--color-text-dim)', textDecoration: 'none' }}>Home</Link></li>
+                <li><Link href="/services" prefetch style={{ color: 'var(--color-text-dim)', textDecoration: 'none' }}>Services</Link></li>
+                <li><Link href="/blog" prefetch style={{ color: 'var(--color-text-dim)', textDecoration: 'none' }}>Blog</Link></li>
+                <li><Link href="/ethics" prefetch style={{ color: 'var(--color-text-dim)', textDecoration: 'none' }}>Ethics</Link></li>
+                <li><Link href="/contact" prefetch style={{ color: 'var(--color-text-dim)', textDecoration: 'none' }}>Contact Us</Link></li>
               </ul>
             </div>
 
@@ -172,7 +208,7 @@ export default function App({ children }) {
                   onChange={(e) => news.setData('email', e.target.value)}
                   style={{ flex: 1, border: '1px solid var(--color-border)', padding: '0.6rem 1rem', borderRadius: 'var(--radius-sm)', background: 'var(--color-bg-card)', color: 'inherit', fontFamily: 'inherit', fontSize: '0.95rem', outline: 'none', minWidth: 0 }}
                 />
-                <input type="checkbox" name="botcheck" className="hidden" checked={!!news.data.botcheck} onChange={() => {}} readOnly tabIndex={-1} aria-hidden="true" />
+                <input type="checkbox" name="botcheck" className="hidden" readOnly tabIndex={-1} aria-hidden="true" />
                 <button type="submit" className="btn btn-primary" style={{ padding: '0.6rem 1.25rem', whiteSpace: 'nowrap' }} disabled={news.processing}>
                   Subscribe
                 </button>
@@ -183,9 +219,9 @@ export default function App({ children }) {
           <div style={{ marginTop: '4rem', paddingTop: '1.5rem', borderTop: '1px solid var(--color-border)', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', color: 'var(--color-text-muted)', fontSize: '0.85rem' }}>
             <p style={{ margin: 0 }}>&copy; {new Date().getFullYear()} EINEVA Labs. All rights reserved.</p>
             <div style={{ display: 'flex', gap: '1.5rem' }}>
-              <Link href="/privacy" style={{ color: 'var(--color-text-muted)', textDecoration: 'none' }}>Privacy Policy</Link>
-              <Link href="/ethics" style={{ color: 'var(--color-text-muted)', textDecoration: 'none' }}>Ethics</Link>
-              <Link href="/contact" style={{ color: 'var(--color-text-muted)', textDecoration: 'none' }}>Support</Link>
+              <Link href="/privacy" prefetch style={{ color: 'var(--color-text-muted)', textDecoration: 'none' }}>Privacy Policy</Link>
+              <Link href="/ethics" prefetch style={{ color: 'var(--color-text-muted)', textDecoration: 'none' }}>Ethics</Link>
+              <Link href="/contact" prefetch style={{ color: 'var(--color-text-muted)', textDecoration: 'none' }}>Support</Link>
             </div>
           </div>
         </footer>

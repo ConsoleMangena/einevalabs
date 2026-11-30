@@ -1,9 +1,13 @@
 import { useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
 import App from '@/Layouts/App';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import { Card } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import QuoteDialog from '@/components/QuoteDialog';
 import {
   Code2, Server, Box, Wrench, Settings, ShieldCheck, Zap, Cloud, Cpu, FileText,
-  Target, Globe, Boxes, Video, Clapperboard, Glasses, ScanFace, Monitor, Smartphone,
+  Target, Boxes, Video, Clapperboard, Glasses, ScanFace, Smartphone,
   Image as ImageIcon, Layers, Search, Plus, Minus,
 } from 'lucide-react';
 
@@ -171,12 +175,6 @@ export default function Services() {
       <h1 className="page-title">Capabilities</h1>
       <p className="page-sub">Software engineering, immersive CGI &amp; film — CGI/VFX, 3D &amp; 2D animation, films, VR/AR — and cybersecurity, delivered with authorisation and care</p>
 
-      <nav className="dept-nav" aria-label="Capabilities">
-        <a href="#dept-software">Software Engineering</a>
-        <a href="#dept-3d">Immersive CGI &amp; Film</a>
-        <a href="#dept-cyber">Cybersecurity</a>
-      </nav>
-
       <div className="mv-section" style={{ marginBottom: 'var(--section-gap)' }}>
         <div className="row g-4">
           {[
@@ -203,60 +201,66 @@ export default function Services() {
         Pick the capability that matches your problem. Most of our engagements touch more than one.
       </p>
 
-      {DEPTS.map((block) => (
-        <div className="dept-block" data-dept={block.dept} id={block.id} key={block.id}>
-          <div style={{ background: 'var(--color-bg-sunken)', border: '1px solid var(--color-border)', borderRadius: 12, padding: '2.5rem 2rem', marginBottom: '2.5rem' }}>
-            <div className="dept-heading" style={{ marginBottom: '1rem' }}>
-              <h2 style={{ margin: 0 }}>{block.title}</h2>
-              <Link
-                href={`/contact?subject=${encodeURIComponent(block.cta.subject)}&dept=${block.cta.dept}`}
-                className="btn btn-primary dept-cta"
-              >
-                Request a quote
-              </Link>
-            </div>
-            <p style={{ color: 'var(--color-text-dim)', marginBottom: 0, fontSize: '1.05rem' }}>{block.intro}</p>
-          </div>
-
-          {block.embeds && (
-            <>
-              <div className="video-embed">
-                <div style={{ position: 'relative', width: '100%', height: 0, paddingBottom: '56.250%' }}>
-                  <iframe
-                    allow="fullscreen" allowFullScreen height="100%" src="https://streamable.com/e/zxbzhi?" width="100%"
-                    style={{ border: 'none', width: '100%', height: '100%', position: 'absolute', left: 0, top: 0, overflow: 'hidden' }}
-                    title="EINEVA Labs showreel"
-                  ></iframe>
-                </div>
-                <div className="video-embed__bar">
-                  <strong>Showreel — Immersive CGI &amp; Film</strong>
-                  <span>Animation, CGI, VR/AR and films by EINEVA Labs</span>
-                </div>
-              </div>
-
-              <ZoomableCampus />
-            </>
-          )}
-
-          {block.categories.map((cat) => (
-            <details className="category" open={cat.open || undefined} key={cat.title}>
-              <summary className="category-header">
-                <div className="category-accent" aria-hidden="true"></div>
-                <h3>{cat.title}</h3>
-                {cat.tag && <span className="category-tag" data-side={cat.tag.side}>{cat.tag.label}</span>}
-              </summary>
-              <div className="category-services">
-                {cat.services.map(([icon, title, text]) => (
-                  <div className="service" key={title}>
-                    <h3><ServiceIcon name={icon} />{title}</h3>
-                    <p>{text}</p>
-                  </div>
-                ))}
-              </div>
-            </details>
+      <Tabs defaultValue="software" className="flex flex-col lg:flex-row lg:items-start gap-6">
+        <TabsList className="lg:sticky lg:top-[calc(var(--nav)+16px)] shrink-0 overflow-x-auto lg:overflow-visible">
+          {DEPTS.map((b) => (
+            <TabsTrigger key={b.id} value={b.dept} className="whitespace-nowrap">{b.title}</TabsTrigger>
           ))}
-        </div>
-      ))}
+        </TabsList>
+
+        {DEPTS.map((block) => (
+          <TabsContent key={block.id} value={block.dept} id={block.id} className="dept-block mt-0" data-dept={block.dept}>
+            <Card className="p-6 sm:p-8 mb-6" style={{ background: 'var(--color-bg-sunken)', borderColor: 'var(--color-border)' }}>
+              <div className="dept-heading" style={{ marginBottom: '1rem' }}>
+                <h2 style={{ margin: 0 }}>{block.title}</h2>
+                <QuoteDialog dept={block.cta.dept} label={block.title} />
+              </div>
+              <p style={{ color: 'var(--color-text-dim)', marginBottom: 0, fontSize: '1.05rem' }}>{block.intro}</p>
+            </Card>
+
+            {block.embeds && (
+              <>
+                <div className="video-embed">
+                  <div style={{ position: 'relative', width: '100%', height: 0, paddingBottom: '56.250%' }}>
+                    <iframe
+                      allow="fullscreen" allowFullScreen height="100%" src="https://streamable.com/e/zxbzhi?" width="100%"
+                      style={{ border: 'none', width: '100%', height: '100%', position: 'absolute', left: 0, top: 0, overflow: 'hidden' }}
+                      title="EINEVA Labs showreel"
+                    ></iframe>
+                  </div>
+                  <div className="video-embed__bar">
+                    <strong>Showreel — Immersive CGI &amp; Film</strong>
+                    <span>Animation, CGI, VR/AR and films by EINEVA Labs</span>
+                  </div>
+                </div>
+
+                <ZoomableCampus />
+              </>
+            )}
+
+            {block.categories.map((cat) => (
+              <div key={cat.title} className="mb-8">
+                <div className="category-header" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}>
+                  <div className="category-accent" aria-hidden="true"></div>
+                  <h3 style={{ margin: 0 }}>{cat.title}</h3>
+                  {cat.tag && <Badge variant="secondary" data-side={cat.tag.side}>{cat.tag.label}</Badge>}
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {cat.services.map(([icon, title, text]) => (
+                    <Card key={title} className="p-5" style={{ borderColor: 'var(--color-border)' }}>
+                      <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '1rem', marginBottom: '0.5rem' }}>
+                        <span style={{ color: 'var(--color-red)', display: 'inline-flex' }}><ServiceIcon name={icon} /></span>
+                        {title}
+                      </h3>
+                      <p style={{ color: 'var(--color-text-dim)', fontSize: '0.92rem', marginBottom: 0, lineHeight: 1.7 }}>{text}</p>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </TabsContent>
+        ))}
+      </Tabs>
 
       <p style={{ color: 'var(--color-text-dim)', fontSize: '0.95rem', margin: '3rem 0 0', textAlign: 'center' }}>
         Not sure which capability fits? <Link href="/contact">Tell us the problem</Link> and we will tell you which parts of the lab it needs.
