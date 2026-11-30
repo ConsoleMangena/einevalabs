@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'EINEVA Labs | Software Engineering, Digital Design & Cybersecurity - Zimbabwe')
-@section('description', 'Software engineering, digital design, and cybersecurity research. EINEVA Labs is an African technology research lab building, securing and explaining complex systems.')
+@section('title', 'EINEVA Labs | Software Engineering, Immersive CGI & Cybersecurity - Zimbabwe')
+@section('description', 'Software engineering, immersive CGI & film (3D/2D animation, CGI/VFX, VR/AR), and cybersecurity research. EINEVA Labs is an African technology research lab building, securing and explaining complex systems.')
 @section('canonical', 'https://eineva.co.zw/')
 @section('og_url', 'https://eineva.co.zw/')
-@section('og_title', 'EINEVA Labs | Software Engineering, Digital Design & Cybersecurity - Zimbabwe')
-@section('og_description', 'An African technology research lab. Software engineering, digital design, and cybersecurity — under one roof, because the hard problems need all three.')
+@section('og_title', 'EINEVA Labs | Software Engineering, Immersive CGI & Cybersecurity - Zimbabwe')
+@section('og_description', 'An African technology research lab. Software engineering, immersive CGI & film, and cybersecurity — under one roof, because the hard problems need all three.')
 
 @section('structured_data')
 <script type="application/ld+json">
@@ -16,7 +16,7 @@
   "name": "EINEVA Labs",
   "url": "https://eineva.co.zw/",
   "logo": "https://eineva.co.zw/assets/logo/einevalabs.png",
-  "description": "EINEVA Labs is a technology research lab. We investigate complex systems, build what should exist, and make it all visible, across software engineering, digital design, and cybersecurity.",
+  "description": "EINEVA Labs is a technology research lab. We investigate complex systems, build what should exist, and make it all visible, across software engineering, immersive CGI & film, and cybersecurity.",
   "email": "info@eineva.co.zw",
   "telephone": "+263789575175",
   "address": {
@@ -46,7 +46,7 @@
               the data-text pair must match the visible text or the CSS glitch
               effect animates a different word.
           --}}
-          <h1 class="glitch-text" data-text="Software engineering, digital design, and cybersecurity.">Software engineering, digital design, and cybersecurity.</h1>
+          <h1 class="glitch-text" data-text="Software engineering, immersive CGI & film, and cybersecurity.">Software engineering, immersive CGI &amp; film, and cybersecurity.</h1>
 
           <p class="hero-sub">
             <strong>Technology Research Lab</strong>. We investigate complex systems, build what should exist, and make it all visible. Three disciplines under one roof, because the hard problems need all three.
@@ -87,8 +87,8 @@
         <div class="col-lg-4">
           <div class="mv-card h-100 dept-block" data-dept="three_d" style="background: var(--color-bg-card); border: 1px solid var(--color-border);">
             <div class="mv-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/></svg></div>
-            <p class="mv-label">Creative Technology</p>
-            <p>Animation, motion design and frontend development. Attack paths, architectures and datasets rendered as sequences or built as interactive scenes, plus the interface that carries them.</p>
+            <p class="mv-label">Immersive CGI &amp; Film</p>
+            <p>CGI and VFX, 3D and 2D animation, films, virtual and augmented reality, and the frontend that carries it all. Attack paths, architectures and datasets rendered so people can actually see them.</p>
           </div>
         </div>
         <div class="col-lg-4">

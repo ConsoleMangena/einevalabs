@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'About - EINEVA Labs | Technology Research Lab')
-@section('description', 'EINEVA Labs is a technology research lab in Gweru, Zimbabwe. We investigate complex systems, build what should exist, and make it all visible — across software engineering, animation, motion design, frontend development, and cybersecurity.')
+@section('description', 'EINEVA Labs is a technology research lab in Gweru, Zimbabwe. We investigate complex systems, build what should exist, and make it all visible — across software engineering, immersive CGI & film, frontend development, and cybersecurity.')
 @section('canonical', 'https://eineva.co.zw/about')
 @section('og_url', 'https://eineva.co.zw/about')
 @section('og_title', 'About - EINEVA Labs | Technology Research Lab')
@@ -17,7 +17,7 @@
           <p style="font-size: 1.1rem; color: var(--color-text-dim);">
             We are a technology research lab in Gweru, Zimbabwe. We investigate complex systems, build
             what should exist, and make it all visible. That work covers software engineering,
-            animation, motion design and frontend development, and cybersecurity. Startups, businesses, public institutions and
+            immersive CGI & film, frontend development, and cybersecurity. Startups, businesses, public institutions and
             independent developers draw on every part of it.
           </p>
           <p style="font-size: 1.1rem; color: var(--color-text-dim);">
@@ -140,7 +140,7 @@
         </div>
         <div class="timeline-item">
           <h4>Building Capability</h4>
-          <p>Authorised offensive security and red teaming alongside defensive monitoring and incident response; software and product engineering; and animation, motion design and frontend development.</p>
+          <p>Authorised offensive security and red teaming alongside defensive monitoring and incident response; software and product engineering; and immersive CGI & film and frontend development.</p>
         </div>
         <div class="timeline-item">
           <h4>Shipping Products</h4>

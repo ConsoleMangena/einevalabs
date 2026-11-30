@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>@yield('title', 'EINEVA Labs | Software Engineering, Animation & Cybersecurity - Zimbabwe')</title>
-  <meta name="description" content="@yield('description', 'Software engineering, animation, frontend development and cybersecurity research. EINEVA Labs is an African technology research lab building, securing and explaining complex systems.')">
+  <title>@yield('title', 'EINEVA Labs | Software Engineering, Immersive CGI & Cybersecurity - Zimbabwe')</title>
+  <meta name="description" content="@yield('description', 'Software engineering, immersive CGI & film, frontend development and cybersecurity research. EINEVA Labs is an African technology research lab building, securing and explaining complex systems.')">
   <meta name="author" content="EINEVA Labs">
   <meta name="theme-color" content="#ffffff">
   <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -14,8 +14,8 @@
   @endif
   <meta property="og:type" content="website">
   <meta property="og:url" content="@yield('og_url', url()->current())">
-  <meta property="og:title" content="@yield('og_title', 'EINEVA Labs | Software Engineering, Animation & Cybersecurity - Zimbabwe')">
-  <meta property="og:description" content="@yield('og_description', 'An African technology research lab. Software engineering, animation, frontend development and cybersecurity — under one roof, because the hard problems need all three.')">
+  <meta property="og:title" content="@yield('og_title', 'EINEVA Labs | Software Engineering, Immersive CGI & Cybersecurity - Zimbabwe')">
+  <meta property="og:description" content="@yield('og_description', 'An African technology research lab. Software engineering, immersive CGI & film, frontend development and cybersecurity — under one roof, because the hard problems need all three.')">
   {{--
       The share card is a PNG, not the SVG it replaced: Facebook, LinkedIn,
       Slack and X do not render SVG og:images, so every shared link was
@@ -26,11 +26,11 @@
   <meta property="og:image:type" content="@yield('og_image_type', 'image/png')">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="EINEVA Labs - Software engineering, animation, frontend development and cybersecurity">
+  <meta property="og:image:alt" content="EINEVA Labs - Software engineering, immersive CGI & film, frontend development and cybersecurity">
   <meta property="og:locale" content="en_ZW">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="@yield('og_title', 'EINEVA Labs | Software Engineering, Animation & Cybersecurity - Zimbabwe')">
-  <meta name="twitter:description" content="@yield('og_description', 'An African technology research lab. Software engineering, animation, frontend development and cybersecurity — under one roof, because the hard problems need all three.')">
+  <meta name="twitter:title" content="@yield('og_title', 'EINEVA Labs | Software Engineering, Immersive CGI & Cybersecurity - Zimbabwe')">
+  <meta name="twitter:description" content="@yield('og_description', 'An African technology research lab. Software engineering, immersive CGI & film, frontend development and cybersecurity — under one roof, because the hard problems need all three.')">
   <meta name="twitter:image" content="@yield('og_image', asset('assets/images/og-share.png'))">
   @yield('robots')
   <link rel="manifest" href="{{ asset('manifest.json') }}">

@@ -1,18 +1,18 @@
 @extends('layouts.app')
 
-@section('title', 'Capabilities - Software Engineering, Animation & Motion, Cybersecurity - EINEVA Labs')
-@section('description', 'EINEVA Labs capabilities: custom software and API development, 3D, animation, motion design and frontend development, and authorised penetration testing and red teaming.')
+@section('title', 'Capabilities - Software Engineering, Immersive CGI & Film, Cybersecurity - EINEVA Labs')
+@section('description', 'EINEVA Labs capabilities: custom software and API development, immersive CGI & film (CGI/VFX, 3D & 2D animation, films, VR/AR) and frontend development, plus authorised penetration testing and red teaming.')
 @section('canonical', 'https://eineva.co.zw/services')
 @section('og_url', 'https://eineva.co.zw/services')
-@section('og_title', 'Capabilities - Software Engineering, Animation & Motion, Cybersecurity - EINEVA Labs')
-@section('og_description', 'Custom software and product engineering, animation, motion design and frontend development, plus authorised offensive and defensive security - all from one lab, with no handovers between specialists.')
+@section('og_title', 'Capabilities - Software Engineering, Immersive CGI & Film, Cybersecurity - EINEVA Labs')
+@section('og_description', 'Custom software and product engineering, immersive CGI & film — CGI/VFX, 3D & 2D animation, films, VR/AR — plus authorised offensive and defensive security. All from one lab, with no handovers between specialists.')
 
 @section('content')
     <div class="logo">
       <img src="{{ asset('assets/logo/einevalabs.png') }}" alt="EINEVA Labs" width="150" height="150" loading="eager" style="max-width: 100%; height: auto; display: inline-block;">
     </div>
     <h1 class="page-title">Capabilities</h1>
-    <p class="page-sub">Software engineering, animation, motion design &amp; frontend development, and cybersecurity, delivered with authorisation and care</p>
+    <p class="page-sub">Software engineering, immersive CGI &amp; film — CGI/VFX, 3D &amp; 2D animation, films, VR/AR — and cybersecurity, delivered with authorisation and care</p>
 
     <div class="mv-section" style="margin-bottom: var(--section-gap);">
       <div class="row g-4">
@@ -119,20 +119,20 @@
     <div class="dept-block" data-dept="three_d" id="dept-3d">
       <div style="background: var(--color-bg-sunken); border: 1px solid var(--color-border); border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 2.5rem;">
         <div class="dept-heading" style="margin-bottom: 1rem;">
-          <h2 style="margin: 0;">Creative Technology</h2>
+          <h2 style="margin: 0;">Immersive CGI &amp; Film</h2>
         </div>
         <p style="color: var(--color-text-dim); margin-bottom: 0; font-size: 1.05rem;">
-          Making the invisible legible. An attack path, a system architecture or a survey dataset is
-          easier to act on when it can be seen. We animate and design the motion, model what needs to
-          be modelled, and build the frontend that runs it. One team, no handover between the
-          design and the code.
+          CGI and VFX, 3D and 2D animation, films, virtual reality and augmented reality — the
+          invisible made visible. An attack path, a system architecture or a survey dataset is
+          easier to act on when it can be seen and walked through. We model, animate, render and
+          build the frontend that runs it. One team, no handover between the design and the code.
         </p>
       </div>
 
     <details class="category" open>
       <summary class="category-header">
         <div class="category-accent" aria-hidden="true"></div>
-        <h3>Creative Technology Services</h3>
+        <h3>Immersive CGI &amp; Film Services</h3>
       </summary>
       <div class="category-services">
         <div class="service">
@@ -140,8 +140,24 @@
           <p>Hard-surface and organic assets, modelled, textured and optimised for web or real-time use, delivered at the resolution and topology the target actually needs.</p>
         </div>
         <div class="service">
-            <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>Animation &amp; Motion Design</h3>
-          <p>Motion graphics, 2D and 3D sequences that explain a system, a process or a finding to someone who does not already hold the context. Storyboarded, animated and delivered at the length and format the channel needs.</p>
+            <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>3D &amp; 2D Animation &amp; Motion Design</h3>
+          <p>Motion graphics, 2D and 3D animated sequences that explain a system, a process or a finding to someone who does not already hold the context. Storyboarded, animated and delivered at the length and format the channel needs.</p>
+        </div>
+        <div class="service">
+            <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>CGI &amp; VFX</h3>
+          <p>Computer-generated imagery and visual effects: simulation, rendering, compositing and integration of CG elements into live footage for film, advertising and product visualisation.</p>
+        </div>
+        <div class="service">
+            <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>Films &amp; Video Production</h3>
+          <p>Short films, explainers and brand films — scripted, storyboarded, shot or fully CG, edited and graded in-house, from concept to final delivery format.</p>
+        </div>
+        <div class="service">
+            <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="2" ry="2"/><circle cx="8" cy="12" r="1"/><circle cx="16" cy="12" r="1"/></svg>Virtual Reality (VR)</h3>
+          <p>Immersive 3D environments people step into: training simulations, virtual walkthroughs of architectures and sites, and interactive exhibits that run on standalone headsets or in the browser.</p>
+        </div>
+        <div class="service">
+            <h3><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>Augmented Reality (AR)</h3>
+          <p>CG layered onto the real world through a phone camera: product try-ons, AR data overlays on sites and equipment, and interactive print — anchored to the physical space, not floating in a void.</p>
         </div>
         <div class="service">
             <h3><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0 0 21 18V6a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 6v12a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>Frontend Development</h3>

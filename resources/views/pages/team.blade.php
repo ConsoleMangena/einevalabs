@@ -34,7 +34,7 @@
         <div style="display: flex; gap: 0.5rem; margin-bottom: 0.7rem; align-items: center;">
           <span class="status filled" style="margin-bottom: 0;">Filled</span>
         </div>
-        <p>Co-founded the lab and owns the technology across every part of it. Sets the engineering and research practice, runs the offensive and defensive security work, and leads the software and creative technology teams building the lab's own products.</p>
+        <p>Co-founded the lab and owns the technology across every part of it. Sets the engineering and research practice, runs the offensive and defensive security work, and leads the software and immersive CGI & film teams building the lab's own products.</p>
       </div>
 
       <div class="team-card">
@@ -66,7 +66,7 @@
         <h3 class="name">Animator &amp; Frontend Developer</h3>
         <p class="role">Animation, Motion &amp; Frontend Development</p>
         <div style="display: flex; gap: 0.5rem; margin-bottom: 0.7rem; align-items: center;">
-          <span class="dept-tag" data-dept="three_d" style="margin-bottom: 0;">Creative Technology</span>
+          <span class="dept-tag" data-dept="three_d" style="margin-bottom: 0;">Immersive CGI &amp; Film</span>
           <span class="status vacant" style="margin-bottom: 0;">Vacant</span>
         </div>
         <p>Animate and design motion for technical explainers: attack paths, system architectures and datasets that have to be legible, not just pretty. Then build the frontend that runs it. 3D modelling and WebGL where the brief needs them.</p>

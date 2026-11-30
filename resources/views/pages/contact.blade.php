@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
 @section('title', 'Contact - EINEVA Labs | Technology Research, Zimbabwe')
-@section('description', 'Contact EINEVA Labs in Gweru, Zimbabwe for penetration testing and threat intelligence, custom software and API development, or 3D modelling, animation and interactive visualisation.')
+@section('description', 'Contact EINEVA Labs in Gweru, Zimbabwe for penetration testing and threat intelligence, custom software and API development, or immersive CGI & film — CGI/VFX, 3D/2D animation, films, VR/AR.')
 @section('canonical', 'https://eineva.co.zw/contact')
 @section('og_url', 'https://eineva.co.zw/contact')
 @section('og_title', 'Contact - EINEVA Labs | Technology Research, Zimbabwe')
-@section('og_description', 'Reach EINEVA Labs in Gweru, Zimbabwe for software engineering, animation and frontend work, or cybersecurity. Tell us what you need or describe the problem.')
+@section('og_description', 'Reach EINEVA Labs in Gweru, Zimbabwe for software engineering, immersive CGI & film and frontend work, or cybersecurity. Tell us what you need or describe the problem.')
 
 @section('content')
     <!-- Hero -->
