@@ -139,11 +139,16 @@
 
     <div class="video-embed">
       <div class="video-embed__stage">
-        <iframe src="https://kroscloud.com/3d/Campus/3i2t" frameborder="0" sandbox="allow-top-navigation allow-scripts allow-forms allow-same-origin allow-popups allow-modals" allowFullScreen mozallowfullscreen webkitallowfullscreen></iframe>
+        <iframe id="campus-frame" src="https://kroscloud.com/3d/Campus/3i2t" frameborder="0" sandbox="allow-top-navigation allow-scripts allow-forms allow-same-origin allow-popups allow-modals" allowFullScreen mozallowfullscreen webkitallowfullscreen></iframe>
+        <div class="zoom-controls" role="group" aria-label="Zoom controls">
+          <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
+          <span id="zoom-level">100%</span>
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        </div>
       </div>
       <div class="video-embed__bar">
         <strong>Campus — interactive 3D walkthrough</strong>
-        <span>Explore the campus model in your browser</span>
+        <span>Explore the campus model in your browser · use + / &minus; to zoom</span>
       </div>
     </div>
 
@@ -334,4 +339,26 @@
       Not sure which capability fits? <a href="{{ route('contact') }}">Tell us the problem</a> and we
       will tell you which parts of the lab it needs.
     </p>
+@endsection
+
+@section('scripts')
+  <script>
+    /* Zoom the kroscloud campus iframe. The iframe is cross-origin, so we
+       scale the frame element itself rather than reaching into it. */
+    (function () {
+      var frame = document.getElementById('campus-frame');
+      if (!frame) return;
+      var min = 1, max = 2.5, step = 0.25, scale = 1;
+      var label = document.getElementById('zoom-level');
+      var zin = document.getElementById('zoom-in');
+      var zout = document.getElementById('zoom-out');
+      function apply() {
+        frame.style.transformOrigin = 'center center';
+        frame.style.transform = 'scale(' + scale + ')';
+        if (label) label.textContent = Math.round(scale * 100) + '%';
+      }
+      if (zin) zin.addEventListener('click', function () { scale = Math.min(max, scale + step); apply(); });
+      if (zout) zout.addEventListener('click', function () { scale = Math.max(min, scale - step); apply(); });
+    })();
+  </script>
 @endsection
