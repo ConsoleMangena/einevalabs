@@ -190,9 +190,6 @@ export default function Home() {
             <p style={{ color: 'var(--color-text-dim)', marginBottom: '2rem', fontSize: '1.05rem' }}>
               Every offensive technique we use is authorised, scoped, and applied in service of a defensive outcome. Every system we build is designed to be explained, so the same insight that proves the weakness also tells you how to close it.
             </p>
-            <Button asChild>
-              <Link href="/about">Learn about our mission</Link>
-            </Button>
           </div>
           <div className="col-lg-6">
             <div className="row g-3">
