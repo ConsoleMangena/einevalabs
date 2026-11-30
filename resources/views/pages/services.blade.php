@@ -137,6 +137,16 @@
       </div>
     </div>
 
+    <div class="video-embed">
+      <div class="video-embed__stage">
+        <iframe src="https://kroscloud.com/3d/Campus/3i2t" frameborder="0" sandbox="allow-top-navigation allow-scripts allow-forms allow-same-origin allow-popups allow-modals" allowFullScreen mozallowfullscreen webkitallowfullscreen></iframe>
+      </div>
+      <div class="video-embed__bar">
+        <strong>Campus — interactive 3D walkthrough</strong>
+        <span>Explore the campus model in your browser</span>
+      </div>
+    </div>
+
     <details class="category" open>
       <summary class="category-header">
         <div class="category-accent" aria-hidden="true"></div>
