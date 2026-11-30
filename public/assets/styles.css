@@ -2398,7 +2398,7 @@ textarea:focus-visible { outline-offset: 1px; }
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-card);
 }
-.zoom-controls button {
+.zoom-controls button:not([data-slot]) {
   width: 30px;
   height: 30px;
   padding: 0;
@@ -2412,8 +2412,8 @@ textarea:focus-visible { outline-offset: 1px; }
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
-.zoom-controls button:hover,
-.zoom-controls button:focus-visible {
+.zoom-controls button:not([data-slot]):hover,
+.zoom-controls button:not([data-slot]):focus-visible {
   background: var(--color-red-dim);
   border-color: var(--color-red-border);
   color: var(--color-red);

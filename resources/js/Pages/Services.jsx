@@ -147,9 +147,9 @@ function ZoomableCampus() {
           title="Campus interactive 3D walkthrough"
         ></iframe>
         <div className="zoom-controls" role="group" aria-label="Zoom controls">
-          <button type="button" aria-label="Zoom out" onClick={() => apply(scale - 0.25)}><Minus size={16} /></button>
+          <Button type="button" variant="outline" size="icon-sm" aria-label="Zoom out" onClick={() => apply(scale - 0.25)}><Minus size={16} /></Button>
           <span id="zoom-level">{Math.round(scale * 100)}%</span>
-          <button type="button" aria-label="Zoom in" onClick={() => apply(scale + 0.25)}><Plus size={16} /></button>
+          <Button type="button" variant="outline" size="icon-sm" aria-label="Zoom in" onClick={() => apply(scale + 0.25)}><Plus size={16} /></Button>
         </div>
       </div>
       <div className="video-embed__bar">
