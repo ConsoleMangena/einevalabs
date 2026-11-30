@@ -1203,7 +1203,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
 .notify-form { display: flex; gap: 10px; flex-wrap: wrap; }
 .notify-band .notify-form { justify-content: flex-start; flex-wrap: nowrap; }
 
-.notify-form button {
+.notify-form button:not([data-slot]) {
   flex: 0 0 auto;
   padding: 0.7rem 1.5rem;
   background: var(--grad-fill);
@@ -1218,7 +1218,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
               background var(--dur) var(--ease);
 }
-.notify-form button:hover {
+.notify-form button:not([data-slot]):hover {
   background: var(--grad-fill-hover);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
@@ -1596,10 +1596,10 @@ textarea:focus-visible { outline-offset: 1px; }
   .btn { padding: 0.68rem 1.3rem; font-size: 0.85rem; }
   .notify-form { flex-direction: column; align-items: center; }
   .notify-form input,
-  .notify-form button { width: 100%; max-width: 320px; }
+  .notify-form button:not([data-slot]) { width: 100%; max-width: 320px; }
   .notify-band .notify-form { flex-direction: column; align-items: stretch; }
   .notify-band .notify-form input,
-  .notify-band .notify-form button { width: 100%; max-width: none; }
+  .notify-band .notify-form button:not([data-slot]) { width: 100%; max-width: none; }
   .whatsapp-fab { width: 50px; height: 50px; bottom: 16px; right: 16px; }
   .whatsapp-fab svg { width: 24px; height: 24px; }
   .error-code { font-size: 3.5rem; }
@@ -2079,7 +2079,7 @@ textarea:focus-visible { outline-offset: 1px; }
   min-height: 130px;
   resize: vertical;
 }
-.contact-form button {
+.contact-form button:not([data-slot]) {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2098,12 +2098,12 @@ textarea:focus-visible { outline-offset: 1px; }
   transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
               transform var(--dur) var(--ease);
 }
-.contact-form button:hover {
+.contact-form button:not([data-slot]):hover {
   background: var(--grad-fill-hover);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
-.contact-form button:active { transform: translateY(0); }
+.contact-form button:not([data-slot]):active { transform: translateY(0); }
 
 /* --- Notice + business hours --------------------------------------------- */
 .notice-card {
