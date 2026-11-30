@@ -36,7 +36,7 @@ const NAV = [
    click silently does nothing. Use a plain anchor (full page load) for those. */
 function NavAnchor({ item, children, ...props }) {
   if (item.plain) return <a href={item.href} {...props}>{children}</a>;
-  return <Link href={item.href} {...props}>{children}</Link>;
+  return <Link href={item.href} prefetch {...props}>{children}</Link>;
 }
 
 function Brand({ className = '' }) {

@@ -5,6 +5,8 @@ namespace Tests\Feature;
 use App\Models\Post;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
+use Inertia\Testing\AssertableInertia as Assert;
+
 
 class PostPublishingTest extends TestCase
 {
@@ -17,8 +19,10 @@ class PostPublishingTest extends TestCase
 
         $this->get(route('posts.index'))
             ->assertOk()
-            ->assertSee('Live Post')
-            ->assertDontSee('Hidden Draft');
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Posts/Index')
+                ->where('posts.data', fn ($posts) => collect($posts)->pluck('title')->contains('Live Post')
+                    && ! collect($posts)->pluck('title')->contains('Hidden Draft')));
     }
 
     public function test_a_scheduled_post_stays_hidden_until_its_date(): void
@@ -27,7 +31,9 @@ class PostPublishingTest extends TestCase
 
         $this->assertFalse($post->isPublished());
 
-        $this->get(route('posts.index'))->assertDontSee('Future Post');
+        $this->get(route('posts.index'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('posts.data', fn ($posts) => ! collect($posts)->pluck('title')->contains('Future Post')));
         $this->get(route('posts.show', $post->slug))->assertNotFound();
     }
 
@@ -46,7 +52,9 @@ class PostPublishingTest extends TestCase
 
         $this->get(route('posts.show', $post->slug))
             ->assertOk()
-            ->assertSee('Pen Test Guide');
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Posts/Show')
+                ->where('post.title', 'Pen Test Guide'));
     }
 
     public function test_markdown_is_rendered_and_escaped(): void
@@ -59,10 +67,12 @@ class PostPublishingTest extends TestCase
         $response = $this->get(route('posts.show', $post->slug));
 
         $response->assertOk();
-        // The heading becomes real markup...
-        $response->assertSee('<h1>Heading</h1>', false);
-        // ...but the script tag must not survive into the page.
-        $response->assertDontSee('<script>alert', false);
+        // The heading becomes real markup in the converted HTML...
+        // ...but the script tag must not survive conversion.
+        $response->assertInertia(fn (Assert $page) => $page
+            ->component('Posts/Show')
+            ->where('post.content_html', fn ($html) => str_contains($html, '<h1>Heading</h1>')
+                && ! str_contains($html, '<script>alert')));
     }
 
     public function test_a_javascript_link_in_markdown_is_not_usable(): void
@@ -74,7 +84,8 @@ class PostPublishingTest extends TestCase
         $response = $this->get(route('posts.show', $post->slug));
 
         $response->assertOk();
-        $response->assertDontSee('href="javascript:', false);
+        $response->assertInertia(fn (Assert $page) => $page
+            ->where('post.content_html', fn ($html) => ! str_contains($html, 'href="javascript:')));
     }
 
     public function test_a_post_with_no_cover_image_renders_a_placeholder(): void

@@ -1,12 +1,18 @@
-@extends('layouts.app')
-
-@section('title', 'Page Not Found – EINEVA Labs')
-@section('description', 'The page you are looking for could not be found. Return to EINEVA Labs homepage or explore our cybersecurity capabilities.')
-@section('robots')
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Not Found – EINEVA Labs</title>
+  <meta name="description" content="The page you are looking for could not be found. Return to EINEVA Labs homepage or explore our capabilities.">
   <meta name="robots" content="noindex, nofollow">
-@endsection
-
-@section('content')
+  <link rel="stylesheet" href="{{ asset('assets/vendor/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ asset('assets/styles.css') }}">
+  @vite(['resources/css/app.css'])
+  <link rel="icon" href="{{ asset('assets/logo/einevalabs.png') }}" type="image/png" />
+</head>
+<body>
+  <div class="container" style="text-align: center; padding: 4rem 1rem;">
     <div class="logo">
       <img src="{{ asset('assets/logo/einevalabs.png') }}" alt="EINEVA Labs" width="150" height="150" loading="eager" style="max-width: 100%; height: auto; display: inline-block;">
     </div>
@@ -23,4 +29,6 @@
       <a href="{{ route('contact') }}">Contact Us</a>
       <a href="{{ route('services') }}">Our Capabilities</a>
     </div>
-@endsection
+  </div>
+</body>
+</html>

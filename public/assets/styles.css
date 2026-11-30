@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..1000;1,9..40,400..1000&display=swap');
 
 /* ==========================================================================
    EINEVA Labs — shared stylesheet
@@ -287,253 +286,81 @@ body {
    Sits as a sibling of .container (a direct child of <body>) so it spans
    the full viewport while page content stays in the shell.
    -------------------------------------------------------------------------- */
-.topbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1050;
-  height: var(--nav);
-  background: var(--color-nav);
-  border-bottom: 1px solid var(--color-border);
-  backdrop-filter: blur(20px) saturate(1.3);
-  -webkit-backdrop-filter: blur(20px) saturate(1.3);
-  transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
-}
-.topbar.is-scrolled {
-  background: var(--color-nav-scrolled);
-  box-shadow: var(--shadow-nav);
-}
 
-.topbar__inner {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  width: 100%;
-  max-width: var(--shell);
-  height: 100%;
-  margin: 0 auto;
-  padding: 0 2rem;
-}
 
-.topbar__brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  flex: 0 0 auto;
-  font-family: var(--font-heading);
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: 0.2px;
-  color: var(--color-brand-text);
-  white-space: nowrap;
-  transition: color 0.2s;
-}
-.topbar__brand:hover { color: var(--color-heading); }
-.topbar__brand img {
-  width: 34px;
-  height: 34px;
-  object-fit: contain;
-  border-radius: var(--radius-sm);
-  filter: none;
-}
-.topbar__brand .brand-accent { color: var(--color-red); }
 
-.topbar__toggle {
-  display: none;
-  margin-left: auto;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  background: none;
-  border: 1px solid var(--color-border-hover);
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  align-items: center;
-  justify-content: center;
-  transition: border-color 0.2s, background 0.2s;
-}
-.topbar__toggle:hover {
-  border-color: var(--color-red-border);
-  background: var(--color-red-dim);
-}
-.topbar__toggle span,
-.topbar__toggle span::before,
-.topbar__toggle span::after {
-  content: '';
-  display: block;
-  width: 18px;
-  height: 2px;
-  background: var(--color-icon);
-  border-radius: 2px;
-  transition: transform 0.25s var(--ease), opacity 0.2s, background 0.2s;
-}
-.topbar__toggle span { position: relative; }
-.topbar__toggle span::before { position: absolute; top: -6px; left: 0; }
-.topbar__toggle span::after  { position: absolute; top: 6px; left: 0; }
-.topbar__toggle[aria-expanded="true"] span { background: transparent; }
-.topbar__toggle[aria-expanded="true"] span::before { transform: translateY(6px) rotate(45deg); background: var(--color-red); }
-.topbar__toggle[aria-expanded="true"] span::after  { transform: translateY(-6px) rotate(-45deg); background: var(--color-red); }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* Theme toggle. Always visible at every breakpoint, mirroring the reference
    build: the sun and the moon are both in the DOM and CSS decides which one
    shows, so the icon can never disagree with the applied theme. */
-.topbar__theme {
-  order: 2;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  color: var(--color-icon);
-  background: none;
-  border: 1px solid var(--color-border-hover);
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  transition: color 0.2s, border-color 0.2s, background 0.2s, transform 0.2s var(--ease);
-}
-.topbar__theme:hover {
-  color: var(--color-red);
-  border-color: var(--color-red-border);
-  background: var(--color-red-dim);
-}
-.topbar__theme:active { transform: scale(0.94); }
-.topbar__theme:focus-visible {
-  outline: 2px solid var(--color-red);
-  outline-offset: 2px;
-}
-.topbar__theme-icon {
-  width: 19px;
-  height: 19px;
-  display: block;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.topbar__theme-icon--moon { display: none; }
-.lm .topbar__theme-icon--moon { display: block; }
-.lm .topbar__theme-icon--sun { display: none; }
+
+
+
+
+
+
+
+
 
 /* The theme toggle is moved ahead of the hamburger in the flex row. The DOM
    order is brand, toggle, hamburger, menu - the toggle is a sibling of the
    bar's flex children (not nested in the collapsible panel) so it survives at
    every breakpoint, and these order values park it between the brand and the
    hamburger on mobile and beside the CTA on wide screens. */
-.topbar__toggle { order: 3; }
+
 
 /* The menu is a Bootstrap .collapse, so on mobile its visibility is governed
    by .collapse:not(.show) { display: none }. This block only supplies the
    chrome — a full-width panel docked under the bar. */
-.topbar__menu {
-  padding: 14px 20px 20px;
-  background: var(--color-nav-solid);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-panel);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-}
 
-.topbar__list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  list-style: none;
-}
-.topbar__list a {
-  display: block;
-  padding: 8px 16px;
-  border-radius: var(--radius-pill);
-  font-family: var(--font-heading);
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--color-text-dim);
-  white-space: nowrap;
-  transition: color 0.2s, background 0.2s;
-}
-.topbar__list a:hover,
-.topbar__list a:focus-visible { color: var(--color-text); background: var(--color-bg-hover); }
-.topbar__list a.active {
-  color: var(--color-red-bright);
-  font-weight: 700;
-  background: var(--color-red-dim);
-  box-shadow: inset 0 0 0 1px var(--color-red-border);
-}
+
+
+
+
+
 
 /* Paired with the topbar so it outranks the .btn declarations further down,
    which share specificity and would otherwise win on source order. */
-.topbar .topbar__cta {
-  margin-top: 10px;
-  padding: 0.6rem 1.2rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.85rem;
-  text-align: center;
-  white-space: nowrap;
-}
+
 /* The text label only appears on the desktop bar; on mobile the CTA is an
    icon-only tile inside the dropdown. */
-.topbar__cta-label { display: none; }
+
 
 /* Cart: a ghost circle button with a rausch badge, Airbnb-style. Written as
    .topbar .topbar__cta--cart so it outranks the .topbar .topbar__cta padding. */
-.topbar .topbar__cta--cart {
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  margin-top: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--color-border);
-  background: var(--color-bg-card);
-  color: var(--color-icon);
-  box-shadow: none;
-}
-.topbar .topbar__cta--cart:hover,
-.topbar .topbar__cta--cart:focus-visible {
-  background: var(--color-red-dim);
-  border-color: var(--color-red-border);
-  color: var(--color-red);
-  box-shadow: none;
-  transform: none;
-}
+
+
 
 /* Desktop: horizontal bar, menu always visible.
    !important is required because Bootstrap's .collapse:not(.show) is (0,2,0)
    and would otherwise hide the menu on wide viewports. */
 @media (min-width: 992px) {
-  .topbar .topbar__menu {
-    display: flex !important;
-    align-items: center;
-    gap: 0.35rem;
-    margin-left: auto;
-    padding: 0;
-    background: none;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-  .topbar__list { flex-direction: row; align-items: center; }
+  
+  
   /* Paired selectors: .btn sets display at (0,1,0) later in this file, so
      the CTA needs (0,2,0) to be able to change it. */
-  .topbar .topbar__cta { display: inline-flex; margin-top: 0; margin-left: 0.5rem; }
-  .topbar .topbar__cta .topbar__cta-label { display: inline; }
+  
+  
   /* The hamburger is out of the row, so the toggle no longer needs to hold
      the row open on its own. */
-  .topbar__theme { margin-left: 0.5rem; }
-  .topbar__actions {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-left: 0.5rem;
-  }
+  
+  
 }
 
 /* Mobile: the panel drops below the bar and spans the viewport. */
@@ -541,39 +368,20 @@ body {
   /* Mobile menu hidden until the hamburger adds .show (the React layout no
      longer uses Bootstrap's .collapse, whose Tailwind-generated
      `visibility: collapse` utility hid the menu entirely). */
-  .topbar__menu:not(.show) { display: none; }
-  .topbar__inner { padding: 0 0.75rem; gap: 0.5rem; }
-  .topbar__brand { font-size: 0.95rem; gap: 0.4rem; }
-  .topbar__toggle { display: inline-flex; margin-left: 0; width: 36px; height: 36px; }
+  
+  
+  
+  
   /* One auto margin, on the toggle, pushes both the toggle and the hamburger
      to the right edge. Giving both of them margin-left:auto would split the
      free space between them and strand the hamburger mid-bar. */
-  .topbar__theme { margin-left: auto; width: 36px; height: 36px; }
-  .topbar__menu {
-    position: fixed;
-    top: var(--nav);
-    left: 0;
-    right: 0;
-    z-index: 9999;
-    border-radius: 0;
-    border-width: 0 0 1px;
-    animation: panelIn 0.28s var(--ease);
-    max-height: calc(100vh - var(--nav));
-    overflow-y: auto;
-    padding-bottom: 2rem;
-    -webkit-transform: translateZ(0);
-    transform: translateZ(0);
-  }
-  .topbar .topbar__cta { display: flex; align-items: center; justify-content: center; padding: 0.75rem 1rem; border-radius: var(--radius-pill); }
-  .topbar .topbar__cta--cart { width: 44px; height: 44px; padding: 0; }
-  .topbar__actions {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin: 0.75rem 0 0;
-  }
-  .topbar__actions .topbar__cta { flex: 1; }
-  .topbar__actions .topbar__cta--cart { flex: 0 0 auto; }
+  
+  
+  
+  
+  
+  
+  
 }
 
 /* --------------------------------------------------------------------------
@@ -660,86 +468,18 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
 /* --------------------------------------------------------------------------
    8. Buttons
    -------------------------------------------------------------------------- */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.65rem 1.35rem;
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-heading);
-  font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1.2;
-  text-align: center;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: color var(--dur) var(--ease), background var(--dur) var(--ease),
-              border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
-              transform var(--dur) var(--ease);
-}
 
-.btn-primary {
-  --bs-btn-color: var(--color-on-brand);
-  --bs-btn-bg: var(--color-red-deep);
-  --bs-btn-border-color: transparent;
-  --bs-btn-hover-color: var(--color-on-brand);
-  --bs-btn-hover-bg: var(--color-red-deep);
-  --bs-btn-hover-border-color: transparent;
-  --bs-btn-active-color: var(--color-on-brand);
-  --bs-btn-active-bg: var(--color-red-deep);
-  --bs-btn-active-border-color: transparent;
-  --bs-btn-disabled-bg: var(--color-red-deep);
-  --bs-btn-focus-shadow-rgb: 255, 90, 95;
-  background: var(--grad-fill);
-  border-color: transparent;
-  color: var(--color-on-brand);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
-}
-.btn-primary:hover,
-.btn-primary:focus-visible {
-  background: var(--grad-fill-hover);
-  border-color: transparent;
-  color: var(--color-on-brand);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-}
-.btn-primary:active { transform: translateY(0); }
 
-.btn-secondary {
-  --bs-btn-color: var(--color-text);
-  --bs-btn-bg: transparent;
-  --bs-btn-border-color: var(--color-border-hover);
-  --bs-btn-hover-color: var(--color-text);
-  --bs-btn-hover-bg: var(--color-red-dim);
-  --bs-btn-hover-border-color: var(--color-red-border);
-  --bs-btn-active-bg: var(--color-red-dim);
-  --bs-btn-focus-shadow-rgb: 255, 90, 95;
-  background: transparent;
-  border-color: var(--color-border-hover);
-  color: var(--color-text);
-}
-.btn-secondary:hover,
-.btn-secondary:focus-visible {
-  background: var(--color-red-dim);
-  border-color: var(--color-red-border);
-  color: var(--color-red-bright);
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-}
-.btn-secondary:active { transform: translateY(0); }
+
+
+
+
+
+
+
 
 /* Bootstrap drops the outline on :focus-visible and paints a ring instead. */
-.btn:focus-visible,
-.topbar__toggle:focus-visible,
-.project-link:focus-visible,
-.error-actions a:focus-visible {
-  outline: 2px solid var(--color-red-bright);
-  outline-offset: 2px;
-  box-shadow: none;
-}
+
 
 /* --------------------------------------------------------------------------
    9. Hero
@@ -791,7 +531,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   flex-wrap: wrap;
   margin-bottom: 2rem;
 }
-.hero-actions .btn { padding: 0.8rem 1.7rem; font-size: 0.95rem; }
+
 
 .hero-logo,
 .product-hero-img { display: flex; justify-content: center; }
@@ -1534,10 +1274,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
 }
 
 @media print {
-  .biz-loader,
-  .whatsapp-fab,
-  .topbar,
-  .divider { display: none !important; }
+  
   .container { padding: 0; max-width: none; animation: none; }
 }
 
@@ -1592,8 +1329,7 @@ textarea:focus-visible { outline-offset: 1px; }
   .contact { font-size: 0.88rem; }
   .social { gap: 8px; margin-bottom: 32px; }
   .social a { font-size: 0.78rem; padding: 8px 12px; }
-  .hero-actions .btn,
-  .btn { padding: 0.68rem 1.3rem; font-size: 0.85rem; }
+  
   .notify-form { flex-direction: column; align-items: center; }
   .notify-form input,
   .notify-form button:not([data-slot]) { width: 100%; max-width: 320px; }
@@ -2398,26 +2134,8 @@ textarea:focus-visible { outline-offset: 1px; }
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-card);
 }
-.zoom-controls button:not([data-slot]) {
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border-radius: 50%;
-  border: 1px solid var(--color-border);
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1;
-  cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, color 0.2s;
-}
-.zoom-controls button:not([data-slot]):hover,
-.zoom-controls button:not([data-slot]):focus-visible {
-  background: var(--color-red-dim);
-  border-color: var(--color-red-border);
-  color: var(--color-red);
-}
+
+
 #zoom-level {
   min-width: 44px;
   text-align: center;
@@ -2476,3 +2194,162 @@ textarea:focus-visible { outline-offset: 1px; }
   .dept-nav { top: calc(var(--nav) + 6px); }
   .dept-nav a { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
 }
+
+/* --------------------------------------------------------------------------
+   Store & blog (shared by the Inertia storefront/blog pages; moved here from
+   the old blade views so the pages stay style-free)
+   -------------------------------------------------------------------------- */
+.store-hero {
+  text-align: center;
+  padding: 4rem 1rem;
+  background: linear-gradient(180deg, rgba(255, 90, 95, 0.05) 0%, transparent 100%);
+  border-radius: var(--radius-lg);
+  margin-bottom: 3rem;
+  border: 1px solid var(--color-border);
+}
+.category-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
+.category-card {
+  flex: 1 1 240px;
+  max-width: 300px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+}
+.category-card:hover, .category-card:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card);
+  border-color: var(--color-red-border);
+}
+.category-preview {
+  width: 120px; height: 120px; margin-bottom: 1.5rem;
+  border-radius: var(--radius-sm); background: var(--color-bg-sunken);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem; border: 1px solid var(--color-border-hover);
+  color: var(--color-text-muted);
+}
+.category-preview img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.category-name { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--color-heading); margin-bottom: 0.5rem; }
+.category-count {
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--color-red);
+  background: var(--color-red-dim); padding: 0.2rem 0.6rem; border-radius: 4px;
+}
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem; }
+.product-card {
+  background: var(--color-bg-card); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); overflow: hidden;
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  display: flex; flex-direction: column; text-decoration: none; color: var(--color-text);
+}
+.product-card:hover, .product-card:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-card); border-color: var(--color-border-hover); }
+.product-image { height: 240px; background: var(--color-bg-sunken); display: flex; align-items: center; justify-content: center; padding: 2rem; }
+.product-image img { max-height: 100%; max-width: 100%; object-fit: contain; }
+.product-image .no-image { font-family: var(--font-mono); color: var(--color-text-muted); font-size: 0.85rem; }
+.product-content { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
+.product-category { font-family: var(--font-heading); font-size: 0.75rem; text-transform: uppercase; color: var(--color-red); letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+.product-title { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--color-heading); }
+.product-price { font-family: var(--font-mono); font-size: 1.1rem; color: var(--color-text); margin-bottom: 1rem; }
+.product-price--request { color: var(--color-text-dim); font-size: 0.95rem; font-style: italic; }
+.product-footer { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--color-border); }
+.back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--color-text-muted); text-decoration: none; margin-bottom: 2rem; transition: color var(--dur) var(--ease); }
+.back-link:hover { color: var(--color-red); }
+.product-detail { padding: 2rem 0; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+@media (max-width: 991px) { .detail-grid { grid-template-columns: 1fr; gap: 2rem; } }
+.detail-image {
+  background: var(--color-bg-sunken); border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border); padding: 3rem;
+  display: flex; align-items: center; justify-content: center; min-height: 400px;
+}
+.detail-image img { max-width: 100%; max-height: 500px; }
+.detail-image .no-image { font-family: var(--font-mono); color: var(--color-text-muted); font-size: 1rem; }
+.detail-info h1 { font-family: var(--font-heading); font-size: 2.5rem; margin-bottom: 0.5rem; }
+.detail-category { font-family: var(--font-heading); font-size: 0.85rem; color: var(--color-red); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; display: block; }
+.detail-price { font-family: var(--font-mono); font-size: 2rem; color: var(--color-text); margin-bottom: 2rem; }
+.detail-price--request { font-size: 1.25rem; color: var(--color-text-dim); font-style: italic; }
+.detail-desc { color: var(--color-text-dim); font-size: 1.1rem; line-height: 1.7; margin-bottom: 2.5rem; }
+.specs-table { width: 100%; border-collapse: collapse; margin-bottom: 2.5rem; }
+.specs-table th, .specs-table td { padding: 1rem 0; border-bottom: 1px solid var(--color-border); text-align: left; }
+.specs-table th { color: var(--color-text-muted); font-weight: 500; width: 30%; }
+.specs-table td { font-family: var(--font-mono); color: var(--color-text); }
+.thumbnail-row { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
+.thumbnail {
+  width: 80px; height: 80px; border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+  cursor: pointer; background: var(--color-bg-sunken);
+  display: flex; align-items: center; justify-content: center; padding: 0.5rem;
+  transition: border-color var(--dur) var(--ease);
+}
+.thumbnail img { max-width: 100%; max-height: 100%; }
+.thumbnail[aria-current="true"] { border-color: var(--color-red); }
+.thumbnail:focus-visible { outline: 2px solid var(--color-red); outline-offset: 2px; }
+.cart-container { max-width: 800px; margin: 0 auto; padding: 3rem 1.5rem; }
+.cart-item { display: grid; grid-template-columns: 120px 1fr auto; gap: 1.5rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--color-border); margin-bottom: 1rem; }
+@media (max-width: 575px) {
+  .cart-item { grid-template-columns: 80px 1fr; }
+  .cart-item__actions { grid-column: 1 / -1; align-items: flex-start !important; }
+}
+.cart-item-image { width: 120px; height: 120px; border-radius: var(--radius-sm); object-fit: contain; background: var(--color-bg-sunken); }
+.cart-item-details h3 { font-family: var(--font-heading); font-size: 1rem; margin-bottom: 0.25rem; }
+.cart-item-details p { font-size: 0.85rem; color: var(--color-text-dim); margin: 0; }
+.cart-item-price { font-family: var(--font-mono); font-weight: 700; white-space: nowrap; }
+.cart-summary { background: var(--color-bg-card); padding: 2rem; border-radius: var(--radius-md); margin-top: 3rem; border: 1px solid var(--color-border); }
+.cart-summary h2 { font-family: var(--font-heading); margin-bottom: 1rem; }
+.cart-summary p { display: flex; justify-content: space-between; margin-bottom: 0.75rem; font-size: 1rem; }
+.cart-summary-total { font-size: 1.25rem; font-weight: 700; border-top: 1px solid var(--color-border); padding-top: 1rem; margin-top: 1rem; }
+.cart-empty { text-align: center; color: var(--color-text-dim); padding: 3rem; }
+.cart-empty svg { color: var(--color-icon); }
+.checkout-container { max-width: 600px; margin: 0 auto; padding: 3rem 1.5rem; }
+.blog-container { max-width: 1100px; margin: 0 auto; padding: 4rem 2rem; }
+.blog-header { text-align: center; margin-bottom: 4rem; }
+.blog-title { font-size: 3rem; font-weight: 800; color: var(--color-heading); margin-bottom: 1rem; }
+@media (max-width: 575px) { .blog-title { font-size: 2.25rem; } .blog-container { padding: 2.5rem 1.25rem; } }
+.blog-subtitle { font-size: 1.1rem; color: var(--color-text-dim); }
+.posts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2.5rem; }
+.post-card {
+  background: var(--color-bg-card); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md, 16px); box-shadow: var(--shadow-card);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-decoration: none; color: var(--color-text);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.post-card:hover, .post-card:focus-visible { transform: translateY(-6px); border-color: var(--color-border-hover); }
+.post-card-image { width: 100%; height: 200px; object-fit: cover; display: block; }
+.post-card-image--placeholder { display: flex; align-items: center; justify-content: center; background: var(--color-bg-sunken); color: var(--color-text-muted); }
+.post-card-body { padding: 2rem; display: flex; flex-direction: column; flex-grow: 1; }
+.post-date { font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+.post-heading { font-size: 1.4rem; font-weight: 700; color: var(--color-heading); margin-bottom: 1rem; line-height: 1.3; }
+.post-excerpt { color: var(--color-text-dim); line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1; }
+.read-more { color: var(--color-red); font-weight: 600; font-size: 0.9rem; display: inline-flex; align-items: center; margin-top: auto; }
+.read-more svg { width: 16px; height: 16px; margin-left: 4px; transition: transform 0.2s; }
+.post-card:hover .read-more svg { transform: translateX(4px); }
+.article-container { max-width: 800px; margin: 0 auto; padding: 5rem 2rem; }
+.article-header { margin-bottom: 4rem; text-align: center; }
+.article-image { width: 100%; border-radius: var(--radius-md, 16px); margin-bottom: 2rem; object-fit: cover; height: 400px; background: var(--color-bg-card); }
+.article-title { font-size: 3rem; font-weight: 800; color: var(--color-heading); line-height: 1.2; margin-bottom: 1.5rem; }
+@media (max-width: 575px) { .article-title { font-size: 2rem; } .article-container { padding: 2.5rem 1.25rem; } }
+.article-date { display: block; font-size: 0.85rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1.25rem; }
+.article-content { font-size: 1.0625rem; color: var(--color-text); line-height: 1.8; }
+.article-content p { margin-bottom: 1.5rem; }
+.article-content h2 { font-size: 2rem; color: var(--color-heading); margin-top: 3rem; margin-bottom: 1.5rem; font-weight: 700; }
+.article-content h3 { font-size: 1.5rem; color: var(--color-heading); margin-top: 2.5rem; margin-bottom: 1rem; font-weight: 700; }
+.article-content h4 { font-size: 1.25rem; color: var(--color-heading); margin-top: 2rem; margin-bottom: 1rem; font-weight: 600; }
+.article-content ul, .article-content ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+.article-content li { margin-bottom: 0.5rem; }
+.article-content a { color: var(--color-red); text-decoration: underline; }
+.article-content code { background: var(--color-bg-sunken); padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.9em; font-family: var(--font-mono); }
+.article-content pre { background: #0f172a; color: #e2e8f0; padding: 1.5rem; border-radius: 8px; overflow-x: auto; margin-bottom: 1.5rem; }
+.article-content pre code { background: none; padding: 0; color: inherit; }
+.article-content blockquote { border-left: 4px solid var(--color-red); padding-left: 1.5rem; margin: 2rem 0; font-style: italic; color: var(--color-text-dim); }
+.article-content table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
+.article-content th, .article-content td { border: 1px solid var(--color-border); padding: 0.75rem 1rem; text-align: left; }
+.article-content th { background: var(--color-bg-sunken); color: var(--color-heading); }
+.article-content hr { border: none; border-top: 1px solid var(--color-border); margin: 2rem 0; }
+.article-content img { max-width: 100%; border-radius: var(--radius-sm); }
