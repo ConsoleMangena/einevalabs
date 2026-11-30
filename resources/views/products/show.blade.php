@@ -33,7 +33,7 @@
     .detail-image img {
         max-width: 100%;
         max-height: 500px;
-        filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.4));
+        filter: none;
     }
     .detail-image .no-image {
         font-family: var(--font-mono);

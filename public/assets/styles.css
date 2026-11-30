@@ -193,17 +193,15 @@ img, svg, video { display: block; max-width: 100%; }
   --shadow-panel: 0 16px 40px rgba(0, 0, 0, 0.12);
   --shadow-fab:   0 6px 16px rgba(0, 0, 0, 0.18);
   --shadow-fab-hover: 0 8px 22px rgba(0, 0, 0, 0.22);
-  --shadow-drop:  0 20px 50px rgba(255, 90, 95, 0.20);
-  --shadow-drop-soft: 0 14px 36px rgba(255, 90, 95, 0.18);
+  --shadow-drop:  0 20px 50px rgba(0, 0, 0, 0.12);
+  --shadow-drop-soft: 0 14px 36px rgba(0, 0, 0, 0.10);
   --shadow-drop-lg: 0 28px 70px rgba(0, 0, 0, 0.14);
   --shadow-drop-lg-hover: 0 34px 88px rgba(0, 0, 0, 0.18);
   --shadow-card-inset: 0 2px 10px rgba(0, 0, 0, 0.05);
 
-  /* Ambient light behind the page — faint rausch/babu washes on white */
-  --aurora: radial-gradient(680px circle at 10% -8%,  rgba(255, 90, 95, 0.07), transparent 68%),
-            radial-gradient(560px circle at 94% 6%,   rgba(0, 166, 153, 0.06), transparent 68%),
-            radial-gradient(720px circle at 48% 110%, rgba(215, 4, 102, 0.05), transparent 70%);
-  --grain-opacity: 0.015;
+  /* Ambient effects removed — the light theme is a clean flat white. */
+  --aurora: none;
+  --grain-opacity: 0;
 }
 
 
@@ -256,28 +254,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Ambient aurora — the blurred brand light behind every page. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background: var(--aurora);
-}
-
-/* Film grain, so the large flat gradients never band. */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: var(--grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 256px 256px;
-}
+/* Ambient aurora and film grain removed: the light theme is a clean flat
+   white page with no fixed overlay layers. */
 
 .container {
   position: relative;
@@ -356,7 +334,7 @@ body::after {
   height: 34px;
   object-fit: contain;
   border-radius: var(--radius-sm);
-  filter: drop-shadow(0 4px 12px rgba(255, 90, 95, 0.35));
+  filter: none;
 }
 .topbar__brand .brand-accent { color: var(--color-red); }
 
@@ -650,7 +628,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   width: 20px;
   height: 1.5px;
   flex-shrink: 0;
-  background: var(--grad-accent);
+  background: var(--color-red);
   border-radius: 2px;
 }
 
@@ -713,7 +691,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   background: var(--grad-fill);
   border-color: transparent;
   color: var(--color-on-brand);
-  box-shadow: 0 6px 20px rgba(255, 90, 95, 0.28);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
 }
 .btn-primary:hover,
 .btn-primary:focus-visible {
@@ -721,7 +699,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   border-color: transparent;
   color: var(--color-on-brand);
   transform: translateY(-1px);
-  box-shadow: 0 10px 26px rgba(255, 90, 95, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 .btn-primary:active { transform: translateY(0); }
 
@@ -744,7 +722,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   border-color: var(--color-red-border);
   color: var(--color-red-bright);
   transform: translateY(-1px);
-  box-shadow: 0 8px 22px rgba(255, 90, 95, 0.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 .btn-secondary:active { transform: translateY(0); }
 
@@ -792,40 +770,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   word-break: break-word;
 }
 
-.glitch-text::before,
-.glitch-text::after {
-  content: attr(data-text);
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0.5;
-}
-.glitch-text::before {
-  color: var(--color-red);
-  animation: glitchTop 4s infinite;
-  clip-path: polygon(0 0, 100% 0, 100% 30%, 0 30%);
-}
-.glitch-text::after {
-  color: var(--color-teal);
-  animation: glitchBottom 3.5s infinite;
-  clip-path: polygon(0 70%, 100% 70%, 100% 100%, 0 100%);
-}
-
-@keyframes glitchTop {
-  0%, 92%, 100% { transform: translate(0); opacity: 0.5; }
-  93% { transform: translate(-2px, 1px); opacity: 0.7; }
-  95% { transform: translate(1px, -1px); opacity: 0.6; }
-  97% { transform: translate(-1px, 1px); opacity: 0.5; }
-}
-@keyframes glitchBottom {
-  0%, 88%, 100% { transform: translate(0); opacity: 0.5; }
-  89% { transform: translate(2px, -1px); opacity: 0.7; }
-  91% { transform: translate(-1px, 1px); opacity: 0.6; }
-  93% { transform: translate(1px, -1px); opacity: 0.5; }
-}
+/* Glitch text effect removed — the H1 is plain solid type in the light theme. */
 
 .hero-sub {
   max-width: 560px;
@@ -848,7 +793,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
 .hero-logo img {
   max-width: 220px;
   height: auto;
-  filter: drop-shadow(var(--shadow-drop));
+  filter: none;
   animation: float 7s ease-in-out infinite;
 }
 
@@ -891,11 +836,11 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
 .logo img {
   max-width: 96px;
   height: auto;
-  filter: drop-shadow(var(--shadow-drop-soft));
+  filter: none;
   transition: filter 0.45s var(--ease), transform 0.45s var(--ease);
 }
 .logo img:hover {
-  filter: drop-shadow(0 18px 48px rgba(255, 90, 95, 0.32));
+  filter: none;
   transform: translateY(-3px);
 }
 
@@ -1116,12 +1061,12 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   flex-shrink: 0;
   border-radius: 50%;
   background: var(--color-red);
-  box-shadow: 0 0 8px var(--color-red-glow);
+  box-shadow: var(--shadow-card);
   transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 .category-header:hover .category-accent {
   transform: scale(1.3);
-  box-shadow: 0 0 14px var(--color-red-glow);
+  box-shadow: var(--shadow-card);
 }
 
 .category-services {
@@ -1264,14 +1209,14 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(255, 90, 95, 0.28);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
   transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
               background var(--dur) var(--ease);
 }
 .notify-form button:hover {
   background: var(--grad-fill-hover);
   transform: translateY(-1px);
-  box-shadow: 0 10px 26px rgba(255, 90, 95, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
 /* --------------------------------------------------------------------------
@@ -1347,7 +1292,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   border-color: var(--color-red-border);
   background: var(--color-red-dim);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(255, 90, 95, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
 }
 .social a svg { width: 17px; height: 17px; fill: currentColor; flex-shrink: 0; }
 
@@ -1384,10 +1329,6 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   letter-spacing: 0.04em;
   text-align: center;
   margin-bottom: 10px;
-  background: var(--grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
   color: var(--color-red);
 }
 .error-title {
@@ -1434,7 +1375,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   background: var(--grad-fill);
   border-color: transparent;
   color: var(--color-on-brand);
-  box-shadow: 0 6px 20px rgba(255, 90, 95, 0.28);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
 }
 .error-actions a:hover,
 .error-actions a:focus-visible {
@@ -1448,7 +1389,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   background: var(--grad-fill-hover);
   border-color: transparent;
   color: var(--color-on-brand);
-  box-shadow: 0 10px 26px rgba(255, 90, 95, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
 /* --------------------------------------------------------------------------
@@ -1477,7 +1418,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   background: var(--color-green-hover);
   outline: none;
   transform: translateY(-2px) scale(1.05);
-  box-shadow: var(--shadow-fab-hover), 0 0 30px var(--color-green-glow);
+  box-shadow: var(--shadow-fab-hover);
 }
 .whatsapp-fab svg { width: 28px; height: 28px; fill: currentColor; }
 
@@ -1514,7 +1455,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   border-top-color: var(--color-red);
   border-right-color: var(--color-red);
   animation: spin 0.85s linear infinite;
-  filter: drop-shadow(0 0 6px rgba(255, 90, 95, 0.5));
+  filter: none;
 }
 .biz-spinner-ring { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 90, 95, 0.2); }
 .biz-spinner-ring--outer { inset: -10px; animation: ringPulse 2.2s ease-in-out infinite; }
@@ -1709,14 +1650,8 @@ textarea:focus-visible { outline-offset: 1px; }
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
   color: var(--color-red);
-  background: var(--grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
   margin-bottom: 0.45rem;
-  transition: filter 0.3s var(--ease);
 }
-.stat-card:hover .stat-number { filter: brightness(1.15) saturate(1.1); }
 .stat-label {
   font-family: var(--font-heading);
   font-size: 0.7rem;
@@ -1748,7 +1683,7 @@ textarea:focus-visible { outline-offset: 1px; }
 }
 .mv-card:hover .mv-icon {
   transform: translateY(-2px);
-  box-shadow: 0 0 24px var(--color-red-glow);
+  box-shadow: var(--shadow-card);
 }
 .mv-label {
   font-family: var(--font-heading);
@@ -1818,7 +1753,7 @@ textarea:focus-visible { outline-offset: 1px; }
   color: var(--color-on-brand);
   background: var(--grad);
   border-color: transparent;
-  box-shadow: 0 0 18px var(--color-red-glow);
+  box-shadow: var(--shadow-card);
 }
 .timeline-item h4 {
   font-family: var(--font-heading);
@@ -1866,7 +1801,7 @@ textarea:focus-visible { outline-offset: 1px; }
 .project-card:hover .project-logo {
   transform: scale(1.05);
   border-color: var(--color-red-border);
-  box-shadow: 0 0 24px rgba(255, 90, 95, 0.18);
+  box-shadow: var(--shadow-card);
 }
 .project-title {
   font-family: var(--font-heading);
@@ -1911,7 +1846,7 @@ textarea:focus-visible { outline-offset: 1px; }
   background: var(--grad);
   border-color: transparent;
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(255, 90, 95, 0.32);
+  box-shadow: var(--shadow-card);
 }
 
 /* --- Team cards ---------------------------------------------------------- */
@@ -1944,7 +1879,7 @@ textarea:focus-visible { outline-offset: 1px; }
 .team-card:hover .team-img {
   transform: scale(1.04);
   border-color: var(--color-red);
-  box-shadow: 0 0 28px var(--color-red-glow);
+  box-shadow: var(--shadow-card);
 }
 .team-card .placeholder-img {
   display: flex;
@@ -2081,7 +2016,7 @@ textarea:focus-visible { outline-offset: 1px; }
 }
 .info-card:hover .info-card-icon {
   transform: translateY(-2px);
-  box-shadow: 0 0 24px var(--color-red-glow);
+  box-shadow: var(--shadow-card);
 }
 .info-card .label {
   font-family: var(--font-heading);
@@ -2154,14 +2089,14 @@ textarea:focus-visible { outline-offset: 1px; }
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(255, 90, 95, 0.28);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
   transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
               transform var(--dur) var(--ease);
 }
 .contact-form button:hover {
   background: var(--grad-fill-hover);
   transform: translateY(-1px);
-  box-shadow: 0 10px 26px rgba(255, 90, 95, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 .contact-form button:active { transform: translateY(0); }
 
@@ -2394,14 +2329,10 @@ textarea:focus-visible { outline-offset: 1px; }
   transform: scale(1.15);
 }
 /* Some icon sets ship single-colour glyphs with no `fill` attribute, so the
-   paths fall back to black and vanish against the dark card. (Rust in devicon
-   and Linux in simple-icons both do this.) Re-ink only those, opt-in per logo,
-   and leave the brand-coloured logos alone. */
+   paths fall back to black — already correct on the light theme. Do not
+   invert them here; inverting would turn them white and hide them on white. */
 .tech-slider-track img.tech-logo--mono {
-  filter: invert(1);
-}
-.lm .tech-slider-track img.tech-logo--mono {
-  filter: none; /* already dark-on-light; inverting would hide it */
+  filter: none;
 }
 @keyframes scrollMarquee {
   0% { transform: translateX(0); }
