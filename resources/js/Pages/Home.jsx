@@ -1,5 +1,33 @@
+import { useEffect, useRef, useState } from 'react';
 import { Head, Link, useForm } from '@inertiajs/react';
 import App from '@/Layouts/App';
+import { Card } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Play } from 'lucide-react';
+
+function CountUp({ end, suffix = '', duration = 1400 }) {
+  const ref = useRef(null);
+  const [val, setVal] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let raf;
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const tick = (t) => {
+        const p = Math.min(1, (t - t0) / duration);
+        setVal(Math.round(end * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }, { threshold: 0.4 });
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [end, duration]);
+  return <span ref={ref}>{val}{suffix}</span>;
+}
 
 const TECH = [
   ['https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rust/rust-original.svg', 'Rust', 'tech-logo--mono'],
@@ -89,31 +117,52 @@ export default function Home() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSONLD) }} />
       </Head>
 
-      <div className="hero-section" style={{ background: 'var(--color-bg-sunken)', border: '1px solid var(--color-border)', borderRadius: 16, padding: '2rem' }}>
-        <div className="row align-items-center g-5">
-          <div className="col-lg-7">
-            <h1 className="glitch-text">Software engineering, immersive CGI &amp; film, and cybersecurity.</h1>
-            <p className="hero-sub">
-              <strong>Technology Research Lab</strong>. We investigate complex systems, build what should exist, and make it all visible. Three disciplines under one roof, because the hard problems need all three.
-            </p>
-            <p className="hero-sub" style={{ fontSize: '0.95rem', marginTop: '1rem' }}>
-              Every engagement is carried out ethically, with written authorisation and an agreed scope.
-            </p>
-            <div className="hero-actions" style={{ marginTop: '2rem' }}>
-              <Link href="/services" className="btn btn-primary" style={{ padding: '0.5rem 1rem', fontSize: '0.85rem' }}>
-                Explore capabilities &rarr;
-              </Link>
-              <Link href="/contact" className="btn btn-secondary" style={{ padding: '0.5rem 1rem', fontSize: '0.85rem' }}>
-                Get in touch
-              </Link>
-            </div>
+      {/* Bento hero: headline card + showreel card */}
+      <div className="grid grid-cols-1 lg:grid-cols-7 gap-4" style={{ marginBottom: 'var(--section-gap)' }}>
+        <Card className="lg:col-span-4 p-6 sm:p-9 flex flex-col justify-center" style={{ background: 'var(--color-bg-sunken)', borderColor: 'var(--color-border)' }}>
+          <h1 className="glitch-text">Software engineering, immersive CGI &amp; film, and cybersecurity.</h1>
+          <p className="hero-sub">
+            <strong>Technology Research Lab</strong>. We investigate complex systems, build what should exist, and make it all visible. Three disciplines under one roof, because the hard problems need all three.
+          </p>
+          <p className="hero-sub" style={{ fontSize: '0.95rem', marginTop: '1rem' }}>
+            Every engagement is carried out ethically, with written authorisation and an agreed scope.
+          </p>
+          <div className="hero-actions" style={{ marginTop: '2rem', marginBottom: 0 }}>
+            <Button asChild>
+              <Link href="/services" prefetch>Explore capabilities &rarr;</Link>
+            </Button>
+            <Button asChild variant="secondary">
+              <Link href="/contact" prefetch>Get in touch</Link>
+            </Button>
           </div>
-          <div className="col-lg-5 text-center text-lg-end">
-            <div className="hero-logo">
-              <img src="/assets/logo/einevalabs.png" alt="EINEVA Labs" width="150" height="150" loading="eager" style={{ maxWidth: '100%', height: 'auto', display: 'inline-block' }} />
-            </div>
+        </Card>
+        <Card className="lg:col-span-3 overflow-hidden flex flex-col" style={{ borderColor: 'var(--color-border)' }}>
+          <div className="relative w-full aspect-video bg-black">
+            <iframe
+              allow="fullscreen" allowFullScreen src="https://streamable.com/e/zxbzhi?" title="EINEVA Labs showreel"
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 'none' }}
+            ></iframe>
           </div>
-        </div>
+          <div className="flex items-center gap-2 p-4" style={{ color: 'var(--color-text-dim)', fontSize: '0.85rem' }}>
+            <Play size={16} style={{ color: 'var(--color-red)' }} aria-hidden="true" />
+            <strong style={{ color: 'var(--color-text)' }}>Showreel</strong> — Immersive CGI &amp; Film by EINEVA Labs
+          </div>
+        </Card>
+      </div>
+
+      {/* Count-up stats strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4" style={{ marginBottom: 'var(--section-gap)' }}>
+        {[
+          { n: 2, suffix: '', label: 'Products Shipped', dept: 'software' },
+          { n: 100, suffix: '%', label: 'Authorised Work', dept: 'three_d' },
+          { n: 3, suffix: '', label: 'Practices', dept: 'cyber' },
+          { n: null, text: 'ZW', label: 'Based In', dept: null },
+        ].map((s) => (
+          <Card key={s.label} className={`p-5 text-center dept-block${s.dept ? '' : ''}`} data-dept={s.dept || undefined} style={{ borderColor: 'var(--color-border)' }}>
+            <div className="stat-number" style={{ fontSize: '2.2rem' }}>{s.n === null ? s.text : <CountUp end={s.n} suffix={s.suffix} />}</div>
+            <div className="stat-label">{s.label}</div>
+          </Card>
+        ))}
       </div>
 
       {/* Capabilities */}
