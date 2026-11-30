@@ -56,7 +56,7 @@
         max-width: 100%;
         max-height: 100%;
         object-fit: contain;
-        filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
+        filter: none;
     }
     .category-name {
         font-family: var(--font-heading);

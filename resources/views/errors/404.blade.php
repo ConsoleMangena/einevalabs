@@ -8,7 +8,7 @@
 
 @section('content')
     <div class="logo">
-      <img src="{{ asset('assets/logo/einevalabs.png') }}" alt="EINEVA Labs" width="150" height="150" loading="eager" style="max-width: 100%; height: auto; filter: drop-shadow(0 0 15px rgba(255, 90, 95, 0.15)); display: inline-block;">
+      <img src="{{ asset('assets/logo/einevalabs.png') }}" alt="EINEVA Labs" width="150" height="150" loading="eager" style="max-width: 100%; height: auto; display: inline-block;">
     </div>
 
     <div class="error-code" role="status" aria-label="Error 404">404</div>

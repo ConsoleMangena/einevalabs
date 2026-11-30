@@ -35,7 +35,7 @@
 @endsection
 
 @section('content')
-    <div class="hero-section" style="background-image: linear-gradient(rgba(10, 10, 12, 0.8), rgba(10, 10, 12, 0.9)), url('{{ asset('assets/images/cyber_bg.jpg') }}'); background-size: cover; background-position: center; border-radius: 16px; padding: 2rem;">
+    <div class="hero-section" style="background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.92)), url('{{ asset('assets/images/cyber_bg.jpg') }}'); background-size: cover; background-position: center; border-radius: 16px; padding: 2rem;">
       <div class="row align-items-center g-5">
         <div class="col-lg-7">
           {{--
@@ -63,7 +63,7 @@
         </div>
         <div class="col-lg-5 text-center text-lg-end">
           <div class="hero-logo">
-            <img src="{{ asset('assets/logo/einevalabs.png') }}" alt="EINEVA Labs" width="150" height="150" loading="eager" style="max-width: 100%; height: auto; filter: drop-shadow(0 0 15px rgba(255, 90, 95, 0.15)); display: inline-block;">
+            <img src="{{ asset('assets/logo/einevalabs.png') }}" alt="EINEVA Labs" width="150" height="150" loading="eager" style="max-width: 100%; height: auto; display: inline-block;">
           </div>
         </div>
       </div>
@@ -78,21 +78,21 @@
       </p>
       <div class="row g-4">
         <div class="col-lg-4">
-          <div class="mv-card h-100 dept-block" data-dept="cyber" style="background-image: linear-gradient(rgba(10, 10, 12, 0.85), rgba(10, 10, 12, 0.95)), url('{{ asset('assets/images/cyber_bg.jpg') }}'); background-size: cover; background-position: center; border: 1px solid var(--border);">
+          <div class="mv-card h-100 dept-block" data-dept="cyber" style="background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.94)), url('{{ asset('assets/images/cyber_bg.jpg') }}'); background-size: cover; background-position: center; border: 1px solid var(--border);">
             <div class="mv-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg></div>
             <p class="mv-label">Cybersecurity</p>
             <p>Authorised penetration testing and red teaming on one side; continuous monitoring, detection engineering, hardening and incident response on the other. Security is two-sided, and we work both sides.</p>
           </div>
         </div>
         <div class="col-lg-4">
-          <div class="mv-card h-100 dept-block" data-dept="software" style="background-image: linear-gradient(rgba(10, 10, 12, 0.85), rgba(10, 10, 12, 0.95)), url('{{ asset('assets/images/software_bg.jpg') }}'); background-size: cover; background-position: center; border: 1px solid var(--border);">
+          <div class="mv-card h-100 dept-block" data-dept="software" style="background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.94)), url('{{ asset('assets/images/software_bg.jpg') }}'); background-size: cover; background-position: center; border: 1px solid var(--border);">
             <div class="mv-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0 0 21 18V6a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 6v12a2.25 2.25 0 0 0 2.25 2.25Z"/></svg></div>
             <p class="mv-label">Software Engineering</p>
             <p>Custom applications, APIs and products, from the first prototype through to handover and maintenance. BizIntel and SiteSurveyor are this team, shipping.</p>
           </div>
         </div>
         <div class="col-lg-4">
-          <div class="mv-card h-100 dept-block" data-dept="three_d" style="background-image: linear-gradient(rgba(10, 10, 12, 0.85), rgba(10, 10, 12, 0.95)), url('{{ asset('assets/images/three_d_bg.jpg') }}'); background-size: cover; background-position: center; border: 1px solid var(--border);">
+          <div class="mv-card h-100 dept-block" data-dept="three_d" style="background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.94)), url('{{ asset('assets/images/three_d_bg.jpg') }}'); background-size: cover; background-position: center; border: 1px solid var(--border);">
             <div class="mv-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/></svg></div>
             <p class="mv-label">Creative Technology</p>
             <p>Animation, motion design and frontend development. Attack paths, architectures and datasets rendered as sequences or built as interactive scenes, plus the interface that carries them.</p>

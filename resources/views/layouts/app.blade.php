@@ -121,7 +121,7 @@
       <div class="row g-4">
         <div class="col-lg-4 col-md-6">
           <a href="{{ route('home') }}" class="topbar__brand" style="display: inline-flex; align-items: center; gap: 0.65rem; font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--color-heading); margin-bottom: 1.5rem; text-decoration: none;">
-            <img src="{{ asset('assets/logo/einevalabs.png') }}" alt="" width="36" height="36" style="border-radius: var(--radius-sm); border: 1px solid var(--color-border-hover); filter: drop-shadow(0 4px 12px rgba(255, 90, 95, 0.22));">
+            <img src="{{ asset('assets/logo/einevalabs.png') }}" alt="" width="36" height="36" style="border-radius: var(--radius-sm); border: 1px solid var(--color-border-hover);">
             <span>EINEVA <span style="color: var(--color-red);">LABS</span></span>
           </a>
           <p style="color: var(--color-text-dim); font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.6;">@yield('footer_tagline', 'Technology research, engineering and visualisation for Africa')</p>

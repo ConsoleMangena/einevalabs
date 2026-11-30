@@ -9,7 +9,7 @@
 
 @section('content')
     <div class="logo">
-      <img src="{{ asset('assets/logo/einevalabs.png') }}" alt="EINEVA Labs" width="150" height="150" loading="eager" style="max-width: 100%; height: auto; filter: drop-shadow(0 0 15px rgba(255, 90, 95, 0.15)); display: inline-block;">
+      <img src="{{ asset('assets/logo/einevalabs.png') }}" alt="EINEVA Labs" width="150" height="150" loading="eager" style="max-width: 100%; height: auto; display: inline-block;">
     </div>
     <h1 class="page-title">Capabilities</h1>
     <p class="page-sub">Cybersecurity, software engineering, and animation, motion design &amp; frontend development, delivered with authorisation and care</p>
@@ -58,11 +58,11 @@
     </p>
 
     <div class="dept-block" data-dept="cyber" id="dept-cyber">
-      <div style="background-image: linear-gradient(rgba(10, 10, 12, 0.8), rgba(10, 10, 12, 0.95)), url('{{ asset('assets/images/cyber_bg.jpg') }}'); background-size: cover; background-position: center; border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 2.5rem; border: 1px solid var(--border);">
+      <div style="background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.94)), url('{{ asset('assets/images/cyber_bg.jpg') }}'); background-size: cover; background-position: center; border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 2.5rem; border: 1px solid var(--border);">
         <div class="dept-heading" style="margin-bottom: 1rem;">
-          <h2 style="margin: 0; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">Cybersecurity</h2>
+          <h2 style="margin: 0;">Cybersecurity</h2>
         </div>
-        <p style="color: rgba(255, 255, 255, 0.9); margin-bottom: 0; font-size: 1.05rem; text-shadow: 0 1px 4px rgba(0,0,0,0.8);">
+        <p style="color: var(--color-text-dim); margin-bottom: 0; font-size: 1.05rem;">
           Offensive and defensive security, delivered with authorisation and care. Security is two-sided,
           and we work both sides. Every technique used to prove a weakness is also the technique that
           closes it.
@@ -191,11 +191,11 @@
     </div><!-- /.dept-block cyber -->
 
     <div class="dept-block" data-dept="software" id="dept-software">
-      <div style="background-image: linear-gradient(rgba(10, 10, 12, 0.8), rgba(10, 10, 12, 0.95)), url('{{ asset('assets/images/software_bg.jpg') }}'); background-size: cover; background-position: center; border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 2.5rem; border: 1px solid var(--border);">
+      <div style="background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.94)), url('{{ asset('assets/images/software_bg.jpg') }}'); background-size: cover; background-position: center; border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 2.5rem; border: 1px solid var(--border);">
         <div class="dept-heading" style="margin-bottom: 1rem;">
-          <h2 style="margin: 0; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">Software Engineering</h2>
+          <h2 style="margin: 0;">Software Engineering</h2>
         </div>
-        <p style="color: rgba(255, 255, 255, 0.9); margin-bottom: 0; font-size: 1.05rem; text-shadow: 0 1px 4px rgba(0,0,0,0.8);">
+        <p style="color: var(--color-text-dim); margin-bottom: 0; font-size: 1.05rem;">
           Applications, APIs and products, from the first prototype through handover and
           maintenance. This team built BizIntel and SiteSurveyor, so the way we work is visible in
           shipped software rather than promised in a brochure.
@@ -250,11 +250,11 @@
     </div><!-- /.dept-block software -->
 
     <div class="dept-block" data-dept="three_d" id="dept-3d">
-      <div style="background-image: linear-gradient(rgba(10, 10, 12, 0.8), rgba(10, 10, 12, 0.95)), url('{{ asset('assets/images/three_d_bg.jpg') }}'); background-size: cover; background-position: center; border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 2.5rem; border: 1px solid var(--border);">
+      <div style="background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.94)), url('{{ asset('assets/images/three_d_bg.jpg') }}'); background-size: cover; background-position: center; border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 2.5rem; border: 1px solid var(--border);">
         <div class="dept-heading" style="margin-bottom: 1rem;">
-          <h2 style="margin: 0; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">Creative Technology</h2>
+          <h2 style="margin: 0;">Creative Technology</h2>
         </div>
-        <p style="color: rgba(255, 255, 255, 0.9); margin-bottom: 0; font-size: 1.05rem; text-shadow: 0 1px 4px rgba(0,0,0,0.8);">
+        <p style="color: var(--color-text-dim); margin-bottom: 0; font-size: 1.05rem;">
           Making the invisible legible. An attack path, a system architecture or a survey dataset is
           easier to act on when it can be seen. We animate and design the motion, model what needs to
           be modelled, and build the frontend that runs it. One team, no handover between the

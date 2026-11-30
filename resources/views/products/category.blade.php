@@ -46,7 +46,7 @@
         max-height: 100%;
         max-width: 100%;
         object-fit: contain;
-        filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+        filter: none;
     }
     .product-image .no-image {
         font-family: var(--font-mono);

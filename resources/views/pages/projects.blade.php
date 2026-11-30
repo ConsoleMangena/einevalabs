@@ -9,7 +9,7 @@
 
 @section('content')
     <div class="logo">
-      <img src="{{ asset('assets/logo/einevalabs.png') }}" alt="EINEVA Labs" width="150" height="150" loading="eager" style="max-width: 100%; height: auto; filter: drop-shadow(0 0 15px rgba(255, 90, 95, 0.15)); display: inline-block;">
+      <img src="{{ asset('assets/logo/einevalabs.png') }}" alt="EINEVA Labs" width="150" height="150" loading="eager" style="max-width: 100%; height: auto; display: inline-block;">
     </div>
     <h1 class="page-title">Our Projects</h1>
     <p class="page-sub">EINEVA Labs builds software products to address specific security and operational challenges, using artificial intelligence, blockchain, and 3D visualisation. Each project below is tagged with the team that owns it.</p>
@@ -18,7 +18,7 @@
     <div class="projects-grid" style="margin-bottom: var(--section-gap);">
       <div class="row g-4">
         <div class="col-lg-6">
-          <div class="project-card h-100" style="background-image: linear-gradient(rgba(10, 10, 12, 0.85), rgba(10, 10, 12, 0.95)), url('{{ asset('assets/images/software_bg.jpg') }}'); background-size: cover; background-position: center; border: 1px solid var(--border);">
+          <div class="project-card h-100" style="background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.94)), url('{{ asset('assets/images/software_bg.jpg') }}'); background-size: cover; background-position: center; border: 1px solid var(--border);">
             <div class="project-header">
               <img src="{{ asset('assets/images/logos/sitesurveyor.jpeg') }}" alt="SiteSurveyor for Engineers logo" class="project-logo" width="80" height="80" loading="lazy">
               <div>
@@ -32,7 +32,7 @@
           </div>
         </div>
         <div class="col-lg-6">
-          <div class="project-card h-100" style="background-image: linear-gradient(rgba(10, 10, 12, 0.85), rgba(10, 10, 12, 0.95)), url('{{ asset('assets/images/software_bg.jpg') }}'); background-size: cover; background-position: center; border: 1px solid var(--border);">
+          <div class="project-card h-100" style="background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.94)), url('{{ asset('assets/images/software_bg.jpg') }}'); background-size: cover; background-position: center; border: 1px solid var(--border);">
             <div class="project-header">
               <img src="{{ asset('assets/images/logos/bizintel2.png') }}" alt="BizIntel logo" class="project-logo" width="80" height="80" loading="lazy">
               <div>
