@@ -29,6 +29,7 @@
             </div>
             <p class="project-desc">A framework for surveying systems. Built with Rust, WebAssembly, and Tauri, it integrates OpenClaw AI for automation and the Solana blockchain for secure records.</p>
             <a href="{{ route('projects.sitesurveyor') }}" class="project-link">View SiteSurveyor details &rarr;</a>
+            <a href="https://sitesurveyor.tech" class="project-link" target="_blank" rel="noopener">Visit sitesurveyor.tech &#8599;</a>
           </div>
         </div>
       </div>
