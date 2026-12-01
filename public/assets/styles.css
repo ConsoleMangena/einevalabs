@@ -2353,3 +2353,19 @@ textarea:focus-visible { outline-offset: 1px; }
 .article-content th { background: var(--color-bg-sunken); color: var(--color-heading); }
 .article-content hr { border: none; border-top: 1px solid var(--color-border); margin: 2rem 0; }
 .article-content img { max-width: 100%; border-radius: var(--radius-sm); }
+
+/* Department cards (home capabilities, approach steps) carry their accent on
+   the top border and the icon, so each discipline reads in its own colour the
+   same way the dept tags do. */
+.mv-card.dept-block,
+.stat-card.dept-block {
+  border-top: 3px solid var(--dept-accent);
+}
+.dept-block .mv-icon {
+  color: var(--dept-accent-text);
+  background: var(--dept-accent-dim);
+  border-color: var(--dept-accent-bd);
+}
+.dept-block .mv-label {
+  color: var(--dept-accent-text);
+}
