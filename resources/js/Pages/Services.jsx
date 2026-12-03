@@ -6,6 +6,7 @@ import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import {
   Dialog,
   DialogContent,
@@ -308,23 +309,28 @@ export default function Services() {
             </>
           )}
 
-          {block.categories.map((cat) => (
-            <details className="category" open={cat.open || undefined} key={cat.title}>
-              <summary className="category-header">
-                <div className="category-accent" aria-hidden="true"></div>
-                <h3>{cat.title}</h3>
-                {cat.tag && <span className="category-tag" data-side={cat.tag.side}>{cat.tag.label}</span>}
-              </summary>
-              <div className="category-services">
-                {cat.services.map(([icon, title, text]) => (
-                  <div className="service" key={title}>
-                    <h3><ServiceIcon name={icon} />{title}</h3>
-                    <p>{text}</p>
-                  </div>
-                ))}
-              </div>
-            </details>
-          ))}
+          <Accordion
+            type="multiple"
+            defaultValue={block.categories.filter((c) => c.open).map((c) => c.title)}
+          >
+            {block.categories.map((cat) => (
+              <AccordionItem value={cat.title} className="category" key={cat.title}>
+                <AccordionTrigger className="category-header">
+                  <span className="category-accent" aria-hidden="true"></span>
+                  <span className="category-title">{cat.title}</span>
+                  {cat.tag && <span className="category-tag" data-side={cat.tag.side}>{cat.tag.label}</span>}
+                </AccordionTrigger>
+                <AccordionContent className="category-services">
+                  {cat.services.map(([icon, title, text]) => (
+                    <div className="service" key={title}>
+                      <h3><ServiceIcon name={icon} />{title}</h3>
+                      <p>{text}</p>
+                    </div>
+                  ))}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </div>
       ))}
 

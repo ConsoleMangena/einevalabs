@@ -2,6 +2,8 @@ import { Head } from '@inertiajs/react';
 import App from '@/Layouts/App';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { UserPlus } from 'lucide-react';
 
 const MEMBERS = [
   {
@@ -71,7 +73,11 @@ export default function Team() {
             {m.img ? (
               <img src={m.img} alt={m.alt} className="team-img" width="100" height="100" loading="lazy" />
             ) : (
-              <div className="placeholder-img" aria-hidden="true">+</div>
+              <Avatar className="placeholder-img" style={{ width: 100, height: 100 }} aria-hidden="true">
+                <AvatarFallback className="bg-transparent text-inherit">
+                  <UserPlus size={34} strokeWidth={1.6} />
+                </AvatarFallback>
+              </Avatar>
             )}
             <h3 className="name">{m.name}</h3>
             <p className="role">{m.role}</p>

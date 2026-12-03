@@ -650,28 +650,37 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   overflow: hidden;
 }
 
+/* The header is a Radix accordion trigger (<button> inside an <h3>), so the
+   user-agent button styles are reset here: without this the row would take
+   the browser's 13px system font, centred text and grey background. */
 .category-header {
   display: flex;
   align-items: center;
   gap: 12px;
+  width: 100%;
   padding: 17px 22px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  /* The trigger sits inside an <h3>, so the size and leading are stated
+     rather than inherited from the heading element. */
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: left;
   cursor: pointer;
   user-select: none;
-  list-style: none;
   color: var(--color-text);
   transition: background 0.25s var(--ease), color 0.25s var(--ease);
 }
-.category-header::-webkit-details-marker { display: none; }
 .category-header:hover { background: var(--color-bg-hover); }
-.category[open] .category-header {
+.category[data-state='open'] .category-header {
   background: var(--color-red-dim);
   color: var(--color-red-bright);
 }
-/* The category title is an h3 inside a department block on the services page
-   and an h2 on the standalone capability pages, so both levels are matched
-   here rather than duplicating the rule. */
-.category-header h2,
-.category-header h3 {
+/* Radix wraps the trigger in an <h3> (the accordion heading), so the title
+   is a span and inherits the row's typography. */
+.category-title {
   font-size: inherit;
   font-weight: 600;
   letter-spacing: inherit;
@@ -794,13 +803,14 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   transform: rotate(45deg) translate(-2px, -2px);
   transition: transform var(--dur) var(--ease), border-color 0.25s var(--ease);
 }
-.category[open] .category-header::after {
+.category[data-state='open'] .category-header::after {
   transform: rotate(225deg) translate(-2px, -2px);
   border-color: var(--color-red);
 }
 
 /* Status dot, matching the hero badge and the stat tiles. */
 .category-accent {
+  display: block;
   width: 7px;
   height: 7px;
   flex-shrink: 0;
@@ -1100,42 +1110,8 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   flex-wrap: wrap;
   margin-bottom: 8px;
 }
-.error-actions a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.7rem 1.4rem;
-  border: 1px solid var(--color-border-hover);
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--color-text);
-  font-family: var(--font-heading);
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: color 0.25s var(--ease), background 0.25s var(--ease),
-              border-color 0.25s var(--ease), transform 0.25s var(--ease);
-}
-.error-actions a.primary {
-  background: var(--grad-fill);
-  border-color: transparent;
-  color: var(--color-on-brand);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
-}
-.error-actions a:hover,
-.error-actions a:focus-visible {
-  border-color: var(--color-red-border);
-  background: var(--color-red-dim);
-  color: var(--color-red-bright);
-  transform: translateY(-1px);
-}
-.error-actions a.primary:hover,
-.error-actions a.primary:focus-visible {
-  background: var(--grad-fill-hover);
-  border-color: transparent;
-  color: var(--color-on-brand);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-}
+/* The buttons here are shadcn <Button>s, so the row styles nothing itself -
+   the old .error-actions a rules painted a magenta gradient over them. */
 
 /* --------------------------------------------------------------------------
    17. WhatsApp FAB
@@ -1292,13 +1268,44 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
+select:focus-visible,
 textarea:focus-visible,
-summary:focus-visible {
+summary:focus-visible,
+[tabindex]:focus-visible {
   outline: 2px solid var(--color-red);
   outline-offset: 3px;
 }
 input:focus-visible,
+select:focus-visible,
 textarea:focus-visible { outline-offset: 1px; }
+/* The skip link targets <main>, which is focused programmatically; drawing a
+   ring around the whole page body at that point is noise, not orientation. */
+#main-content:focus,
+#main-content:focus-visible { outline: none; }
+
+/* First tab stop on every page. Parked off-screen until it takes focus, so
+   it never shows for mouse users. */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.7rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--color-red);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.2s var(--ease);
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 0.75rem;
+  color: #ffffff;
+  text-decoration: none;
+}
 
 /* --------------------------------------------------------------------------
    22. Responsive
@@ -1370,9 +1377,13 @@ textarea:focus-visible { outline-offset: 1px; }
 .about-hero p,
 .contact-hero p {
   max-width: 560px;
+  margin: 0 0 2.5rem;
   font-size: 1rem;
   line-height: 1.8;
   color: var(--color-text-dim);
+  /* left with the title: .page-sub centres itself by default, which pushed
+     the contact subtitle away from the heading it belongs to. */
+  text-align: left;
 }
 
 /* --- Stat tiles ---------------------------------------------------------- */
