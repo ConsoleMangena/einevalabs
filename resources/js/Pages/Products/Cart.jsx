@@ -3,6 +3,7 @@ import App from '@/Layouts/App';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Card } from '@/components/ui/card';
 import { Trash2, ShoppingCart } from 'lucide-react';
 
 export default function Cart({ items, total }) {
@@ -32,13 +33,17 @@ export default function Cart({ items, total }) {
 
       <div className="cart-container">
         {items.length === 0 ? (
-          <div className="cart-empty">
-            <ShoppingCart size={60} strokeWidth={1.5} style={{ display: 'block', margin: '0 auto 1rem' }} aria-hidden="true" />
-            <p>Your cart is empty.</p>
-            <Button asChild className="mt-4">
-              <Link href="/store">Continue Shopping</Link>
-            </Button>
-          </div>
+          <>
+            <h1 className="page-title" style={{ marginBottom: '2rem' }}>Your Cart</h1>
+            <Card className="cart-empty">
+              <ShoppingCart size={52} strokeWidth={1.5} style={{ display: 'block', margin: '0 auto 1rem' }} aria-hidden="true" />
+              <p className="cart-empty-title">Your cart is empty</p>
+              <p className="cart-empty-text">Nothing in it yet. Browse the marketplace and add a product to start a checkout.</p>
+              <Button asChild className="mt-4">
+                <Link href="/store">Browse the marketplace</Link>
+              </Button>
+            </Card>
+          </>
         ) : (
           <>
             <h1 className="page-title" style={{ marginBottom: '2rem' }}>Your Cart</h1>
