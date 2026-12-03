@@ -6,23 +6,25 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 
+/* Logo wall, served from public/assets/tech so the home page makes no
+   third-party request (these used to come from the jsDelivr CDN). */
 const TECH = [
-  ['https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rust/rust-original.svg', 'Rust', 'tech-logo--mono'],
-  ['https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original-wordmark.svg', 'Go'],
-  ['https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg', 'Python'],
-  ['https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg', 'PHP'],
-  ['https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg', 'Laravel'],
-  ['https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg', 'TypeScript'],
-  ['https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/threejs/threejs-original.svg', 'Three.js', 'tech-logo--mono'],
-  ['https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/blender/blender-original.svg', 'Blender'],
-  ['https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tauri/tauri-original.svg', 'Tauri'],
-  ['https://cdn.jsdelivr.net/gh/simple-icons/simple-icons@latest/icons/solana.svg', 'Solana', 'tech-logo--mono'],
-  ['https://cdn.jsdelivr.net/gh/simple-icons/simple-icons@latest/icons/solidity.svg', 'Solidity', 'tech-logo--mono'],
-  ['https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/wasm/wasm-original.svg', 'WebAssembly'],
-  ['https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg', 'Docker'],
-  ['https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-plain.svg', 'Kubernetes'],
-  ['https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg', 'AWS'],
-  ['https://cdn.jsdelivr.net/gh/simple-icons/simple-icons@latest/icons/kalilinux.svg', 'Kali Linux', 'tech-logo--mono'],
+  ['/assets/tech/rust.svg', 'Rust', 'tech-logo--mono'],
+  ['/assets/tech/go.svg', 'Go'],
+  ['/assets/tech/python.svg', 'Python'],
+  ['/assets/tech/php.svg', 'PHP'],
+  ['/assets/tech/laravel.svg', 'Laravel'],
+  ['/assets/tech/typescript.svg', 'TypeScript'],
+  ['/assets/tech/threejs.svg', 'Three.js', 'tech-logo--mono'],
+  ['/assets/tech/blender.svg', 'Blender'],
+  ['/assets/tech/tauri.svg', 'Tauri'],
+  ['/assets/tech/solana.svg', 'Solana', 'tech-logo--mono'],
+  ['/assets/tech/solidity.svg', 'Solidity', 'tech-logo--mono'],
+  ['/assets/tech/webassembly.svg', 'WebAssembly'],
+  ['/assets/tech/docker.svg', 'Docker'],
+  ['/assets/tech/kubernetes.svg', 'Kubernetes'],
+  ['/assets/tech/aws.svg', 'AWS'],
+  ['/assets/tech/kali-linux.svg', 'Kali Linux', 'tech-logo--mono'],
 ];
 
 const DEPTS = [

@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import App from '@/Layouts/App';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 const SECTIONS = [
   {
@@ -173,17 +174,21 @@ export default function Ethics() {
       <p className="page-sub">How we handle offensive and defensive security work</p>
       <p className="legal-meta">Last updated: 29 September 2026</p>
 
-      {SECTIONS.map((s) => (
-        <details className="category" open={s.open || undefined} key={s.title}>
-          <summary className="category-header">
-            <div className="category-accent" aria-hidden="true"></div>
-            <h2>{s.title}</h2>
-          </summary>
-          <div className="category-services" style={{ padding: '1.5rem 2rem', color: 'var(--color-text-dim)' }}>
-            {s.body}
-          </div>
-        </details>
-      ))}
+      <Accordion type="multiple" defaultValue={SECTIONS.filter((s) => s.open).map((s) => s.title)}>
+        {SECTIONS.map((s) => (
+          <AccordionItem value={s.title} className="category" key={s.title}>
+            <AccordionTrigger className="category-header">
+              <span className="category-accent" aria-hidden="true"></span>
+              <span className="category-title">{s.title}</span>
+            </AccordionTrigger>
+            <AccordionContent>
+              <div className="category-services" style={{ padding: '1.5rem 2rem', color: 'var(--color-text-dim)' }}>
+                {s.body}
+              </div>
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
     </App>
   );
 }

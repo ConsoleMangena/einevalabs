@@ -78,6 +78,9 @@ export default function App({ children }) {
 
   return (
     <>
+      {/* Keyboard users get here first: off-screen until it takes focus. */}
+      <a href="#main-content" className="skip-link">Skip to content</a>
+
       <header
         className={`sticky top-0 z-40 w-full border-b border-border bg-background/85 backdrop-blur-md transition-shadow ${scrolled ? 'shadow-sm!' : ''}`}
       >
@@ -165,7 +168,9 @@ export default function App({ children }) {
       </header>
 
       <div className="container">
-        {children}
+        <main id="main-content" tabIndex={-1}>
+          {children}
+        </main>
 
         <footer className="site-footer" style={{ padding: '5rem 0 2rem', marginTop: '5rem', borderTop: '1px solid var(--color-border)' }}>
           <div className="row g-4">

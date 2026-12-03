@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import App from '@/Layouts/App';
+import { Button } from '@/components/ui/button';
 
 export default function NotFound() {
   return (
@@ -20,9 +21,15 @@ export default function NotFound() {
       </p>
 
       <div className="error-actions">
-        <Link href="/" className="primary">Back to Home</Link>
-        <Link href="/contact">Contact Us</Link>
-        <Link href="/services">Our Capabilities</Link>
+        <Button asChild>
+          <Link href="/">Back to Home</Link>
+        </Button>
+        <Button asChild variant="outline">
+          <Link href="/contact">Contact Us</Link>
+        </Button>
+        <Button asChild variant="ghost">
+          <Link href="/services">Our Capabilities</Link>
+        </Button>
       </div>
     </App>
   );
