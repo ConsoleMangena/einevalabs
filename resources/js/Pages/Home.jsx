@@ -1,58 +1,54 @@
 import { Head, Link, useForm } from '@inertiajs/react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import App from '@/Layouts/App';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
 
 /* Logo wall, served from public/assets/tech so the home page makes no
-   third-party request (these used to come from the jsDelivr CDN). */
+   third-party request. */
 const TECH = [
-  ['/assets/tech/rust.svg', 'Rust', 'tech-logo--mono'],
+  ['/assets/tech/rust.svg', 'Rust'],
   ['/assets/tech/go.svg', 'Go'],
   ['/assets/tech/python.svg', 'Python'],
   ['/assets/tech/php.svg', 'PHP'],
   ['/assets/tech/laravel.svg', 'Laravel'],
   ['/assets/tech/typescript.svg', 'TypeScript'],
-  ['/assets/tech/threejs.svg', 'Three.js', 'tech-logo--mono'],
+  ['/assets/tech/threejs.svg', 'Three.js'],
   ['/assets/tech/blender.svg', 'Blender'],
   ['/assets/tech/tauri.svg', 'Tauri'],
-  ['/assets/tech/solana.svg', 'Solana', 'tech-logo--mono'],
-  ['/assets/tech/solidity.svg', 'Solidity', 'tech-logo--mono'],
+  ['/assets/tech/solana.svg', 'Solana'],
+  ['/assets/tech/solidity.svg', 'Solidity'],
   ['/assets/tech/webassembly.svg', 'WebAssembly'],
   ['/assets/tech/docker.svg', 'Docker'],
   ['/assets/tech/kubernetes.svg', 'Kubernetes'],
   ['/assets/tech/aws.svg', 'AWS'],
-  ['/assets/tech/kali-linux.svg', 'Kali Linux', 'tech-logo--mono'],
+  ['/assets/tech/kali-linux.svg', 'Kali Linux'],
 ];
 
 const DEPTS = [
   {
-    dept: 'software',
-    icon: 'M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0 0 21 18V6a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 6v12a2.25 2.25 0 0 0 2.25 2.25Z',
+    id: 'dept-software',
+    n: '01',
     label: 'Software Engineering',
     text: 'Custom applications, APIs and products, from the first prototype through to handover and maintenance. SiteSurveyor is this team, shipping.',
   },
   {
-    dept: 'three_d',
-    icon: 'M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9',
+    id: 'dept-3d',
+    n: '02',
     label: 'Immersive CGI & Film',
     text: 'CGI and VFX, 3D and 2D animation, films, virtual and augmented reality, and the frontend that carries it all. Attack paths, architectures and datasets rendered so people can actually see them.',
   },
   {
-    dept: 'cyber',
-    icon: 'M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z',
+    id: 'dept-cyber',
+    n: '03',
     label: 'Cybersecurity',
     text: 'Authorised penetration testing and red teaming on one side; continuous monitoring, detection engineering, hardening and incident response on the other. Security is two-sided, and we work both sides.',
   },
 ];
 
 const STEPS = [
-  ['cyber', '1', 'Assess & Identify'],
-  ['software', '2', 'Build & Protect'],
-  ['three_d', '3', 'Monitor & Detect'],
-  ['cyber', '4', 'Respond & Explain'],
+  ['1', 'Assess & Identify', 'We map the system, the threats and the gaps before proposing any fix.'],
+  ['2', 'Build & Protect', 'We build what should exist and close what should not, with the teams that own it.'],
+  ['3', 'Monitor & Detect', 'Continuous monitoring and detection engineering so a fix stays fixed.'],
+  ['4', 'Respond & Explain', 'Incident response, then the explanation that makes the change legible to everyone.'],
 ];
 
 const ORG_JSONLD = {
@@ -72,6 +68,22 @@ const ORG_JSONLD = {
     'https://github.com/einevalabs',
   ],
 };
+
+/* Inline pixel flag: the mark mistral.ai sets inside its headline, redrawn in
+   the EINEVA palette. Decorative, so it is hidden from assistive tech. */
+function Flag() {
+  return (
+    <span className="m-flag" aria-hidden="true">
+      <span className="m-flag-stack">
+        <i />
+        <i />
+        <i />
+        <i />
+      </span>
+      <span className="m-flag-pole" />
+    </span>
+  );
+}
 
 export default function Home() {
   const news = useForm({ email: '', botcheck: '' });
@@ -96,147 +108,195 @@ export default function Home() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSONLD) }} />
       </Head>
 
-      {/* Landing hero — centered, shadcn landing pattern */}
-      <section className="flex flex-col items-center text-center" style={{ padding: '4.5rem 0 var(--section-gap)' }}>
-        <Badge variant="secondary" className="mb-6 gap-2 px-3 py-1 text-[0.72rem] uppercase tracking-[0.12em]">
-          <span className="size-1.5 rounded-full bg-primary!" aria-hidden="true" />
-          Technology Research Lab
-        </Badge>
-        <h1 className="glitch-text max-w-3xl" style={{ fontSize: 'clamp(2.2rem, 5vw, 3.4rem)' }}>
-          Software engineering, immersive CGI &amp; film, and cybersecurity.
-        </h1>
-        <p className="hero-sub max-w-2xl" style={{ fontSize: '1.1rem', marginTop: '1.5rem' }}>
-          We investigate complex systems, build what should exist, and make it all visible. Three disciplines under one roof, because the hard problems need all three.
-        </p>
-        <p className="max-w-xl" style={{ color: 'var(--color-text-dim)', fontSize: '0.95rem', marginTop: '1rem' }}>
-          Every engagement is carried out ethically, with written authorisation and an agreed scope.
-        </p>
-        <img
-          src="/assets/logo/einevalabs.png"
-          alt="EINEVA Labs"
-          width="120"
-          height="120"
-          loading="eager"
-          className="mt-10"
-          style={{ maxWidth: '100%', height: 'auto' }}
-        />
-      </section>
+      {/* Hero */}
+      <section className="m-hero m-full" style={{ marginTop: 'calc(-1 * 2.5rem)' }}>
+        <span className="m-shape m-shape--sq-orange" style={{ left: '-2rem', bottom: '12%' }} aria-hidden="true" />
+        <span className="m-shape m-shape--diamond" style={{ left: '9%', top: '8%' }} aria-hidden="true" />
+        <span className="m-shape m-shape--sq-amber" style={{ right: '6%', top: '10%' }} aria-hidden="true" />
+        <span className="m-shape m-shape--sq-red" style={{ right: '1.5rem', bottom: '-1.5rem' }} aria-hidden="true" />
 
-      <Separator className="mb-12" />
+        <div className="m-hero-inner">
+          <p className="m-eyebrow">Technology research lab · Gweru, Zimbabwe</p>
 
-      {/* Technologies marquee */}
-      <section className="text-center" style={{ marginBottom: 'var(--section-gap)' }}>
-        <h2 className="tech-slider-title">Technologies &amp; Platforms We Work With</h2>
-        <div className="tech-slider">
-          <div className="tech-slider-track">
-            {[...TECH, ...TECH].map(([src, alt, cls], i) => (
-              <img key={i} src={src} alt={i < TECH.length ? alt : ''} title={alt} className={cls || ''} width="128" height="128" aria-hidden={i >= TECH.length || undefined} loading="lazy" draggable="false" />
-            ))}
+          <h1 className="m-hero-title">
+            <Flag />
+            We build, secure and <em>render</em> the systems Africa runs on.
+          </h1>
+
+          <p className="m-hero-sub">
+            Three disciplines under one roof — software engineering, immersive CGI &amp; film, and
+            cybersecurity — because the hard problems need all three, and no handover in between.
+          </p>
+
+          <div className="m-hero-meta">
+            <span>Software engineering</span>
+            <span>Immersive CGI &amp; film</span>
+            <span>Cybersecurity</span>
           </div>
         </div>
       </section>
 
-      {/* Capabilities — shadcn card grid */}
-      <section className="text-center" style={{ marginBottom: 'var(--section-gap)' }}>
-        <h2 className="section-title">One Lab. No Handovers.</h2>
-        <p className="mx-auto max-w-2xl" style={{ color: 'var(--color-text-dim)', margin: '0 auto 2.5rem', fontSize: '1.05rem' }}>
-          Investigate it, build it, then show it. Most of this work needs more than one discipline, which is the entire reason they sit together instead of in three companies.
-        </p>
-        <div className="grid gap-4 text-left md:grid-cols-3">
-          {DEPTS.map((d) => (
-            <Card key={d.dept} className="dept-block h-full" data-dept={d.dept}>
-              <CardHeader>
-                <div className="mv-icon" aria-hidden="true">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d={d.icon} />
-                  </svg>
-                </div>
-                <CardTitle className="mv-label" style={{ fontSize: '1rem' }}>{d.label}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription style={{ fontSize: '0.95rem', lineHeight: 1.7 }}>{d.text}</CardDescription>
-              </CardContent>
-            </Card>
+      {/* Logo wall */}
+      <section className="m-full" style={{ borderBottom: 'var(--hairline)' }} aria-label="Technologies and platforms we work with">
+        <div className="m-logogrid">
+          {TECH.map(([src, alt]) => (
+            <div key={alt} title={alt}>
+              <img src={src} alt="" loading="lazy" width="40" height="40" />
+              <span className="sr-only">{alt}</span>
+            </div>
           ))}
         </div>
-        <div className="mt-8">
-          <Button asChild variant="secondary">
-            <Link href="/services">View all services</Link>
-          </Button>
+      </section>
+
+      {/* Section head */}
+      <div className="m-section-head m-full">
+        <div>
+          <p className="m-eyebrow" style={{ marginBottom: '1rem' }}>Capabilities</p>
+          <h2 className="m-h2">One lab. No handovers.</h2>
+        </div>
+        <Link href="/services" className="m-pill">
+          All capabilities
+          <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
+        </Link>
+      </div>
+
+      {/* Departments */}
+      <section className="m-full grid md:grid-cols-3" style={{ borderBottom: 'var(--hairline)' }}>
+        {DEPTS.map((d) => (
+          <article className="m-cell" key={d.label}>
+            <p className="m-eyebrow" style={{ marginBottom: '2rem' }}>{d.n}</p>
+            <h3 style={{ fontSize: '1.4rem', fontWeight: 500, letterSpacing: '-0.015em', marginBottom: '0.85rem' }}>
+              {d.label}
+            </h3>
+            <p style={{ color: 'var(--color-text-dim)', fontSize: '0.95rem', lineHeight: 1.6 }}>{d.text}</p>
+            <Link
+              href={`/services#${d.id}`}
+              className="inline-flex items-center gap-2 text-[0.9rem] font-medium no-underline"
+              style={{ color: 'var(--color-text)', marginTop: '1.75rem' }}
+            >
+              See the work
+              <ArrowRight size={15} strokeWidth={2.2} aria-hidden="true" />
+            </Link>
+          </article>
+        ))}
+      </section>
+
+      {/* Product — two columns divided by a hairline */}
+      <section className="m-split m-full" style={{ borderBottom: 'var(--hairline)' }}>
+        <div>
+          <p className="m-eyebrow" style={{ marginBottom: '1.5rem' }}>Innovation &amp; products</p>
+          <h2 className="m-h2" style={{ marginBottom: '1.25rem' }}>SiteSurveyor. We make the tools, you keep them.</h2>
+          <p style={{ color: 'var(--color-text-dim)', fontSize: '1rem', lineHeight: 1.65, marginBottom: '1rem' }}>
+            A complete framework combining Tauri&rsquo;s cross-platform performance with native Solana
+            integration and AI capabilities to run complex, secure surveying workflows.
+          </p>
+          <p style={{ color: 'var(--color-text-dim)', fontSize: '0.95rem', lineHeight: 1.65, marginBottom: '2rem' }}>
+            Blockchain-anchored records, offline-first capture, and an audit trail that survives the field.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/projects/sitesurveyor"
+              className="m-pill"
+            >
+              Explore SiteSurveyor
+              <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
+            </Link>
+            <a
+              href="https://sitesurveyor.tech"
+              target="_blank"
+              rel="noopener"
+              className="m-pill m-pill--ghost"
+            >
+              sitesurveyor.tech
+              <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+        <div
+          style={{
+            display: 'grid',
+            placeItems: 'center',
+            background: 'var(--color-bg-sunken)',
+            minHeight: 320,
+          }}
+        >
+          <img
+            src="/assets/images/logos/sitesurveyor.jpeg"
+            alt="SiteSurveyor"
+            width="200"
+            height="200"
+            loading="lazy"
+            style={{ width: 200, height: 'auto', border: 'var(--hairline)', borderRadius: 'var(--radius-md)' }}
+          />
         </div>
       </section>
-
-      <Separator className="mb-12" />
-
-      {/* Featured product */}
-      <section style={{ marginBottom: 'var(--section-gap)' }}>
-        <h2 className="section-title text-center">Innovation &amp; Products</h2>
-        <Card className="project-card mx-auto mt-10 max-w-3xl">
-          <CardHeader>
-            <div className="project-header">
-              <img src="/assets/images/logos/sitesurveyor.jpeg" alt="SiteSurveyor logo" className="project-logo" width="80" height="80" loading="lazy" />
-              <div>
-                <CardTitle className="project-title">SiteSurveyor</CardTitle>
-                <CardDescription className="project-tagline">Blockchain &amp; AI for Surveying</CardDescription>
-              </div>
-              <span className="dept-tag" data-dept="software">Software</span>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <CardDescription className="project-desc" style={{ fontSize: '0.95rem', lineHeight: 1.7 }}>
-              A complete framework combining Tauri's cross-platform performance with native Solana integration and AI capabilities to run complex, secure surveying workflows.
-            </CardDescription>
-            <div className="mt-4 flex flex-wrap gap-4">
-              <Link href="/projects/sitesurveyor" className="project-link">Explore SiteSurveyor &rarr;</Link>
-              <a href="https://sitesurveyor.tech" className="project-link" target="_blank" rel="noopener">Visit sitesurveyor.tech &#8599;</a>
-            </div>
-          </CardContent>
-        </Card>
-      </section>
-
-      <Separator className="mb-12" />
 
       {/* Approach */}
-      <section className="grid items-center gap-10 lg:grid-cols-2" style={{ marginBottom: 'var(--section-gap)' }}>
+      <div className="m-section-head m-full">
         <div>
-          <h2 className="section-title" style={{ marginLeft: 0 }}>Our Approach</h2>
-          <h3 className="page-title" style={{ textAlign: 'left', fontSize: 'clamp(1.8rem, 3vw, 2.2rem)', marginBottom: '1.5rem' }}>Investigate, Build, Show</h3>
-          <p style={{ color: 'var(--color-text-dim)', marginBottom: '1.5rem', fontSize: '1.05rem' }}>
-            We adjust our assessments and recommendations based on the specific infrastructure and regulatory requirements of each client.
-          </p>
-          <p style={{ color: 'var(--color-text-dim)', marginBottom: '1.5rem', fontSize: '1.05rem' }}>
-            We identify existing weaknesses and work directly with engineering teams to implement permanent fixes, then build the tooling that keeps them fixed.
-          </p>
-          <p style={{ color: 'var(--color-text-dim)', fontSize: '1.05rem' }}>
-            Every offensive technique we use is authorised, scoped, and applied in service of a defensive outcome. Every system we build is designed to be explained, so the same insight that proves the weakness also tells you how to close it.
-          </p>
+          <p className="m-eyebrow" style={{ marginBottom: '1rem' }}>Our approach</p>
+          <h2 className="m-h2">Investigate, build, show.</h2>
         </div>
-        <div className="grid grid-cols-2 gap-3">
-          {STEPS.map(([dept, n, label]) => (
-            <Card key={n} className={`stat-card dept-block p-6`} data-dept={dept}>
-              <div className="stat-number" style={{ fontSize: '2.2rem' }}>{n}</div>
-              <div className="stat-label">{label}</div>
-            </Card>
-          ))}
+        <p style={{ maxWidth: '42ch', color: 'var(--color-text-dim)', fontSize: '0.95rem', lineHeight: 1.6 }}>
+          Every offensive technique we use is authorised, scoped, and applied in service of a defensive
+          outcome. Every system we build is designed to be explained.
+        </p>
+      </div>
+
+      <section className="m-full grid sm:grid-cols-2 lg:grid-cols-4" style={{ borderBottom: 'var(--hairline)' }}>
+        {STEPS.map(([n, title, text]) => (
+          <div className="m-cell" key={n}>
+            <p className="m-stat">{n}</p>
+            <p style={{ color: 'var(--color-heading)', fontWeight: 500, marginBottom: '0.5rem' }}>{title}</p>
+            <p>{text}</p>
+          </div>
+        ))}
+      </section>
+
+      {/* Quote */}
+      <section className="m-full" style={{ borderBottom: 'var(--hairline)' }}>
+        <div className="m-quote">
+          &ldquo;Security is two-sided. We break in only with written authorisation, then stay to close
+          what we found — and we render the result so the people who own the system can see exactly what
+          changed.&rdquo;
+          <footer>EINEVA Labs · Rules of engagement</footer>
         </div>
       </section>
 
-      {/* Newsletter band */}
-      <section className="notify notify-band">
-        <div className="row align-items-center g-4">
-          <div className="col-lg-5">
-            <p className="notify-title">Stay informed</p>
-            <p className="notify-sub">Subscribe to receive research releases, project updates and service announcements.</p>
-            <p className="notify-note">No spam. Unsubscribe anytime.</p>
+      {/* Newsletter */}
+      <section className="m-band--sunken m-full" style={{ borderBottom: 'var(--hairline)' }}>
+        <div className="m-pad mx-auto grid max-w-[1240px] items-end gap-10 lg:grid-cols-2">
+          <div>
+            <p className="m-eyebrow" style={{ marginBottom: '1.25rem' }}>Newsletter</p>
+            <h2 className="m-h2">Stay informed.</h2>
+            <p style={{ marginTop: '1rem', maxWidth: '46ch', color: 'var(--color-text-dim)', fontSize: '0.95rem', lineHeight: 1.6 }}>
+              Research releases, project updates and service announcements. No spam, unsubscribe anytime.
+            </p>
           </div>
-          <div className="col-lg-7">
-            <form className="notify-form" onSubmit={subscribe} aria-label="Subscribe to newsletter">
-              <label className="sr-only" htmlFor="notify-email">Email address</label>
-              <Input id="notify-email" type="email" name="email" placeholder="your@email.com" autoComplete="email" required value={news.data.email} onChange={(e) => news.setData('email', e.target.value)} />
-              <input type="checkbox" name="botcheck" className="hidden" readOnly tabIndex={-1} aria-hidden="true" />
-              <Button type="submit" disabled={news.processing}>Subscribe</Button>
-            </form>
-          </div>
+          <form onSubmit={subscribe} aria-label="Subscribe to newsletter" className="flex w-full gap-0">
+            <label className="sr-only" htmlFor="notify-email">Email address</label>
+            <input
+              id="notify-email"
+              type="email"
+              name="email"
+              placeholder="your@email.com"
+              autoComplete="email"
+              required
+              value={news.data.email}
+              onChange={(e) => news.setData('email', e.target.value)}
+              className="min-w-0 flex-1 border-0 border-b px-0 py-3 text-[0.95rem] outline-none"
+              style={{
+                background: 'transparent',
+                borderBottomColor: 'var(--color-border-hover)',
+                color: 'var(--color-text)',
+              }}
+            />
+            <input type="checkbox" name="botcheck" className="hidden" readOnly tabIndex={-1} aria-hidden="true" />
+            <button type="submit" className="m-cta" disabled={news.processing} style={{ background: 'var(--color-red)', color: '#fff' }}>
+              {news.processing ? 'Sending' : 'Subscribe'}
+              <ArrowRight size={15} strokeWidth={2.2} aria-hidden="true" />
+            </button>
+          </form>
         </div>
       </section>
     </App>

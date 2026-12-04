@@ -9,10 +9,6 @@ export default function NotFound() {
         <meta name="robots" content="noindex, nofollow" />
       </Head>
 
-      <div className="logo">
-        <img src="/assets/logo/einevalabs.png" alt="EINEVA Labs" width="150" height="150" loading="eager" style={{ maxWidth: '100%', height: 'auto', display: 'inline-block' }} />
-      </div>
-
       <div className="error-code" role="status" aria-label="Error 404">404</div>
       <h1 className="error-title">Page not found</h1>
       <p className="error-msg">
@@ -27,7 +23,7 @@ export default function NotFound() {
         <Button asChild variant="outline">
           <Link href="/contact">Contact Us</Link>
         </Button>
-        <Button asChild variant="ghost">
+        <Button asChild variant="outline">
           <Link href="/services">Our Capabilities</Link>
         </Button>
       </div>
