@@ -2760,51 +2760,34 @@ b, strong { font-weight: 600; }
 
 .m-hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
 
-/* Pixel flag, the inline mark mistral.ai drops inside its headline. Two
-   stacked squares on a pole, in brand red and amber. */
-.m-flag {
-  display: inline-flex;
-  align-items: flex-start;
-  gap: 0;
-  vertical-align: 0.12em;
-  margin: 0 0.12em;
-  transform: translateY(-0.02em);
+/* The house mark, inline in the headline: the logo's chevron with its
+   circuit trace and node, so the mark in the type is ours rather than
+   borrowed decoration. */
+.m-mark {
+  display: inline-block;
+  width: 0.78em;
+  height: 0.78em;
+  vertical-align: -0.02em;
+  margin-right: 0.16em;
+  color: var(--color-red);
 }
-.m-flag i {
-  display: block;
-  width: 0.34em;
-  height: 0.34em;
-  background: var(--color-red);
-}
-.m-flag i:nth-child(2) { background: #ffb000; }
-.m-flag i:nth-child(3) { background: #ff8e61; }
-.m-flag i:nth-child(4) { background: var(--color-red); }
-.m-flag-stack { display: grid; grid-template-columns: 1fr 1fr; }
-.m-flag-pole {
-  width: 0.09em;
-  height: 1.05em;
-  background: var(--color-border-hover);
-}
+.m-mark svg { display: block; width: 100%; height: 100%; }
 
-/* Geometric decorations at the hero edges, like the squares and diamonds on
-   mistral.ai's landing page. Purely decorative, hidden from AT. */
-.m-shape {
+/* Discipline glyphs at the hero edges: line drawings, not abstract blocks.
+   Hairline by default, brand-red or warm where the column calls for weight.
+   Purely decorative and hidden from assistive tech. */
+.m-hero-glyph {
   position: absolute;
   z-index: 0;
-  pointer-events: none;
   display: block;
+  pointer-events: none;
+  color: var(--color-border-hover);
+  line-height: 0;
 }
-.m-shape--sq-red { width: 104px; height: 104px; background: var(--color-red); }
-.m-shape--sq-amber { width: 76px; height: 76px; background: #ffb000; }
-.m-shape--sq-orange { width: 110px; height: 110px; background: #ff8e61; }
-.m-shape--diamond { width: 62px; height: 62px; background: var(--color-red); transform: rotate(45deg); }
-.m-shape--ring {
-  width: 74px;
-  height: 74px;
-  border: 1px solid var(--color-border-hover);
-  border-radius: 50%;
-}
-@media (max-width: 900px) { .m-shape { display: none; } }
+.m-hero-glyph svg { display: block; }
+.m-hero-glyph--red { color: rgba(255, 90, 95, 0.32); }
+.m-hero-glyph--warm { color: rgba(255, 142, 97, 0.34); }
+@media (max-width: 900px) { .m-hero-glyph { display: none; } }
 
 /* --------------------------------------------------------------------------
    30.5 Bands, rails, splits, cells
@@ -2911,6 +2894,37 @@ b, strong { font-weight: 600; }
   min-width: 0;
 }
 .m-cell--flush { border-right: 0; }
+
+/* A tile's top row: the discipline icon in a hairline square on the left, the
+   step or department number in mono on the right. */
+.m-celltop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+.m-iconbadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: var(--hairline);
+  color: var(--color-heading);
+  background: var(--color-bg);
+  transition: color 140ms ease, border-color 140ms ease;
+}
+.m-iconbadge svg { display: block; }
+.m-cell:hover .m-iconbadge { color: var(--color-red); border-color: rgba(255, 90, 95, 0.45); }
+.m-cellnum {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+  padding-top: 0.9rem;
+}
+
 .m-stat {
   font-family: var(--font-heading);
   font-size: clamp(2.25rem, 3.4vw, 3rem);
