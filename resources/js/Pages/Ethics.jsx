@@ -182,7 +182,7 @@ export default function Ethics() {
               <span className="category-title">{s.title}</span>
             </AccordionTrigger>
             <AccordionContent>
-              <div className="category-services" style={{ padding: '1.5rem 2rem', color: 'var(--color-text-dim)' }}>
+              <div className="category-services category-services--prose" style={{ padding: '1.5rem 2rem', color: 'var(--color-text-dim)' }}>
                 {s.body}
               </div>
             </AccordionContent>

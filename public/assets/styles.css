@@ -3205,3 +3205,675 @@ select {
     scroll-behavior: auto !important;
   }
 }
+/* --------------------------------------------------------------------------
+   30.8 Store and editorial pages
+   The last of the Airbnb-era components: pink gradient hero panels, rounded
+   product cards with hover lift, monospace prices, and a blog grid with
+   drop shadows. All of it moves onto the hairline grid.
+   -------------------------------------------------------------------------- */
+
+/* Content keeps a strip of paper above the ink footer. */
+.container > main { padding-bottom: clamp(2rem, 4vw, 3rem); }
+
+/* --- Store landing ------------------------------------------------------- */
+
+.store-hero {
+  padding: 0 0 2.5rem;
+  margin-bottom: 2.5rem;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-bottom: var(--hairline);
+  border-radius: 0;
+}
+
+.store-hero .page-sub { margin-bottom: 0; }
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0;
+  justify-content: stretch;
+  border-top: var(--hairline);
+  border-left: var(--hairline);
+}
+
+.category-card {
+  max-width: none;
+  padding: 1.75rem 1.5rem;
+  /* the legacy rule centred a flex column; reset both axes */
+  align-items: flex-start;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-right: var(--hairline);
+  border-bottom: var(--hairline);
+  border-radius: 0;
+  transition: background var(--dur) var(--ease);
+}
+.category-card:hover,
+.category-card:focus-visible {
+  transform: none;
+  box-shadow: none;
+  background: var(--color-bg-hover);
+  border-color: var(--color-border);
+}
+.category-preview {
+  width: 96px;
+  height: 96px;
+  margin: 0 0 1.25rem;
+  border: var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-sunken);
+}
+.category-name { text-align: left; font-weight: 500; letter-spacing: -0.01em; }
+.category-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0;
+  margin-top: 0.75rem;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.category-count::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  background: var(--color-red);
+}
+
+/* --- Product listings ---------------------------------------------------- */
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0;
+  border-top: var(--hairline);
+  border-left: var(--hairline);
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-right: var(--hairline);
+  border-bottom: var(--hairline);
+  border-radius: 0;
+  overflow: hidden;
+  transition: background var(--dur) var(--ease);
+}
+.product-card:hover {
+  transform: none;
+  box-shadow: none;
+  background: var(--color-bg-hover);
+  border-color: var(--color-border);
+}
+
+.product-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+  background: var(--color-bg-sunken);
+  border-bottom: var(--hairline);
+  border-radius: 0;
+}
+
+.product-content { padding: 1.5rem; }
+.product-category {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-red);
+  margin-bottom: 0.6rem;
+}
+.product-title { font-size: 1.05rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 0.5rem; }
+.product-price {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--color-heading);
+}
+.product-price--request { font-family: var(--font-mono); color: var(--color-text-muted); }
+.product-footer {
+  margin-top: auto;
+  padding: 1.5rem;
+  border-top: var(--hairline);
+}
+
+/* --- Product detail ------------------------------------------------------ */
+
+.detail-grid {
+  gap: 0;
+  border: var(--hairline);
+  border-radius: 0;
+  background: var(--color-bg-elevated);
+}
+.detail-gallery {
+  padding: 1.5rem;
+  background: var(--color-bg-sunken);
+  border-right: var(--hairline);
+}
+.detail-image {
+  width: 100%;
+  border: var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+}
+.detail-info { padding: clamp(1.75rem, 3vw, 2.5rem); }
+.detail-category {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--color-red);
+  margin-bottom: 0.75rem;
+}
+.detail-price {
+  font-family: var(--font-mono);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--color-heading);
+}
+.detail-price--request { font-family: var(--font-mono); color: var(--color-text-muted); }
+.detail-desc { font-size: 1rem; line-height: 1.7; color: var(--color-text-dim); }
+
+.specs-table { width: 100%; border-top: var(--hairline); font-size: 0.9rem; }
+.specs-table th,
+.specs-table td { padding: 0.7rem 0; border-bottom: var(--hairline); text-align: left; }
+.specs-table th {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.no-image {
+  display: grid;
+  place-items: center;
+  background: var(--color-bg-sunken);
+  border: var(--hairline);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.product-detail { gap: 0; }
+
+/* --- Cart ---------------------------------------------------------------- */
+
+.cart-container,
+.checkout-container,
+.blog-container,
+.article-container {
+  max-width: none;
+  padding: 0;
+}
+
+.cart-summary {
+  padding: 1.75rem;
+  background: var(--color-bg-elevated);
+  border: var(--hairline);
+  border-radius: 0;
+}
+.cart-summary h2 { font-size: 1rem; font-weight: 500; }
+.cart-summary-total {
+  font-family: var(--font-mono);
+  border-top: var(--hairline);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+.cart-item {
+  grid-template-columns: 96px 1fr auto;
+  gap: 1.25rem;
+  padding: 1.25rem 0;
+  border-bottom: var(--hairline);
+  margin-bottom: 0;
+}
+.cart-item-image { width: 96px; height: 96px; border-radius: var(--radius-sm); border: var(--hairline); }
+.cart-item-price { font-family: var(--font-mono); font-weight: 400; }
+
+/* --- Blog ---------------------------------------------------------------- */
+
+.blog-header {
+  text-align: left;
+  margin-bottom: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: var(--hairline);
+}
+.blog-title {
+  font-size: clamp(2.5rem, 4.4vw, 4rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin-bottom: 1rem;
+  text-align: left;
+}
+.blog-subtitle { text-align: left; font-size: 1.05rem; max-width: 58ch; }
+
+.posts-grid {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 0;
+  border-top: var(--hairline);
+  border-left: var(--hairline);
+}
+
+.post-card {
+  background: transparent;
+  border: 0;
+  border-right: var(--hairline);
+  border-bottom: var(--hairline);
+  border-radius: 0;
+  box-shadow: none;
+  transition: background var(--dur) var(--ease);
+}
+.post-card:hover { transform: none; box-shadow: none; background: var(--color-bg-hover); }
+.post-card-image {
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+  border-bottom: var(--hairline);
+  object-fit: cover;
+}
+.post-card-body { padding: 1.5rem; }
+.post-date {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.post-heading { font-size: 1.1rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; }
+.post-excerpt { font-size: 0.92rem; line-height: 1.65; color: var(--color-text-dim); }
+.read-more {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+/* --- Article ------------------------------------------------------------- */
+
+.article-container { max-width: 860px; margin: 0 auto; }
+
+.article-header {
+  padding-bottom: 2rem;
+  margin-bottom: 2.5rem;
+  border-bottom: var(--hairline);
+  /* the legacy rule centred the whole header under a fixed 400px image */
+  text-align: left;
+}
+.article-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--color-heading);
+  margin-bottom: 1rem;
+  text-wrap: balance;
+}
+.article-date {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.article-image {
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  object-fit: cover;
+  border: var(--hairline);
+  border-radius: var(--radius-sm);
+  margin-bottom: 2rem;
+}
+
+.article-content { font-size: 1.05rem; line-height: 1.75; color: var(--color-text-dim); }
+.article-content h2,
+.article-content h3,
+.article-content h4 {
+  color: var(--color-heading);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.article-content h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); margin: 2.75rem 0 1rem; }
+.article-content h3 { font-size: 1.35rem; margin: 2.25rem 0 0.75rem; }
+.article-content h4 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+.article-content p,
+.article-content ul,
+.article-content ol { margin-bottom: 1.35rem; }
+.article-content a { color: var(--color-red); text-decoration: underline; text-underline-offset: 2px; }
+.article-content strong { color: var(--color-heading); }
+.article-content blockquote {
+  margin: 2rem 0;
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  border-left: 2px solid var(--color-red);
+  color: var(--color-heading);
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+.article-content img { border: var(--hairline); border-radius: var(--radius-sm); margin: 2rem 0; }
+.article-content code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding: 0.15em 0.35em;
+  background: var(--color-bg-sunken);
+  border: var(--hairline);
+  border-radius: 2px;
+  color: var(--color-heading);
+}
+.article-content pre {
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  background: var(--color-bg-sunken);
+  border: var(--hairline);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+}
+.article-content pre code { padding: 0; background: none; border: 0; }
+
+/* Back links and breadcrumbs read as mono micro-labels. */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+}
+.back-link:hover { color: var(--color-red); }
+/* --------------------------------------------------------------------------
+   30.9 Projects, SiteSurveyor, team and the last legacy flourishes
+   -------------------------------------------------------------------------- */
+
+/* Product/project heroes: a hairline rule under the intro instead of a
+   floating, glowing logo. */
+.product-hero {
+  margin-bottom: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: var(--hairline);
+}
+.product-hero-img img {
+  border: var(--hairline);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+  background: var(--color-bg-elevated);
+  padding: 1.25rem;
+}
+.product-hero-img img:hover { transform: none; box-shadow: none; }
+
+.hero-desc {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-text-dim);
+  max-width: 62ch;
+}
+
+/* Project and team tiles join the hairline grid. */
+.projects-grid,
+.team-grid {
+  display: grid;
+  /* auto-fit, not auto-fill: a single project should span the column rather
+     than leave two empty tracks beside it */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 0;
+  max-width: none;
+  margin: 0 0 3rem;
+  border-top: var(--hairline);
+  border-left: var(--hairline);
+}
+.project-card,
+.team-card {
+  border: 0;
+  border-right: var(--hairline);
+  border-bottom: var(--hairline);
+  border-radius: 0;
+  background: transparent;
+  transition: background var(--dur) var(--ease);
+}
+.project-card:hover,
+.team-card:hover {
+  transform: none;
+  box-shadow: none;
+  background: var(--color-bg-hover);
+  border-color: var(--color-border);
+}
+
+.project-logo {
+  border: var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-elevated);
+}
+.project-title { font-weight: 500; letter-spacing: -0.01em; }
+.project-tagline,
+.project-desc { color: var(--color-text-dim); }
+.project-link {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+.project-link:hover { color: var(--color-red); }
+
+/* Team tiles: square portraits on the grid. */
+.team-card { padding: 1.75rem 1.5rem; }
+.team-card .team-img,
+.team-card .placeholder-img {
+  width: 84px;
+  height: 84px;
+  border-radius: var(--radius-sm);
+}
+.team-card .name { font-weight: 500; letter-spacing: -0.01em; }
+.team-card .role {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Licence / status banner: a hairline note, left aligned. */
+.status-banner {
+  max-width: none;
+  margin: 2rem 0 0;
+  padding: 1.5rem;
+  text-align: left;
+  background: var(--color-bg-sunken);
+  border: var(--hairline);
+  border-radius: 0;
+}
+.status-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-red);
+  margin-bottom: 0.5rem;
+}
+
+/* Icon chips: hairline squares, not pink discs. */
+.mv-icon {
+  background: transparent;
+  border: var(--hairline);
+  border-radius: var(--radius-sm);
+  color: var(--color-red);
+}
+.mv-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Empty states read as mono notes rather than centred grey paragraphs. */
+.empty-state,
+.no-content {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  border: var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-sunken);
+}
+
+/* Product gallery: the media column centres its image in the full height. */
+.detail-gallery {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.detail-gallery .detail-image { max-width: 100%; }
+
+/* --------------------------------------------------------------------------
+   30.10 Chips
+   Department and status chips keep their colour coding but lose the pill
+   shape and the tinted wash: on the paper ground a hairline chip with mono
+   type is enough, and the colour still marks the department.
+   -------------------------------------------------------------------------- */
+
+.dept-tag,
+.category-tag,
+.team-card .status,
+.team-card .dept-tag {
+  padding: 0.2rem 0.5rem;
+  border: var(--hairline);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+}
+
+.dept-tag[data-dept='cyber'],
+.category-tag[data-side='offensive'],
+.team-card .status.filled {
+  color: var(--color-red);
+  border-color: var(--color-red-border);
+  background: transparent;
+}
+.dept-tag[data-dept='software'] {
+  color: var(--color-teal);
+  border-color: var(--color-teal-bd);
+  background: transparent;
+}
+.dept-tag[data-dept='three_d'] {
+  color: var(--color-violet-bright);
+  border-color: var(--color-violet-bd);
+  background: transparent;
+}
+.team-card .status.vacant,
+.category-tag[data-side='defensive'] {
+  color: var(--color-amber-text);
+  border-color: var(--color-amber-bd);
+  background: transparent;
+}
+
+/* The licence banner kept a lift on hover from the legacy rule. */
+.status-banner:hover,
+.status-banner:focus-within {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--color-text);
+}
+
+/* Action row inside project and team cards. */
+.project-actions { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 1.25rem; }
+.project-card .project-header { align-items: flex-start; gap: 1.25rem; }
+.project-card .project-title { font-size: 1.2rem; }
+
+/* --------------------------------------------------------------------------
+   30.11 Legal pages
+   Privacy and the policy blocks were a stack of centred cards with centred
+   headings. They become one left-aligned column of hairline sections, reading
+   as a document rather than a card deck.
+   -------------------------------------------------------------------------- */
+
+.legal-meta {
+  text-align: left;
+  margin-bottom: 2.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.legal-section {
+  max-width: none;
+  margin: 0;
+  padding: 2rem 0;
+  background: transparent;
+  border: 0;
+  border-top: var(--hairline);
+  border-radius: 0;
+}
+
+.legal-section h2 {
+  text-align: left;
+  margin-bottom: 0.85rem;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--color-heading);
+}
+
+.legal-section p,
+.legal-section li {
+  max-width: 80ch;
+  margin-left: 0;
+  margin-right: 0;
+  font-size: 0.98rem;
+  line-height: 1.75;
+}
+
+.legal-section ul { margin-top: 0.75rem; }
+.legal-section li::before { color: var(--color-red); }
+.legal-section a { color: var(--color-red); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Accordion bodies inherit the centred heading row; policy prose must not. */
+.category-services p,
+.category-services li { text-align: left; }
+
+/* A prose accordion body: one column, wider measure, no service grid. */
+.category-services--prose {
+  display: block;
+  max-width: 78ch;
+  padding: 0 2rem 1.75rem !important;
+}
+.category-services--prose p { margin-bottom: 1rem; font-size: 0.98rem; line-height: 1.75; }
+.category-services--prose p:last-child { margin-bottom: 0; }
+.category-services--prose ul { margin: 0 0 1rem 1.1rem; }
+.category-services--prose li { margin-bottom: 0.4rem; }

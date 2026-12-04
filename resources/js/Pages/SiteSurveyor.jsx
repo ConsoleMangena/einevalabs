@@ -41,7 +41,9 @@ export default function SiteSurveyor() {
         </div>
       </div>
 
-      <div style={{ margin: '4rem 0', textAlign: 'center', color: 'var(--color-text-muted)' }}><p>No content yet.</p></div>
+      <div className="empty-state" style={{ margin: '3rem 0' }}>
+        <p style={{ margin: 0 }}>No content yet.</p>
+      </div>
 
       <div className="status-banner">
         <div className="status-label">Open Source</div>
