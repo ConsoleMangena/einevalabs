@@ -28,6 +28,7 @@
   /* Same font as the rest of the site: DM Sans (Airbnb Cereal stand-in). */
   --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
     'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-mono: 'Space Mono', ui-monospace, 'SFMono-Regular', monospace;
 
   /* Accordion open/close, driven by Radix's measured content height. */
   --animate-accordion-down: accordion-down 0.24s cubic-bezier(0.4, 0, 0.2, 1);
@@ -52,29 +53,32 @@
   }
 }
 
+/* Same palette as public/assets/styles.css: warm paper, ink type, hairlines,
+   near-square corners. Primary actions are ink blocks (mistral.ai's idiom),
+   brand red carries accents, links and focus. */
 :root {
-  --radius: 0.625rem;
-  --background: #ffffff;
-  --foreground: #484848;
+  --radius: 0.25rem;
+  --background: #fbfbf8;
+  --foreground: #07070b;
   --card: #ffffff;
-  --card-foreground: #484848;
-  --primary: #ff5a5f;
-  --primary-foreground: #ffffff;
-  --secondary: #f7f7f7;
-  --secondary-foreground: #484848;
-  --muted: #f7f7f7;
-  --muted-foreground: #767676;
+  --card-foreground: #07070b;
+  --primary: #07070b;
+  --primary-foreground: #fbfbf8;
+  --secondary: #f5f4ef;
+  --secondary-foreground: #07070b;
+  --muted: #f5f4ef;
+  --muted-foreground: #55554e;
   --accent: rgba(255, 90, 95, 0.1);
-  --accent-foreground: #e0484d;
-  --destructive: #e0484d;
-  --destructive-foreground: #ffffff;
-  --border: #dddddd;
-  --input: #dddddd;
+  --accent-foreground: #e24b52;
+  --destructive: #e24b52;
+  --destructive-foreground: #fbfbf8;
+  --border: #e4e3de;
+  --input: #e4e3de;
   --ring: #ff5a5f;
 }
 
 /* The legacy page shell (.container in styles.css) must beat Tailwind's
    generated .container utility, which wins on source order otherwise. */
 .container {
-  max-width: 1160px;
+  max-width: 1240px;
 }

@@ -105,7 +105,7 @@ img, svg, video { display: block; max-width: 100%; }
      Airbnb typeface: same geometric skeleton, open variable weights. */
   --font-heading: 'DM Sans', -apple-system, 'Segoe UI', sans-serif;
   --font-body:    'DM Sans', -apple-system, 'Segoe UI', sans-serif;
-  --font-mono:    'Fira Code', 'JetBrains Mono', 'SF Mono', monospace;
+  --font-mono:    'Space Mono', ui-monospace, 'SFMono-Regular', monospace;
 
   /* --- Brand: the Airbnb DLS palette --- */
   /* Rausch #FF5A5F is the Airbnb primary red. -bright is the deeper step
@@ -145,28 +145,33 @@ img, svg, video { display: block; max-width: 100%; }
 
   /* Brand gradients — the signature Airbnb Bélo gradient (rausch → magenta),
      reused everywhere */
-  --grad:       linear-gradient(135deg, #FF5A5F 0%, #D70466 100%);
-  --grad-hover: linear-gradient(135deg, #FF7A7E 0%, #E31C5F 100%);
-  --grad-accent: linear-gradient(135deg, #FF5A5F 0%, #00A699 100%);
+  --grad:       linear-gradient(135deg, #FF5A5F 0%, #FF8E61 100%);
+  --grad-hover: linear-gradient(135deg, #F0454B 0%, #FF7A45 100%);
+  --grad-accent: linear-gradient(135deg, #FF5A5F 0%, #FFB000 100%);
 
   /* The Airbnb search-button fill: E61E4D → E31C5F → D70466, one step deeper
      on hover, for any filled control that carries a small text label.
      Drives buttons and form submits, never display type. */
-  --grad-fill:       linear-gradient(135deg, #E61E4D 0%, #E31C5F 50%, #D70466 100%);
-  --grad-fill-hover: linear-gradient(135deg, #D6153F 0%, #CC1758 50%, #C00460 100%);
+  /* Filled controls are flat ink, the way mistral.ai's primary action is a
+     black block rather than a coloured gradient. */
+  --grad-fill:       #07070b;
+  --grad-fill-hover: #22222a;
 
   /* Radius scale */
-  --radius-sm:   8px;
-  --radius-md:   12px;
-  --radius-lg:   18px;
-  --radius-xl:   26px;
+  /* Near-square corners: the whole system is drawn on a hairline grid, so
+     rounded cards read as a different language. */
+  --radius-sm:   2px;
+  --radius-md:   4px;
+  --radius-lg:   6px;
+  --radius-xl:   10px;
   --radius-pill: 999px;
 
   /* Layout */
-  --nav: 68px;
-  --section-gap: 64px;
-  --shell: 1160px;
-  --shell-pad: 2rem;
+  --nav: 72px;
+  --section-gap: 104px;
+  --shell: 1240px;
+  --shell-pad: 1.5rem;
+  --hairline: 1px solid var(--color-border);
 
   /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -175,45 +180,49 @@ img, svg, video { display: block; max-width: 100%; }
   /* --- Theme roles: the Airbnb light theme --- */
   /* White page, Hof #484848 body, Foggy #767676 secondary, #DDDDDD hairlines —
      the neutrals Airbnb's DLS uses across airbnb.com. */
-  --color-bg:          #ffffff;   /* page */
-  --color-bg-elevated: #ffffff;   /* raised chrome */
-  --color-bg-card:     #ffffff;   /* cards sit on white, lifted by border + shadow */
-  --color-bg-hover:    #f7f7f7;   /* Airbnb's light gray hover wash */
-  --color-bg-sunken:   #f7f7f7;   /* inset wells, form fields */
+  /* Warm paper, not white: #fbfbf8 is mistral.ai's "surface brand primary",
+     with its hairline #e4e3de doing the dividing on every section. */
+  --color-bg:          #fbfbf8;   /* page */
+  --color-bg-elevated: #ffffff;   /* raised chrome, rails, tab cells */
+  --color-bg-card:     #ffffff;
+  --color-bg-hover:    #f2f1e8;   /* cream wash */
+  --color-bg-sunken:   #f5f4ef;   /* inset wells, form fields */
 
-  --color-text:       #484848;    /* body copy — Hof */
-  --color-text-dim:   #767676;    /* secondary copy — Foggy */
-  --color-text-muted: #999999;    /* micro-labels, footnotes */
-  --color-heading:    #484848;    /* titles and figures */
-  --color-on-brand:   #ffffff;    /* text sitting on a brand fill */
+  --color-ink:         #07070b;   /* near-black, the type colour */
+  --color-text:        #07070b;   /* body copy */
+  --color-text-dim:    #55554e;   /* secondary copy */
+  --color-text-muted:  #85837b;   /* micro-labels, footnotes */
+  --color-heading:     #07070b;   /* titles and figures */
+  --color-on-brand:    #fbfbf8;   /* text sitting on a brand fill */
 
-  --color-border:       #dddddd; /* Airbnb hairline */
-  --color-border-hover: #b0b0b0;
+  --color-border:       #e4e3de; /* hairline */
+  --color-border-hover: #c9c9c4;
 
   /* Chrome */
-  --color-nav:        rgba(255, 255, 255, 0.85);
-  --color-nav-solid:  #ffffff;
-  --color-nav-scrolled: rgba(255, 255, 255, 0.96);
-  --color-nav-text:   #484848;
-  --color-brand-text: #484848;
-  --color-icon:       #767676;
+  --color-nav:        rgba(251, 251, 248, 0.86);
+  --color-nav-solid:  #fbfbf8;
+  --color-nav-scrolled: rgba(251, 251, 248, 0.97);
+  --color-nav-text:   #07070b;
+  --color-brand-text: #07070b;
+  --color-icon:       #55554e;
   --color-placeholder: #b0b0b0;
   --color-scrollbar:  #e5e5e5;
   --color-scrollbar-hover: #c9c9c9;
   --color-selection:  rgba(255, 90, 95, 0.25);
-  --color-separator:  #ebebeb;
+  --color-separator:  #e4e3de;
 
   /* Shadows: on a light page they read as soft lift, never a black outline. */
-  --shadow-nav:   0 2px 16px rgba(0, 0, 0, 0.08);
-  --shadow-card:  0 6px 20px rgba(0, 0, 0, 0.08);
-  --shadow-panel: 0 16px 40px rgba(0, 0, 0, 0.12);
-  --shadow-fab:   0 6px 16px rgba(0, 0, 0, 0.18);
-  --shadow-fab-hover: 0 8px 22px rgba(0, 0, 0, 0.22);
-  --shadow-drop:  0 20px 50px rgba(0, 0, 0, 0.12);
-  --shadow-drop-soft: 0 14px 36px rgba(0, 0, 0, 0.10);
-  --shadow-drop-lg: 0 28px 70px rgba(0, 0, 0, 0.14);
-  --shadow-drop-lg-hover: 0 34px 88px rgba(0, 0, 0, 0.18);
-  --shadow-card-inset: 0 2px 10px rgba(0, 0, 0, 0.05);
+  /* Flat by design: hierarchy comes from hairlines, not drop shadows. */
+  --shadow-nav:   none;
+  --shadow-card:  none;
+  --shadow-panel: 0 18px 48px rgba(7, 7, 11, 0.10);
+  --shadow-fab:   0 6px 16px rgba(7, 7, 11, 0.18);
+  --shadow-fab-hover: 0 8px 22px rgba(7, 7, 11, 0.24);
+  --shadow-drop:  0 18px 48px rgba(7, 7, 11, 0.10);
+  --shadow-drop-soft: none;
+  --shadow-drop-lg: 0 22px 56px rgba(7, 7, 11, 0.12);
+  --shadow-drop-lg-hover: 0 26px 64px rgba(7, 7, 11, 0.16);
+  --shadow-card-inset: none;
 
   /* Ambient effects removed — the light theme is a clean flat white. */
   --aurora: none;
@@ -2404,4 +2413,795 @@ textarea:focus-visible { outline-offset: 1px; }
 }
 .dept-block .mv-label {
   color: var(--dept-accent-text);
+}
+/* ==========================================================================
+   30. Mistral-style skin
+   --------------------------------------------------------------------------
+   The house style is now the one mistral.ai uses: warm paper (#fbfbf8),
+   near-black type, one-pixel hairlines dividing every cell of the layout,
+   near-square corners, flat surfaces, and Space Mono for micro-labels.
+   Brand red #FF5A5F stays the accent, so the marks and type still read as
+   EINEVA. This block is the override layer: tokens in section 2 do most of
+   the work, and what follows restates the components the tokens cannot
+   reach.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   30.1 Type
+   -------------------------------------------------------------------------- */
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 { color: var(--color-heading); font-weight: 500; }
+b, strong { font-weight: 600; }
+
+/* mistral.ai sets display type at medium weight with tight tracking; the
+   scale below is theirs (h1 4.5rem → h6 1rem, -0.02em to 0). */
+.page-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 4.4vw, 4rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-align: left;
+  color: var(--color-heading);
+  margin-bottom: 1.25rem;
+  text-wrap: balance;
+}
+
+.page-sub {
+  max-width: 58ch;
+  margin: 0 0 3rem;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.6;
+  text-align: left;
+  color: var(--color-text-dim);
+}
+
+/* Big section headline, the "See Sovereign AI at work." line. */
+.m-h2 {
+  font-size: clamp(1.9rem, 3vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-heading);
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* Mono eyebrow: uppercase, widely tracked, with a square brand marker. */
+.m-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.m-eyebrow::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  background: var(--color-red);
+}
+
+/* The gradient lead-in on .section-title is dropped: hairlines and mono
+   labels carry the hierarchy now. */
+.section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: auto;
+  margin: 0 0 1rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.section-title::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 0;
+  background: var(--color-red);
+}
+
+/* Legacy pill badge → square mono label. */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: fit-content;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.hero-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 0;
+  background: var(--color-red);
+  animation: none;
+  box-shadow: none;
+}
+
+.hero-sub {
+  max-width: 46ch;
+  margin: 0 auto 2rem;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--color-text-dim);
+}
+
+/* Inner-page brand mark: smaller and left with the title. */
+.logo { margin-bottom: 1.75rem; text-align: left; }
+.logo img { max-width: 52px; border-radius: 2px; }
+
+/* --------------------------------------------------------------------------
+   30.2 Page shell — hairline rules down both edges of the content column
+   -------------------------------------------------------------------------- */
+
+/* The header is sticky and in flow, so the old fixed-bar offset is dropped
+   and sections control their own vertical rhythm. */
+.container {
+  padding-top: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  .container {
+    border-left: var(--hairline);
+    border-right: var(--hairline);
+  }
+}
+
+/* Full-bleed a band inside the padded shell, so hairlines and dark bands
+   run the whole width like they do on mistral.ai. */
+.m-full { margin-inline: calc(var(--shell-pad) * -1); }
+
+.site-footer { margin-inline: calc(var(--shell-pad) * -1); }
+
+/* --------------------------------------------------------------------------
+   30.3 Header — a bar of hairline-divided cells
+   -------------------------------------------------------------------------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  background: var(--color-nav);
+  border-bottom: var(--hairline);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background var(--dur) var(--ease);
+}
+.site-header[data-scrolled='true'] { background: var(--color-nav-scrolled); }
+
+.m-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  height: var(--nav);
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding: 0;
+}
+@media (min-width: 1024px) {
+  .m-bar {
+    border-left: var(--hairline);
+    border-right: var(--hairline);
+  }
+}
+
+/* A cell of the bar: same height, hairline on its right edge. */
+.m-barcell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1.15rem;
+  border-right: var(--hairline);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.m-barcell:hover { background: var(--color-bg-hover); color: var(--color-text); }
+.m-barcell[aria-current='page'] { box-shadow: inset 0 -2px 0 var(--color-red); }
+
+.m-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 1.25rem;
+  border-right: var(--hairline);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-heading);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.m-brand img { display: block; width: 26px; height: 26px; border-radius: 2px; }
+.m-brand strong { font-weight: 600; }
+
+/* Right-hand cluster: plain text link, then a solid ink cell. */
+.m-bar-end { display: flex; align-items: stretch; margin-left: auto; }
+.m-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1.35rem;
+  background: var(--color-ink);
+  color: var(--color-bg);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 0;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease);
+}
+.m-cta:hover { background: var(--color-red); color: var(--color-bg); }
+.m-cta svg { flex-shrink: 0; }
+
+/* The bar keeps only the brand and the menu on phones; the Marketplace action
+   lives inside the sheet there. */
+@media (max-width: 639px) {
+  .m-cta--bar { display: none; }
+}
+
+.m-iconbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 1rem;
+  border: 0;
+  border-left: var(--hairline);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background var(--dur) var(--ease);
+}
+.m-iconbtn:hover { background: var(--color-bg-hover); }
+@media (min-width: 1024px) {
+  .m-iconbtn--mobile { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   30.4 Hero
+   -------------------------------------------------------------------------- */
+
+.m-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3.5rem, 8vw, 7rem) 1.5rem clamp(3rem, 6vw, 5.5rem);
+  border-bottom: var(--hairline);
+}
+
+.m-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.m-hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, 6.2vw, 5rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--color-heading);
+  margin: 0;
+  text-wrap: balance;
+}
+.m-hero-title em { font-style: normal; color: var(--color-red); }
+
+.m-hero-sub {
+  max-width: 54ch;
+  margin: 0;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--color-text-dim);
+  text-wrap: pretty;
+}
+
+.m-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.m-hero-meta span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.m-hero-meta span::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+}
+
+.m-hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
+
+/* Pixel flag, the inline mark mistral.ai drops inside its headline. Two
+   stacked squares on a pole, in brand red and amber. */
+.m-flag {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0;
+  vertical-align: 0.12em;
+  margin: 0 0.12em;
+  transform: translateY(-0.02em);
+}
+.m-flag i {
+  display: block;
+  width: 0.34em;
+  height: 0.34em;
+  background: var(--color-red);
+}
+.m-flag i:nth-child(2) { background: #ffb000; }
+.m-flag i:nth-child(3) { background: #ff8e61; }
+.m-flag i:nth-child(4) { background: var(--color-red); }
+.m-flag-stack { display: grid; grid-template-columns: 1fr 1fr; }
+.m-flag-pole {
+  width: 0.09em;
+  height: 1.05em;
+  background: var(--color-border-hover);
+}
+
+/* Geometric decorations at the hero edges, like the squares and diamonds on
+   mistral.ai's landing page. Purely decorative, hidden from AT. */
+.m-shape {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+.m-shape--sq-red { width: 104px; height: 104px; background: var(--color-red); }
+.m-shape--sq-amber { width: 76px; height: 76px; background: #ffb000; }
+.m-shape--sq-orange { width: 110px; height: 110px; background: #ff8e61; }
+.m-shape--diamond { width: 62px; height: 62px; background: var(--color-red); transform: rotate(45deg); }
+.m-shape--ring {
+  width: 74px;
+  height: 74px;
+  border: 1px solid var(--color-border-hover);
+  border-radius: 50%;
+}
+@media (max-width: 900px) { .m-shape { display: none; } }
+
+/* --------------------------------------------------------------------------
+   30.5 Bands, rails, splits, cells
+   -------------------------------------------------------------------------- */
+
+.m-band { border-bottom: var(--hairline); }
+.m-band--sunken { background: var(--color-bg-sunken); }
+.m-band--ink { background: var(--color-ink); color: var(--color-bg); border-bottom: 0; }
+.m-band--ink h1, .m-band--ink h2, .m-band--ink h3, .m-band--ink h4 { color: var(--color-bg); }
+.m-band--ink .m-eyebrow { color: rgba(251, 251, 248, 0.6); }
+.m-band--ink a { color: var(--color-bg); }
+
+.m-pad { padding: clamp(2.5rem, 5vw, 4.5rem) 1.5rem; }
+
+/* Headline row: big left title, action pinned right, hairline underneath. */
+.m-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: clamp(2rem, 4vw, 3rem) 1.5rem;
+  border-bottom: var(--hairline);
+}
+
+/* Bordered action chip: the "Discover Research" button of the reference. */
+.m-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 42px;
+  padding: 0 1.1rem;
+  border: var(--hairline);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-sunken);
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.m-pill:hover {
+  background: var(--color-bg-elevated);
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+.m-pill--ghost { background: transparent; }
+
+/* Bordered list used as a section switcher (mistral.ai's left rail). */
+.m-rail {
+  display: flex;
+  flex-direction: column;
+  border: var(--hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-bg-sunken);
+}
+.m-rail-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border-bottom: var(--hairline);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.m-rail-item:last-child { border-bottom: 0; }
+.m-rail-item:hover { background: var(--color-bg-elevated); color: var(--color-text); }
+.m-rail-item[data-active='true'] {
+  background: var(--color-bg-elevated);
+  color: var(--color-text);
+}
+.m-rail-item svg { opacity: 0; transition: opacity var(--dur) var(--ease); }
+.m-rail-item:hover svg, .m-rail-item[data-active='true'] svg { opacity: 1; }
+
+/* Two columns divided by a hairline, no gap — the mistral section rhythm. */
+.m-split { display: grid; grid-template-columns: 1fr; }
+@media (min-width: 900px) {
+  .m-split { grid-template-columns: 1fr 1fr; }
+  .m-split > * + * { border-left: var(--hairline); }
+}
+.m-split > * { padding: clamp(2rem, 4vw, 3.5rem) 1.5rem; min-width: 0; }
+.m-split--reverse > *:first-child { order: 2; }
+@media (max-width: 899px) {
+  .m-split--reverse > *:first-child { order: 0; }
+  .m-split > * + * { border-top: var(--hairline); }
+}
+
+/* A bordered tile, used for stats and department blocks. Explicitly block:
+   the header cell that used to share this name painted it as a flex row. */
+.m-cell {
+  display: block;
+  padding: clamp(1.5rem, 3vw, 2.25rem) 1.5rem;
+  border-right: var(--hairline);
+  border-bottom: var(--hairline);
+  background: var(--color-bg);
+  min-width: 0;
+}
+.m-cell--flush { border-right: 0; }
+.m-stat {
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 3.4vw, 3rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-heading);
+  margin-bottom: 0.6rem;
+}
+.m-stat small { font-size: 0.45em; letter-spacing: 0; color: var(--color-text-muted); }
+.m-cell p { font-size: 0.95rem; line-height: 1.6; color: var(--color-text-dim); }
+
+/* Logo wall: cells of equal weight, grayscale marks. */
+.m-logogrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: var(--hairline);
+  border-left: var(--hairline);
+}
+@media (min-width: 640px) { .m-logogrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .m-logogrid { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+.m-logogrid > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 92px;
+  padding: 1rem;
+  border-right: var(--hairline);
+  border-bottom: var(--hairline);
+  background: var(--color-bg);
+}
+.m-logogrid img {
+  max-width: 40px;
+  max-height: 40px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.75;
+  transition: filter var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+.m-logogrid > *:hover img { filter: none; opacity: 1; }
+
+/* Solid brand-red quote panel. */
+.m-quote {
+  background: var(--color-red);
+  color: #ffffff;
+  padding: clamp(2rem, 4vw, 3.5rem) 1.5rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 1.9vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.m-quote footer {
+  margin-top: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* --------------------------------------------------------------------------
+   30.6 Components reskinned
+   -------------------------------------------------------------------------- */
+
+/* Cards: hairline boxes that do not lift or glow. */
+:is(.stat-card, .mv-card, .timeline-item, .project-card, .team-card,
+    .info-card, .contact-form, .hours-card, .notice-card, .status-banner,
+    .category, .service, .cart-summary, .post-card, .error-actions) {
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+:is(.stat-card, .mv-card, .timeline-item, .project-card, .team-card,
+    .info-card, .contact-form, .hours-card, .notice-card, .status-banner,
+    .category, .service, .cart-summary, .post-card):hover,
+:is(.stat-card, .mv-card, .timeline-item, .project-card, .team-card,
+    .info-card, .contact-form, .hours-card, .notice-card, .status-banner,
+    .category, .service, .cart-summary, .post-card):focus-within {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--color-text);
+}
+.service { background: var(--color-bg-sunken); }
+.service:hover { background: var(--color-bg-hover); }
+
+/* Department cards keep their top rule, in brand red by default. */
+.dept-block { border-top-width: 3px; }
+
+/* Buttons: square, flat, no glow. Primary is ink. */
+.btn,
+button.btn,
+a.btn {
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+[data-slot='button'] { border-radius: var(--radius-md); box-shadow: none; }
+[data-slot='button']:hover { transform: none; }
+
+/* Small square chips: department and status tags. */
+.dept-tag,
+.status,
+.category-tag {
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Accordion rows sit on the hairline grid. */
+.category-header { border-radius: 0; }
+.category[data-state='open'] .category-header { background: var(--color-bg-hover); color: var(--color-heading); }
+.category[data-state='open'] .category-header::after { border-color: var(--color-red); }
+
+/* Forms: cream wells with hairline borders. */
+input:not([type='checkbox']):not([type='radio']),
+textarea,
+select {
+  border-radius: var(--radius-md);
+}
+
+/* The sticky mobile section nav becomes a row of hairline chips. */
+.dept-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+}
+
+/* Footer: a hairline grid inside one ink band. */
+.m-footer {
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: var(--shell);
+  margin: 0 auto;
+  border-bottom: 1px solid rgba(251, 251, 248, 0.16);
+}
+@media (min-width: 768px) {
+  .m-footer { grid-template-columns: 1.5fr 1fr 1fr; }
+}
+.m-footer > * {
+  padding: 2.25rem 2rem;
+  min-width: 0;
+  border-bottom: 1px solid rgba(251, 251, 248, 0.16);
+}
+@media (min-width: 768px) {
+  .m-footer > * { border-bottom: 0; border-right: 1px solid rgba(251, 251, 248, 0.16); }
+  .m-footer > *:last-child { border-right: 0; }
+}
+
+.site-footer .m-brand { border: 0; padding: 0; color: var(--color-bg); }
+.site-footer .m-brand img {
+  background: #ffffff;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.site-footer h4 {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(251, 251, 248, 0.5);
+}
+
+/* Social buttons: hairline squares, not white discs on the dark band (the
+   legacy .social a rule paints a white circle behind a cream icon). */
+.site-footer .social a,
+.m-band--ink .social a {
+  width: 34px;
+  height: 34px;
+  background: transparent;
+  border: 1px solid rgba(251, 251, 248, 0.22);
+  border-radius: var(--radius-sm);
+  color: rgba(251, 251, 248, 0.72);
+  box-shadow: none;
+  transform: none;
+}
+.site-footer .social a:hover,
+.site-footer .social a:focus-visible {
+  background: transparent;
+  border-color: var(--color-red);
+  color: #ffffff;
+  box-shadow: none;
+  transform: none;
+}
+.site-footer .social a svg { width: 16px; height: 16px; }
+
+.m-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: rgba(251, 251, 248, 0.55);
+}
+
+/* Floating WhatsApp button: square, ink, brand red on hover. */
+.whatsapp-fab { border-radius: var(--radius-md); background: var(--color-ink); }
+.whatsapp-fab:hover { background: var(--color-red); }
+
+/* Scrollbars in the paper palette. */
+::-webkit-scrollbar-track { background: var(--color-bg-sunken); }
+
+/* --------------------------------------------------------------------------
+   30.7 Inner pages
+   -------------------------------------------------------------------------- */
+
+/* The header already carries the brand mark, and a 150px logo above every
+   inner-page title fights the headline. */
+.logo { display: none; }
+
+/* Form titles align with the fields they label. */
+.form-title,
+.hours-label,
+.notice-label {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-red);
+}
+
+/* Notice cards: paper with a hairline, not a pink wash. */
+.notice-card,
+.hours-card {
+  background: var(--color-bg-elevated);
+  border: var(--hairline);
+}
+
+/* Info-card icons: a hairline square with a red glyph. */
+.info-card-icon {
+  background: transparent;
+  border: var(--hairline);
+  border-radius: var(--radius-sm);
+  color: var(--color-red);
+}
+.info-card:hover .info-card-icon { transform: none; box-shadow: none; border-color: var(--color-text); }
+
+/* Figures are ink, like the reference site's stats. */
+.stat-number {
+  color: var(--color-heading);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.stat-label,
+.timeline-item .stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Capability rows run the full column instead of a centred 1000px block. */
+.category { max-width: none; }
+
+/* 404 */
+.error-code {
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  color: var(--color-red);
+}
+.error-title { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 500; letter-spacing: -0.02em; }
+.error-msg { font-size: 1rem; line-height: 1.6; }
+.error-actions { margin-top: 2.25rem; }
+
+/* --------------------------------------------------------------------------
+   30.7 Motion
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

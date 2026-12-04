@@ -14,6 +14,11 @@ export default defineConfig({
                 bunny('DM Sans', {
                     weights: [400, 500, 600, 700, 800, 900],
                 }),
+                /* Mono labels. mistral.ai sets its eyebrows and micro-labels in
+                   Space Mono; the same face is used here for that role. */
+                bunny('Space Mono', {
+                    weights: [400, 700],
+                }),
             ],
         }),
         tailwindcss(),
