@@ -1,6 +1,17 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import App from '@/Layouts/App';
+import {
+  BuildIcon,
+  CodeIcon,
+  Mark,
+  PulseIcon,
+  RadarIcon,
+  RenderIcon,
+  RespondIcon,
+  ScopeIcon,
+  ShieldIcon,
+} from '@/components/BrandIcons';
 
 /* Logo wall, served from public/assets/tech so the home page makes no
    third-party request. */
@@ -28,27 +39,30 @@ const DEPTS = [
     id: 'dept-software',
     n: '01',
     label: 'Software Engineering',
+    icon: CodeIcon,
     text: 'Custom applications, APIs and products, from the first prototype through to handover and maintenance. SiteSurveyor is this team, shipping.',
   },
   {
     id: 'dept-3d',
     n: '02',
     label: 'Immersive CGI & Film',
+    icon: RenderIcon,
     text: 'CGI and VFX, 3D and 2D animation, films, virtual and augmented reality, and the frontend that carries it all. Attack paths, architectures and datasets rendered so people can actually see them.',
   },
   {
     id: 'dept-cyber',
     n: '03',
     label: 'Cybersecurity',
+    icon: ShieldIcon,
     text: 'Authorised penetration testing and red teaming on one side; continuous monitoring, detection engineering, hardening and incident response on the other. Security is two-sided, and we work both sides.',
   },
 ];
 
 const STEPS = [
-  ['1', 'Assess & Identify', 'We map the system, the threats and the gaps before proposing any fix.'],
-  ['2', 'Build & Protect', 'We build what should exist and close what should not, with the teams that own it.'],
-  ['3', 'Monitor & Detect', 'Continuous monitoring and detection engineering so a fix stays fixed.'],
-  ['4', 'Respond & Explain', 'Incident response, then the explanation that makes the change legible to everyone.'],
+  ['1', 'Assess & Identify', 'We map the system, the threats and the gaps before proposing any fix.', ScopeIcon],
+  ['2', 'Build & Protect', 'We build what should exist and close what should not, with the teams that own it.', BuildIcon],
+  ['3', 'Monitor & Detect', 'Continuous monitoring and detection engineering so a fix stays fixed.', PulseIcon],
+  ['4', 'Respond & Explain', 'Incident response, then the explanation that makes the change legible to everyone.', RespondIcon],
 ];
 
 const ORG_JSONLD = {
@@ -68,22 +82,6 @@ const ORG_JSONLD = {
     'https://github.com/einevalabs',
   ],
 };
-
-/* Inline pixel flag: the mark mistral.ai sets inside its headline, redrawn in
-   the EINEVA palette. Decorative, so it is hidden from assistive tech. */
-function Flag() {
-  return (
-    <span className="m-flag" aria-hidden="true">
-      <span className="m-flag-stack">
-        <i />
-        <i />
-        <i />
-        <i />
-      </span>
-      <span className="m-flag-pole" />
-    </span>
-  );
-}
 
 export default function Home() {
   const news = useForm({ email: '', botcheck: '' });
@@ -110,16 +108,26 @@ export default function Home() {
 
       {/* Hero */}
       <section className="m-hero m-full" style={{ marginTop: 'calc(-1 * 2.5rem)' }}>
-        <span className="m-shape m-shape--sq-orange" style={{ left: '-2rem', bottom: '12%' }} aria-hidden="true" />
-        <span className="m-shape m-shape--diamond" style={{ left: '9%', top: '8%' }} aria-hidden="true" />
-        <span className="m-shape m-shape--sq-amber" style={{ right: '6%', top: '10%' }} aria-hidden="true" />
-        <span className="m-shape m-shape--sq-red" style={{ right: '1.5rem', bottom: '-1.5rem' }} aria-hidden="true" />
+        {/* The three disciplines drawn as line glyphs at the hero edges, in
+            place of the abstract squares mistral.ai uses. Decorative only. */}
+        <span className="m-hero-glyph" style={{ left: '-3.5rem', bottom: '2%' }}>
+          <RenderIcon size={220} strokeWidth={0.6} />
+        </span>
+        <span className="m-hero-glyph m-hero-glyph--red" style={{ left: '5%', top: '6%' }}>
+          <ScopeIcon size={104} strokeWidth={0.9} />
+        </span>
+        <span className="m-hero-glyph m-hero-glyph--warm" style={{ right: '3.5%', top: '8%' }}>
+          <ShieldIcon size={136} strokeWidth={0.8} />
+        </span>
+        <span className="m-hero-glyph" style={{ right: '2rem', bottom: '-2.5rem' }}>
+          <RadarIcon size={168} strokeWidth={0.7} />
+        </span>
 
         <div className="m-hero-inner">
           <p className="m-eyebrow">Technology research lab · Gweru, Zimbabwe</p>
 
           <h1 className="m-hero-title">
-            <Flag />
+            <Mark />
             We build, secure and <em>render</em> the systems Africa runs on.
           </h1>
 
@@ -164,7 +172,12 @@ export default function Home() {
       <section className="m-full grid md:grid-cols-3" style={{ borderBottom: 'var(--hairline)' }}>
         {DEPTS.map((d) => (
           <article className="m-cell" key={d.label}>
-            <p className="m-eyebrow" style={{ marginBottom: '2rem' }}>{d.n}</p>
+            <div className="m-celltop">
+              <span className="m-iconbadge">
+                <d.icon size={22} />
+              </span>
+              <span className="m-cellnum">{d.n}</span>
+            </div>
             <h3 style={{ fontSize: '1.4rem', fontWeight: 500, letterSpacing: '-0.015em', marginBottom: '0.85rem' }}>
               {d.label}
             </h3>
@@ -244,9 +257,14 @@ export default function Home() {
       </div>
 
       <section className="m-full grid sm:grid-cols-2 lg:grid-cols-4" style={{ borderBottom: 'var(--hairline)' }}>
-        {STEPS.map(([n, title, text]) => (
+        {STEPS.map(([n, title, text, Icon]) => (
           <div className="m-cell" key={n}>
-            <p className="m-stat">{n}</p>
+            <div className="m-celltop">
+              <span className="m-iconbadge">
+                <Icon size={22} />
+              </span>
+              <span className="m-cellnum">{n}</span>
+            </div>
             <p style={{ color: 'var(--color-heading)', fontWeight: 500, marginBottom: '0.5rem' }}>{title}</p>
             <p>{text}</p>
           </div>
