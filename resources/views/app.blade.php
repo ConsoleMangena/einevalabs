@@ -26,6 +26,8 @@
   <link rel="manifest" href="{{ asset('manifest.json') }}">
   <link rel="stylesheet" href="{{ asset('assets/vendor/bootstrap.min.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/styles.css') }}">
+  <link rel="stylesheet" href="{{ asset('assets/motion.css') }}">
+  <link rel="stylesheet" href="{{ asset('assets/hero3d.css') }}">
   <link rel="icon" href="{{ asset('assets/logo/einevalabs.png') }}" type="image/png" />
   <link rel="shortcut icon" href="{{ asset('assets/logo/einevalabs.png') }}" type="image/png" />
   <link rel="apple-touch-icon" href="{{ asset('assets/logo/einevalabs.png') }}" />

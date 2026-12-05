@@ -1,0 +1,46 @@
+/* Hero 3D layer.
+
+   Owner: the 3D agent only. Styles for the canvas mount inside the home hero.
+   The canvas must never change the hero's height or move the headline: it is
+   absolutely positioned, behind the copy, and pointer-events: none.
+
+   Contract with resources/js/components/HeroField.jsx:
+   .m-hero3d          the mount, rendered by React, always in the hero;
+   .m-hero3d--ready   added once the first frame has been drawn;
+   .m-hero3d-on       added to .m-hero only while a live canvas exists, and
+                      removed again on unmount, context loss, reduced motion,
+                      a resize under 900px or a missing WebGL context. It is
+                      what retires the flat glyphs, so it must never be set
+                      optimistically. */
+
+.m-hero3d {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+.m-hero3d--ready { opacity: 1; }
+.m-hero3d canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The flat glyphs are the fallback: shown when WebGL is missing, when the
+   visitor asks for reduced motion, or on a small screen. */
+.m-hero3d-on .m-hero-glyph { display: none; }
+@media (max-width: 900px) {
+  .m-hero3d { display: none; }
+  .m-hero3d-on .m-hero-glyph { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-hero3d { display: none; }
+  .m-hero3d-on .m-hero-glyph { display: block; }
+  .m-hero3d--ready { opacity: 0; }
+}

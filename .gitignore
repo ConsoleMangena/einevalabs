@@ -38,3 +38,6 @@ Thumbs.db
 
 # Bundled Composer binary - install with `composer` instead.
 /composer.phar
+
+# Scratch build output from verification runs; never commit it.
+/build-check-*/

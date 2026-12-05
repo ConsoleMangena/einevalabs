@@ -1,6 +1,7 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import App from '@/Layouts/App';
+import HeroField from '@/components/HeroField';
 import {
   BuildIcon,
   CodeIcon,
@@ -108,6 +109,12 @@ export default function Home() {
 
       {/* Hero */}
       <section className="m-hero m-full" style={{ marginTop: 'calc(-1 * 2.5rem)' }}>
+        {/* The live WebGL field. It draws its own canvas on desktop only and
+            takes over from the flat glyphs below; on a small screen, under
+            reduced motion or without WebGL it never starts and the glyphs
+            stay exactly as they were. Decorative, so it is aria-hidden. */}
+        <HeroField />
+
         {/* The three disciplines drawn as line glyphs at the hero edges, in
             place of the abstract squares mistral.ai uses. Decorative only. */}
         <span className="m-hero-glyph" style={{ left: '-3.5rem', bottom: '2%' }}>

@@ -45,6 +45,7 @@ export default function ProductShow({ product }) {
                     key={image}
                     type="button"
                     className="thumbnail"
+                    aria-label={`View image ${i + 1}`}
                     aria-current={image === mainImage ? 'true' : 'false'}
                     onClick={() => setMainImage(image)}
                   >

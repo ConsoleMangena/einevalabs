@@ -1,0 +1,366 @@
+/* Motion system for the marketing pages.
+
+   Owner: motion agent only. Nothing in public/assets/styles.css belongs here,
+   and nothing here may restate a layout rule — this file is transitions,
+   keyframes and scroll-driven reveals only, plus the reduced-motion off
+   switch at the bottom, which must stay last. */
+
+/* --------------------------------------------------------------------------
+   1. Tokens
+   One curve, two lengths, two distances. Every rule below uses these and
+   nothing else, so the whole site moves at one speed.
+
+     240ms  micro-interactions (hover, focus). Long enough to be seen, short
+            enough that a pointer crossing a row of cells never queues up.
+     150ms  the arrow hand-off and the underline sweep, which are one motion
+            each and read as lagging at 240ms.
+     420ms  only the hero's first-paint fade, which runs once, before the
+            reader has moved anything.
+
+   The curve is the shell's own --ease (cubic-bezier(0.22, 1, 0.36, 1)): it
+   leaves fast and settles, which is the calm end of an ease-out.
+   -------------------------------------------------------------------------- */
+
+:root {
+  --m-dur: 240ms;
+  --m-dur-sweep: 150ms;
+  --m-dur-enter: 420ms;
+  --m-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --m-rise: 10px;
+  --m-nudge: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Keyframes
+   Declared outside the @supports gate so the gate holds nothing but the
+   animation-* declarations that actually need feature detection. These are
+   inert until something names them.
+   -------------------------------------------------------------------------- */
+
+@keyframes m-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--m-rise));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The same fade without the travel, for elements whose edges are hairlines
+   that must stay registered with their neighbours (a translated solid panel
+   would tear a paper-coloured gap along its split). */
+@keyframes m-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes m-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Scroll-driven reveals
+   animation-timeline: view() ties the reveal to the element's own progress
+   through the viewport, so there is no observer, no threshold to guess, and
+   nothing to re-arm after an Inertia visit. The whole block is behind
+   @supports: a browser without view timelines keeps the default, fully
+   visible state — nothing here starts at opacity: 0 in an unsupported engine,
+   and with the feature present `both` fill means an element that is already
+   past its range (above the fold on load) is held at its end state, not its
+   start state. No first-paint flash, no layout shift: only opacity and
+   transform move.
+   -------------------------------------------------------------------------- */
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+  /* Tiles and heads: rise 10px and fade as they enter. Linear on purpose —
+     easing a scroll-linked timeline makes the element rubber-band against
+     the reader's own hand. */
+  :is(.m-cell, .m-split > *, .m-section-head) {
+    animation-name: m-rise;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 78%;
+  }
+
+  /* A head is the first thing in its block; it cannot wait on a row that has
+     not arrived, so it settles earlier than the cells beneath it. */
+  .m-section-head {
+    animation-range: entry 0% entry 65%;
+  }
+
+  /* Stagger: same length, later window, so a row reads left to right instead
+     of arriving as one slab. Steps are 6% of the entry range — at a normal
+     scroll that is a little under two frames of lag per column. */
+  .m-cell:nth-child(2),
+  .m-split > *:nth-child(2) {
+    animation-range: entry 6% entry 84%;
+  }
+
+  .m-cell:nth-child(3),
+  .m-split > *:nth-child(3) {
+    animation-range: entry 12% entry 90%;
+  }
+
+  .m-cell:nth-child(n + 4) {
+    animation-range: entry 18% entry 96%;
+  }
+
+  /* Full-bleed panels and bands: fade only. They carry their own fill right
+     up to the section edge, so moving them would open a seam above the
+     previous section's hairline for the length of the reveal. The modifier
+     classes are listed because pages author `m-band--sunken` / `m-band--ink`
+     without the bare `m-band` base.
+
+     The range is short on purpose. A scroll-linked reveal is reversible, so a
+     reader who stops scrolling can rest on a half-revealed element; a wide
+     solid block at half opacity reads as a washed grey panel. Ending at 30%
+     of the entry means the block is solid before a third of it is on screen,
+     and everything below arrives already opaque. */
+  :is(.m-band, .m-band--sunken, .m-band--ink, .m-quote) {
+    animation-name: m-fade;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 30%;
+  }
+
+  /* Logo wall: the tiles are the hairline grid, so they fade in place and
+     wave across the row. The modulo repeats the stagger every four columns,
+     which is one visual group on the 8-up desktop wall. */
+  .m-logogrid > * {
+    animation-name: m-fade;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+
+  .m-logogrid > *:nth-child(4n + 2) {
+    animation-range: entry 5% entry 75%;
+  }
+
+  .m-logogrid > *:nth-child(4n + 3) {
+    animation-range: entry 10% entry 80%;
+  }
+
+  .m-logogrid > *:nth-child(4n + 4) {
+    animation-range: entry 15% entry 85%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Hero, first paint only
+   The headline, its mark and the sub-line are untouched: they may be the LCP
+   paint, and a 3D field is being mounted behind them. Only the mono eyebrow
+   and the meta row settle in, and only once — 6px of travel, never a
+   layout-affecting property, running after the text has already painted.
+   -------------------------------------------------------------------------- */
+
+.m-hero .m-eyebrow {
+  animation: m-enter var(--m-dur-enter) var(--m-ease) 80ms both;
+}
+
+.m-hero .m-hero-meta {
+  animation: m-enter var(--m-dur-enter) var(--m-ease) 200ms both;
+}
+
+/* --------------------------------------------------------------------------
+   5. Micro-interactions
+   Hover states change colour and opacity, or move only a glyph inside a fixed
+   box. Nothing here changes a box model, so nothing can push a neighbour.
+   -------------------------------------------------------------------------- */
+
+/* 5.1 Arrows hand off in the direction they point. */
+:is(.m-pill, .m-cta) svg,
+.m-cell a svg {
+  transition: transform var(--m-dur-sweep) var(--m-ease);
+}
+
+:is(.m-pill, .m-cta):hover svg,
+:is(.m-pill, .m-cta):focus-visible svg,
+.m-cell a:hover svg,
+.m-cell a:focus-visible svg {
+  transform: translateX(var(--m-nudge));
+}
+
+/* 5.2 Hairline underline sweep on the nav cells and the footer links.
+   ::after is scaled, never resized, so the sweep costs a composite and the
+   anchor keeps its exact inline box — on an inline element it is exactly as
+   wide as the text, which is why the footer links are not turned into blocks.
+   The current page already owns the 2px red rule in the header, so the nav
+   sweep skips it rather than drawing a second line. */
+.m-barcell,
+.m-footer ul a,
+.m-footer-bottom a {
+  position: relative;
+}
+
+.m-barcell::after,
+.m-footer ul a::after,
+.m-footer-bottom a::after {
+  content: '';
+  position: absolute;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.85;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--m-dur-sweep) var(--m-ease);
+  pointer-events: none;
+}
+
+.m-barcell::after {
+  left: 1.15rem;
+  right: 1.15rem;
+  bottom: 0;
+}
+
+.m-footer ul a::after,
+.m-footer-bottom a::after {
+  left: 0;
+  right: 0;
+  bottom: -2px;
+}
+
+.m-barcell:not([aria-current='page']):hover::after,
+.m-barcell:not([aria-current='page']):focus-visible::after,
+.m-footer ul a:hover::after,
+.m-footer ul a:focus-visible::after,
+.m-footer-bottom a:hover::after,
+.m-footer-bottom a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* The "Start a project" pill in the footer is a bordered control, not a text
+   link: the sweep would cut across its own border. */
+.m-footer ul a.m-pill::after {
+  content: none;
+}
+
+/* 5.3 Logo wall: the tile firms its hairline and washes to the sunken paper,
+   while the mark itself colourises (styles.css owns the image filter). No
+   translation, so the grid stays welded. */
+.m-logogrid > * {
+  transition: background-color var(--m-dur) var(--m-ease),
+    border-color var(--m-dur) var(--m-ease);
+}
+
+.m-logogrid > *:hover {
+  background: var(--color-bg-sunken);
+  border-color: var(--color-border-hover);
+}
+
+/* 5.4 Cards: hover is a surface change plus the icon badge's existing colour
+   shift — the tile never lifts, so the hairline grid never breaks. */
+.m-cell {
+  transition: background-color var(--m-dur) var(--m-ease);
+}
+
+.m-cell:hover {
+  background: var(--color-bg-elevated);
+}
+
+/* 5.5 Fields: focus eases the hairline and the ring in instead of snapping.
+   Scoped rules in styles.css still own the colours; this only sets the timing. */
+:is(input:not([type='checkbox']):not([type='radio']), textarea, select) {
+  transition: border-color var(--m-dur) var(--m-ease),
+    background-color var(--m-dur) var(--m-ease),
+    box-shadow var(--m-dur) var(--m-ease);
+}
+
+/* --------------------------------------------------------------------------
+   6. Header scroll state
+   Tone only: the background firms from 86% to 97% paper and the bottom
+   hairline darkens one step. Height, padding and border width are untouched,
+   so crossing the threshold cannot move the page — the class is added by the
+   useScrolledHeader hook in resources/js/lib/motion.js.
+   -------------------------------------------------------------------------- */
+
+.site-header {
+  transition: background-color var(--m-dur) var(--m-ease),
+    border-bottom-color var(--m-dur) var(--m-ease);
+}
+
+.site-header.is-scrolled {
+  background-color: var(--color-nav-scrolled);
+  border-bottom-color: var(--color-border-hover);
+}
+
+/* --------------------------------------------------------------------------
+   7. Print
+   A scroll-driven reveal only advances while the document scrolls; paper does
+   not. Without this, every section below the first screen would print blank.
+   -------------------------------------------------------------------------- */
+
+@media print {
+  :is(.m-cell, .m-split > *, .m-section-head, .m-band, .m-band--sunken, .m-band--ink, .m-quote, .m-logogrid > *),
+  .m-hero .m-eyebrow,
+  .m-hero .m-hero-meta {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Reduced motion
+   Every animation and transition added above is switched off here — the
+   states themselves still apply, so hover, focus and the scrolled header keep
+   working, they simply arrive instantly. Selectors deliberately repeat the
+   ones above at equal specificity: this block must be last in the file and
+   must win on source order alone, without !important.
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Scroll-driven reveals: no reveal at all, the content is simply there. */
+  :is(.m-cell, .m-split > *, .m-section-head, .m-band, .m-band--sunken, .m-band--ink, .m-quote, .m-logogrid > *) {
+    animation: none;
+    transition: none;
+  }
+
+  /* Hero first paint. */
+  .m-hero .m-eyebrow,
+  .m-hero .m-hero-meta {
+    animation: none;
+  }
+
+  /* Arrow hand-off: the shift stays as feedback, it just arrives at once. */
+  :is(.m-pill, .m-cta) svg,
+  .m-cell a svg {
+    transition: none;
+  }
+
+  /* Underline sweep: instant, so the hairline still marks the hovered link. */
+  .m-barcell::after,
+  .m-footer ul a::after,
+  .m-footer-bottom a::after {
+    transition: none;
+  }
+
+  /* Tile, card and field easing. */
+  .m-logogrid > *,
+  .m-cell,
+  :is(input:not([type='checkbox']):not([type='radio']), textarea, select) {
+    transition: none;
+  }
+
+  /* Header scroll state. */
+  .site-header {
+    transition: none;
+  }
+}

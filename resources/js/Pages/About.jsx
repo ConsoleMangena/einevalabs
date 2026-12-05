@@ -18,7 +18,8 @@ const PRINCIPLES = [
 const JOURNEY = [
   ['Research & Foundation', "Defining the vision, researching Africa's unique cybersecurity landscape, and laying the groundwork for the lab."],
   ['Building Capability', 'Authorised offensive security and red teaming alongside defensive monitoring and incident response; software and product engineering; and immersive CGI & film and frontend development.'],
-  ['Shipping Products', 'Turning that capability into our own tools rather than only client work. SiteSurveyor is live, and it is how we test our own methods.'],
+  /* Step 3 renders from JSX below, because it carries the SiteSurveyor link. */
+  ['Shipping Products'],
   ['Full Operations', 'Open for engagements across Southern Africa, with pilots run alongside delivery so the methods keep improving under real conditions.'],
 ];
 

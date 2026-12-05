@@ -18,11 +18,11 @@ import {
 } from '@/components/ui/dialog';
 import {
   Code2, Server, Box, Wrench, Settings, ShieldCheck, Zap, Cloud, Cpu, FileText,
-  Target, Globe, Boxes, Video, Clapperboard, Glasses, ScanFace, Monitor, Smartphone,
+  Target, Boxes, Video, Clapperboard, Glasses, ScanFace, Smartphone,
   Image as ImageIcon, Layers, Search, Plus, Minus,
 } from 'lucide-react';
 
-const ICONS = { Code2, Server, Box, Wrench, Settings, ShieldCheck, Zap, Cloud, Cpu, FileText, Target, Globe, Boxes, Video, Clapperboard, Glasses, ScanFace, Monitor, Smartphone, ImageIcon, Layers, Search };
+const ICONS = { Code2, Server, Box, Wrench, Settings, ShieldCheck, Zap, Cloud, Cpu, FileText, Target, Boxes, Video, Clapperboard, Glasses, ScanFace, Smartphone, ImageIcon, Layers, Search };
 
 const DEPTS = [
   {
