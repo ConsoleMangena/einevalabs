@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, usePage, useForm } from '@inertiajs/react';
 import { ShoppingCart, Menu, ArrowUpRight, ArrowRight } from 'lucide-react';
 import { toast } from 'sonner';
+import { useScrolledHeader } from '@/lib/motion';
 import {
   Sheet,
   SheetContent,
@@ -46,14 +47,10 @@ export default function App({ children }) {
   const { cartCount, flash } = usePage().props;
   const pageUrl = usePage().url;
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  /* Header scroll state: a passive, rAF-throttled listener from lib/motion.
+     `is-scrolled` only firms the background and the bottom hairline, so the
+     bar keeps its height and the page never shifts when it flips. */
+  const scrolled = useScrolledHeader(40);
 
   useEffect(() => {
     if (flash?.success) toast.success(flash.success);
@@ -73,7 +70,7 @@ export default function App({ children }) {
       {/* Keyboard users get here first: off-screen until it takes focus. */}
       <a href="#main-content" className="skip-link">Skip to content</a>
 
-      <header className="site-header" data-scrolled={scrolled ? 'true' : 'false'}>
+      <header className={scrolled ? 'site-header is-scrolled' : 'site-header'} data-scrolled={scrolled ? 'true' : 'false'}>
         <div className="m-bar">
           <Brand />
 

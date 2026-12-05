@@ -53,11 +53,6 @@ h1, h2, h3, h4, h5, h6 {
 
 b, strong { font-weight: 700; }
 
-/* Kept unlayered and last so it out-orders Bootstrap's own `a` rule, which
-   would otherwise paint every link brand red and underlined. Tailwind
-   utilities that set a colour on an anchor (the shadcn Button and Badge)
-   therefore carry the trailing ! - see components/ui/button.jsx. */
-a { color: inherit; text-decoration: none; }
 
 /* Links inside body copy. Button anchors carry data-slot="button" and are
    excluded, as are the footer and card links that state their own colour. */
@@ -173,9 +168,22 @@ img, svg, video { display: block; max-width: 100%; }
   --shell-pad: 1.5rem;
   --hairline: 1px solid var(--color-border);
 
-  /* Motion */
+  /* Motion: one pair for every hover, focus and press state — colour, border,
+     background and transform all ride the same 180ms ease-out. Entrance and
+     scroll-reveal timings are NOT here: public/assets/motion.css owns those,
+     and the reveal/loader transitions that predate this token keep their
+     longer values. */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur: 0.3s;
+  --dur: 0.18s;
+
+  /* Focus, in one place. Every interactive element on the site — the shadcn
+     <Button>, .m-pill, .m-cta, the nav cells, the footer links, the fields —
+     draws this ring and nothing else: 2px of brand red held 2px off the box.
+     Section 21 applies it; a component that wants a different ring is a bug,
+     not a variant. */
+  --focus-ring: var(--color-red);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
 
   /* --- Theme roles: the Airbnb light theme --- */
   /* White page, Hof #484848 body, Foggy #767676 secondary, #DDDDDD hairlines —
@@ -371,8 +379,6 @@ body {
 /* Cart: a ghost circle button with a rausch badge, Airbnb-style. Written as
    .topbar .topbar__cta--cart so it outranks the .topbar .topbar__cta padding. */
 
-
-
 /* Desktop: horizontal bar, menu always visible.
    !important is required because Bootstrap's .collapse:not(.show) is (0,2,0)
    and would otherwise hide the menu on wide viewports. */
@@ -427,12 +433,10 @@ body {
    7. Typography
    -------------------------------------------------------------------------- */
 h1, h2, h3, h4,
-.page-title, .section-title, .glitch-text {
+.page-title, .section-title {
   font-family: var(--font-heading);
   letter-spacing: -0.025em;
 }
-
-h2, h3 { color: var(--color-text); font-weight: 700; }
 
 ::selection { background: var(--color-selection); color: var(--color-on-brand); }
 
@@ -441,7 +445,6 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   font-size: clamp(1.6rem, 3.4vw, 2.25rem);
   font-weight: 700;
   line-height: 1.14;
-  letter-spacing: -0.025em;
   color: var(--color-heading);
   text-align: center;
   margin-bottom: 14px;
@@ -454,11 +457,9 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   gap: 10px;
   width: fit-content;
   margin: 0 auto 26px;
-  font-family: var(--font-heading);
   font-size: 0.78rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
   color: var(--color-red);
   text-align: center;
 }
@@ -524,32 +525,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
 /* No width here on purpose: the column flex container stretches the row by
    its margins, which is what makes it span the full shell. */
 .hero-section .hero-badge { margin: 0 0 1.5rem; }
-.hero-section .hero-sub { margin: 0 0 32px; }
 .hero-section .hero-actions { justify-content: flex-start; }
-
-.glitch-text {
-  position: relative;
-  display: block;
-  max-width: 100%;
-  font-family: var(--font-heading);
-  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
-  color: var(--color-heading);
-  margin-bottom: 20px;
-  word-break: break-word;
-}
-
-/* Glitch text effect removed — the H1 is plain solid type in the light theme. */
-
-.hero-sub {
-  max-width: 560px;
-  font-size: clamp(0.9rem, 1.2vw, 1rem);
-  line-height: 1.75;
-  color: var(--color-text-dim);
-  margin: 0 auto 32px;
-}
 
 .hero-actions {
   display: flex;
@@ -608,7 +584,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   max-width: 96px;
   height: auto;
   filter: none;
-  transition: filter 0.45s var(--ease), transform 0.45s var(--ease);
+  transition: filter var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 .logo img:hover {
   filter: none;
@@ -697,7 +673,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   cursor: pointer;
   user-select: none;
   color: var(--color-text);
-  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 .category-header:hover { background: var(--color-bg-hover); }
 .category[data-state='open'] .category-header {
@@ -718,11 +694,6 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
 .category-tag {
   padding: 3px 10px;
   border: 1px solid var(--color-border-hover);
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--color-text-muted);
   white-space: nowrap;
@@ -745,11 +716,6 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
 .dept-tag {
   padding: 3px 10px;
   border: 1px solid var(--color-border-hover);
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--color-text-muted);
   white-space: nowrap;
@@ -827,7 +793,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   border-bottom: 1.6px solid var(--color-text-muted);
   border-radius: 1px;
   transform: rotate(45deg) translate(-2px, -2px);
-  transition: transform var(--dur) var(--ease), border-color 0.25s var(--ease);
+  transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .category[data-state='open'] .category-header::after {
   transform: rotate(225deg) translate(-2px, -2px);
@@ -843,7 +809,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   border-radius: 50%;
   background: var(--color-red);
   box-shadow: var(--shadow-card);
-  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
 .category-header:hover .category-accent {
   transform: scale(1.3);
@@ -860,16 +826,6 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
 }
 @media (min-width: 992px) {
   .category-services { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-/* The lead-in paragraph spans the full grid rather than sitting in a cell. */
-.account-intro {
-  grid-column: 1 / -1;
-  font-size: 0.9rem;
-  line-height: 1.7;
-  color: var(--color-text-dim);
-  text-align: left;
-  font-style: italic;
-  margin-bottom: 4px;
 }
 
 /* --------------------------------------------------------------------------
@@ -889,7 +845,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   height: auto;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-drop-lg), 0 0 60px rgba(255, 90, 95, 0.14);
-  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
 .product-hero-img img:hover {
   transform: translateY(-4px) scale(1.02);
@@ -933,17 +889,9 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
 .status-banner a {
   color: var(--color-red);
   font-weight: 600;
-  transition: color 0.2s;
+  transition: color var(--dur) var(--ease);
 }
 .status-banner a:hover { color: var(--color-red-bright); text-decoration: underline; }
-
-/* --------------------------------------------------------------------------
-   13. Newsletter band
-   -------------------------------------------------------------------------- */
-.notify {
-  margin-bottom: var(--section-gap);
-  text-align: center;
-}
 .notify-band {
   text-align: left;
   padding: 28px 32px;
@@ -961,51 +909,12 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   transform: translateY(-3px);
   box-shadow: 0 16px 50px rgba(0, 0, 0, 0.12);
 }
-.notify-title {
-  font-family: var(--font-heading);
-  font-size: 0.74rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--color-red);
-  margin-bottom: 6px;
-}
-.notify-sub {
-  font-size: 0.9rem;
-  color: var(--color-text-muted);
-  margin-bottom: 0;
-}
-.notify-note { font-size: 0.75rem; color: var(--color-text-muted); margin-top: 10px; }
-.notify-form { display: flex; gap: 10px; flex-wrap: wrap; }
-.notify-band .notify-form { justify-content: flex-start; flex-wrap: nowrap; }
-
-.notify-form button:not([data-slot]) {
-  flex: 0 0 auto;
-  padding: 0.7rem 1.5rem;
-  background: var(--grad-fill);
-  border: none;
-  border-radius: var(--radius-md);
-  color: var(--color-on-brand);
-  font-family: var(--font-heading);
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
-  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
-              background var(--dur) var(--ease);
-}
-.notify-form button:not([data-slot]):hover {
-  background: var(--grad-fill-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-}
 
 /* --------------------------------------------------------------------------
    14. Fields
    One appearance for every input, one focus treatment.
    -------------------------------------------------------------------------- */
-:is(.notify-form, .contact-form)
-  :is(input:not([type="hidden"]):not([type="checkbox"]), textarea) {
+.contact-form :is(input:not([type="hidden"]):not([type="checkbox"]), textarea) {
   width: 100%;
   padding: 0.7rem 1rem;
   background: var(--color-bg-hover);
@@ -1015,19 +924,15 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   font-family: var(--font-heading);
   font-size: 0.9rem;
   outline: none;
-  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease),
-              background-color 0.25s var(--ease);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+              background-color var(--dur) var(--ease);
 }
-:is(.notify-form, .contact-form) :is(input, textarea)::placeholder { color: var(--color-placeholder); }
-:is(.notify-form, .contact-form)
-  :is(input:not([type="hidden"]):not([type="checkbox"]), textarea):focus {
+.contact-form :is(input, textarea)::placeholder { color: var(--color-placeholder); }
+.contact-form :is(input:not([type="hidden"]):not([type="checkbox"]), textarea):focus {
   border-color: var(--color-red);
   background: var(--color-bg-hover);
   box-shadow: 0 0 0 3px rgba(255, 90, 95, 0.12);
 }
-
-.notify-form input { max-width: 320px; }
-.notify-band .notify-form input { flex: 1 1 auto; width: auto; min-width: 0; max-width: none; }
 
 /* --------------------------------------------------------------------------
    15. Contact strip, social, footer
@@ -1041,7 +946,7 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
 .contact a {
   color: var(--color-red);
   font-weight: 500;
-  transition: color 0.2s;
+  transition: color var(--dur) var(--ease);
 }
 .contact a:hover { color: var(--color-red-bright); text-decoration: underline; }
 
@@ -1063,9 +968,9 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   border: 1px solid var(--color-border);
   border-radius: 50%;
   color: var(--color-text-dim);
-  transition: color 0.25s var(--ease), border-color 0.25s var(--ease),
-              background 0.25s var(--ease), transform 0.25s var(--ease),
-              box-shadow 0.25s var(--ease);
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+              background var(--dur) var(--ease), transform var(--dur) var(--ease),
+              box-shadow var(--dur) var(--ease);
 }
 .social a:hover,
 .social a:focus-visible {
@@ -1076,28 +981,6 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
 }
 .social a svg { width: 17px; height: 17px; fill: currentColor; flex-shrink: 0; }
-
-.footer-tagline {
-  font-family: var(--font-heading);
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--color-text-muted);
-  text-align: center;
-  margin-bottom: 10px;
-}
-.footer-text {
-  font-size: 0.78rem;
-  color: var(--color-text-muted);
-  text-align: center;
-}
-.footer-text a { color: inherit; transition: color 0.2s; }
-.footer-text a:hover { color: var(--color-red); }
-.footer-sep,
-.footer-dot { color: var(--color-separator); }
-.footer-sep { margin: 0 0.5rem; }
-.footer-dot { margin: 0 0.3rem; }
 
 /* --------------------------------------------------------------------------
    16. 404
@@ -1157,16 +1040,18 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
   color: var(--color-on-brand);
   text-decoration: none;
   box-shadow: var(--shadow-fab);
-  transition: background 0.25s var(--ease), transform 0.25s var(--ease),
-              box-shadow 0.25s var(--ease);
+  transition: background var(--dur) var(--ease), transform var(--dur) var(--ease),
+              box-shadow var(--dur) var(--ease);
 }
-.whatsapp-fab:hover,
-.whatsapp-fab:focus-visible {
+/* Hover lifts the FAB; keyboard focus gets the shared ring like everything
+   else. This used to be one rule with `outline: none`, which left the FAB as
+   the only control on the site with no focus indicator at all. */
+.whatsapp-fab:hover {
   background: var(--color-green-hover);
-  outline: none;
   transform: translateY(-2px) scale(1.05);
   box-shadow: var(--shadow-fab-hover);
 }
+.whatsapp-fab:focus-visible { background: var(--color-green-hover); }
 .whatsapp-fab svg { width: 28px; height: 28px; fill: currentColor; }
 
 /* --------------------------------------------------------------------------
@@ -1265,8 +1150,6 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
     scroll-behavior: auto !important;
   }
   html { scroll-behavior: auto; }
-  .glitch-text::before,
-  .glitch-text::after { display: none; }
   .hero-logo img { animation: none; }
   .hero-badge::before { animation: none; }
   .biz-spinner::after,
@@ -1291,23 +1174,54 @@ h2, h3 { color: var(--color-text); font-weight: 700; }
 /* --------------------------------------------------------------------------
    21. Focus accessibility
    -------------------------------------------------------------------------- */
+/* One ring for the whole site. The list is element-level plus the shadcn
+   `[data-slot]` hooks so a component cannot be styled out of it, and the two
+   declarations carry !important because the Tailwind utilities that ship with
+   those components (`focus-visible:outline-none`, `focus-visible:ring-2`) are
+   loaded from app.css *after* this file and match its specificity. Previously
+   anchors drew a 3px-offset outline while Button, Input, Textarea and Select
+   drew a box-shadow ring and the form fields drew neither: three different
+   focus treatments on one page. */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 summary:focus-visible,
-[tabindex]:focus-visible {
-  outline: 2px solid var(--color-red);
-  outline-offset: 3px;
+[tabindex]:focus-visible,
+[role='button']:focus-visible,
+[data-slot]:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring) !important;
+  outline-offset: var(--focus-ring-offset) !important;
 }
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible { outline-offset: 1px; }
+
+/* The shadcn Button/Input/Textarea/Select also paint a 2px `ring-2` box-shadow
+   on focus; against this outline that reads as a 4px double ring, so the ring
+   is switched off and the outline above is the only ring. Overriding
+   `box-shadow` itself cannot work: the components carry `shadow-sm!`, an
+   !important declaration inside Tailwind's `@layer utilities`, and an
+   important declaration in any layer outranks an important unlayered one. So
+   the two ring variables those utilities compose their box-shadow from are
+   blanked instead — a normal declaration, where unlayered (this file) beats
+   layered (app.css) — and each component keeps its resting shadow. */
+[data-slot]:focus-visible {
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-ring-offset-shadow: 0 0 #0000;
+}
+
+/* The capability accordion clips its children (overflow: hidden), and its
+   trigger spans the full card, so an outset ring would be sliced down the
+   sides. Inside any clipping surface the same 2px token is drawn inset. */
+.category :is(a, button, summary, [tabindex]):focus-visible,
+.category [data-slot]:focus-visible {
+  outline-offset: calc(-1 * var(--focus-ring-offset)) !important;
+}
+
 /* The skip link targets <main>, which is focused programmatically; drawing a
-   ring around the whole page body at that point is noise, not orientation. */
+   ring around the whole page body at that point is noise, not orientation.
+   Needs !important to stay ahead of the shared ring above. */
 #main-content:focus,
-#main-content:focus-visible { outline: none; }
+#main-content:focus-visible { outline: none !important; }
 
 /* First tab stop on every page. Parked off-screen until it takes focus, so
    it never shows for mouse users. */
@@ -1362,13 +1276,6 @@ textarea:focus-visible { outline-offset: 1px; }
   .contact { font-size: 0.88rem; }
   .social { gap: 8px; margin-bottom: 32px; }
   .social a { font-size: 0.78rem; padding: 8px 12px; }
-  
-  .notify-form { flex-direction: column; align-items: center; }
-  .notify-form input,
-  .notify-form button:not([data-slot]) { width: 100%; max-width: 320px; }
-  .notify-band .notify-form { flex-direction: column; align-items: stretch; }
-  .notify-band .notify-form input,
-  .notify-band .notify-form button:not([data-slot]) { width: 100%; max-width: none; }
   .whatsapp-fab { width: 50px; height: 50px; bottom: 16px; right: 16px; }
   .whatsapp-fab svg { width: 24px; height: 24px; }
   .error-code { font-size: 3.5rem; }
@@ -1385,9 +1292,7 @@ textarea:focus-visible { outline-offset: 1px; }
 
 /* --- Section rhythm ------------------------------------------------------ */
 .about-hero,
-.stats-row,
 .mv-section,
-.timeline-section,
 .projects-grid,
 .team-grid,
 .info-cards,
@@ -1457,7 +1362,7 @@ textarea:focus-visible { outline-offset: 1px; }
   background: var(--color-red-dim);
   border: 1px solid var(--color-red-border);
   border-radius: var(--radius-md);
-  transition: box-shadow 0.3s var(--ease), transform 0.3s var(--ease);
+  transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 .mv-card:hover .mv-icon {
   transform: translateY(-2px);
@@ -1523,8 +1428,8 @@ textarea:focus-visible { outline-offset: 1px; }
   background: var(--color-bg);
   border: 1px solid var(--color-red-border);
   border-radius: 50%;
-  transition: color 0.25s var(--ease), background 0.25s var(--ease),
-              border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  transition: color var(--dur) var(--ease), background var(--dur) var(--ease),
+              border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
 .timeline-item:hover { background: var(--color-bg-hover); }
 .timeline-item:hover::before {
@@ -1539,7 +1444,7 @@ textarea:focus-visible { outline-offset: 1px; }
   font-weight: 600;
   color: var(--color-text);
   margin-bottom: 0.25rem;
-  transition: color 0.2s var(--ease);
+  transition: color var(--dur) var(--ease);
 }
 .timeline-item:hover h4 { color: var(--color-heading); }
 .timeline-item p {
@@ -1573,8 +1478,8 @@ textarea:focus-visible { outline-offset: 1px; }
   background: var(--color-bg-sunken);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease),
-              transform 0.3s var(--ease);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+              transform var(--dur) var(--ease);
 }
 .project-card:hover .project-logo {
   transform: scale(1.05);
@@ -1599,32 +1504,6 @@ textarea:focus-visible { outline-offset: 1px; }
   line-height: 1.75;
   color: var(--color-text-dim);
   margin-bottom: 0.6rem;
-}
-.project-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  align-self: flex-start;
-  margin-top: 0.4rem;
-  padding: 0.55rem 1.2rem;
-  background: transparent;
-  border: 1px solid var(--color-red-border);
-  border-radius: var(--radius-pill);
-  color: var(--color-red);
-  font-family: var(--font-heading);
-  font-size: 0.8rem;
-  font-weight: 600;
-  transition: color 0.25s var(--ease), background 0.25s var(--ease),
-              border-color 0.25s var(--ease), box-shadow 0.25s var(--ease),
-              transform 0.25s var(--ease);
-}
-.project-link:hover,
-.project-link:focus-visible {
-  color: var(--color-on-brand);
-  background: var(--grad);
-  border-color: transparent;
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-card);
 }
 
 /* --- Team cards ---------------------------------------------------------- */
@@ -1651,8 +1530,8 @@ textarea:focus-visible { outline-offset: 1px; }
   object-fit: cover;
   border: 2px solid var(--color-red-border);
   border-radius: 50%;
-  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease),
-              transform 0.25s var(--ease);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+              transform var(--dur) var(--ease);
 }
 .team-card:hover .team-img {
   transform: scale(1.04);
@@ -1671,7 +1550,7 @@ textarea:focus-visible { outline-offset: 1px; }
   background: var(--color-bg-hover);
   border: 2px dashed var(--color-amber-bd);
   border-radius: 50%;
-  transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
 }
 .team-card:hover .placeholder-img {
   background: var(--color-amber-dim);
@@ -1729,33 +1608,6 @@ textarea:focus-visible { outline-offset: 1px; }
   line-height: 1.7;
   color: var(--color-text-muted);
 }
-.team-card .apply-btn {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  margin-top: 0.9rem;
-  padding: 0.5rem 1.2rem;
-  background: transparent;
-  border: 1px solid var(--color-amber-bd);
-  border-radius: var(--radius-pill);
-  color: var(--color-amber-text);
-  font-family: var(--font-heading);
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  transition: color 0.25s var(--ease), background 0.25s var(--ease),
-              border-color 0.25s var(--ease), box-shadow 0.25s var(--ease),
-              transform 0.25s var(--ease);
-}
-.team-card .apply-btn:hover,
-.team-card .apply-btn:focus-visible {
-  color: var(--color-amber-text);
-  background: var(--color-amber-dim);
-  border-color: var(--color-amber);
-  transform: translateY(-2px);
-  box-shadow: 0 0 20px rgba(217, 119, 6, 0.18);
-}
 
 /* Closing line under the team grid. */
 .team-note {
@@ -1790,7 +1642,7 @@ textarea:focus-visible { outline-offset: 1px; }
   background: var(--color-red-dim);
   border: 1px solid var(--color-red-border);
   border-radius: var(--radius-md);
-  transition: box-shadow 0.3s var(--ease), transform 0.3s var(--ease);
+  transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 .info-card:hover .info-card-icon {
   transform: translateY(-2px);
@@ -1812,7 +1664,7 @@ textarea:focus-visible { outline-offset: 1px; }
 }
 .info-card .value a {
   color: var(--color-text);
-  transition: color 0.2s var(--ease);
+  transition: color var(--dur) var(--ease);
 }
 .info-card .value a:hover,
 .info-card .value a:focus-visible { color: var(--color-red); }
@@ -1845,7 +1697,7 @@ textarea:focus-visible { outline-offset: 1px; }
   font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--color-text-muted);
-  transition: color 0.2s var(--ease);
+  transition: color var(--dur) var(--ease);
 }
 .contact-form .field:focus-within label { color: var(--color-red); }
 .contact-form textarea {
@@ -1996,7 +1848,7 @@ textarea:focus-visible { outline-offset: 1px; }
 }
 .legal-section a {
   color: var(--color-red);
-  transition: color 0.2s var(--ease);
+  transition: color var(--dur) var(--ease);
 }
 .legal-section a:hover,
 .legal-section a:focus-visible {
@@ -2036,7 +1888,6 @@ textarea:focus-visible { outline-offset: 1px; }
   }
   .project-logo { width: 68px; height: 68px; }
   .project-title { font-size: 1.1rem; }
-  .project-link { align-self: center; }
   .team-card { padding: 1.3rem; }
   .team-card .team-img,
   .team-card .placeholder-img { width: 82px; height: 82px; }
@@ -2046,71 +1897,6 @@ textarea:focus-visible { outline-offset: 1px; }
   .legal-section { padding: 1.2rem 1.1rem; }
   .legal-section p,
   .legal-section li { font-size: 0.85rem; }
-}
-
-/* Tech Slider Marquee */
-.tech-slider-container {
-  margin-bottom: var(--section-gap);
-  padding: 3rem 0;
-  background: var(--color-bg-card);
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-  text-align: center;
-}
-.tech-slider-title {
-  font-family: var(--font-heading);
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--color-text-dim);
-  margin-bottom: 2rem;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-}
-.tech-slider {
-  overflow: hidden;
-  white-space: nowrap;
-  position: relative;
-  width: 100%;
-  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-}
-.tech-slider-track {
-  /* The logo set is rendered twice and scrolled by -50%, so the track's box
-     must be exactly its content width or the loop visibly jumps at the seam.
-     An inline-level box shrink-to-fits, and the site-wide
-     `img, svg, video { max-width: 100% }` then resolves each logo's
-     max-width against the track's own content box -- a circular percentage
-     dependency the browser breaks by clamping the track short of its real
-     width. Block-level + max-content removes the shrink-to-fit path. */
-  display: flex;
-  width: max-content;
-  gap: 4rem;
-  align-items: center;
-  animation: scrollMarquee 30s linear infinite;
-  padding-left: 4rem; /* Match gap so the loop doesn't jump */
-  will-change: transform;
-}
-.tech-slider-track:hover {
-  animation-play-state: paused;
-}
-.tech-slider-track img {
-  height: 48px;
-  width: auto;
-  opacity: 0.85;
-  /* Never let a logo's width feed back into the track's own sizing. */
-  max-width: none;
-  flex: 0 0 auto;
-  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
-}
-.tech-slider-track img:hover {
-  opacity: 1;
-  transform: scale(1.15);
-}
-/* Some icon sets ship single-colour glyphs with no `fill` attribute, so the
-   paths fall back to black — already correct on the light theme. Do not
-   invert them here; inverting would turn them white and hide them on white. */
-.tech-slider-track img.tech-logo--mono {
-  filter: none;
 }
 @keyframes scrollMarquee {
   0% { transform: translateX(0); }
@@ -2211,7 +1997,7 @@ textarea:focus-visible { outline-offset: 1px; }
   font-weight: 600;
   color: var(--color-text-dim);
   white-space: nowrap;
-  transition: color 0.2s, background 0.2s;
+  transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
 }
 .dept-nav a:hover,
 .dept-nav a:focus-visible {
@@ -2361,7 +2147,7 @@ textarea:focus-visible { outline-offset: 1px; }
 .post-card {
   background: var(--color-bg-card); border: 1px solid var(--color-border);
   border-radius: var(--radius-md, 16px); box-shadow: var(--shadow-card);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
   text-decoration: none; color: var(--color-text);
   display: flex; flex-direction: column; overflow: hidden;
 }
@@ -2373,9 +2159,9 @@ textarea:focus-visible { outline-offset: 1px; }
 .post-heading { font-size: 1.4rem; font-weight: 700; color: var(--color-heading); margin-bottom: 1rem; line-height: 1.3; }
 .post-excerpt { color: var(--color-text-dim); line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1; }
 .read-more { color: var(--color-red); font-weight: 600; font-size: 0.9rem; display: inline-flex; align-items: center; margin-top: auto; }
-.read-more svg { width: 16px; height: 16px; margin-left: 4px; transition: transform 0.2s; }
+.read-more svg { width: 16px; height: 16px; margin-left: 4px; transition: transform var(--dur) var(--ease); }
 .post-card:hover .read-more svg { transform: translateX(4px); }
-.article-container { max-width: 800px; margin: 0 auto; padding: 5rem 2rem; }
+.article-container { margin: 0 auto; padding: 5rem 2rem; }
 .article-header { margin-bottom: 4rem; text-align: center; }
 .article-image { width: 100%; border-radius: var(--radius-md, 16px); margin-bottom: 2rem; object-fit: cover; height: 400px; background: var(--color-bg-card); }
 .article-title { font-size: 3rem; font-weight: 800; color: var(--color-heading); line-height: 1.2; margin-bottom: 1.5rem; }
@@ -2548,14 +2334,6 @@ b, strong { font-weight: 600; }
   background: var(--color-red);
   animation: none;
   box-shadow: none;
-}
-
-.hero-sub {
-  max-width: 46ch;
-  margin: 0 auto 2rem;
-  font-size: clamp(1rem, 1.3vw, 1.15rem);
-  line-height: 1.6;
-  color: var(--color-text-dim);
 }
 
 /* Inner-page brand mark: smaller and left with the title. */
@@ -2758,8 +2536,6 @@ b, strong { font-weight: 600; }
   background: currentColor;
 }
 
-.m-hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
-
 /* The house mark, inline in the headline: the logo's chevron with its
    circuit trace and node, so the mark in the type is ours rather than
    borrowed decoration. */
@@ -2787,6 +2563,19 @@ b, strong { font-weight: 600; }
 .m-hero-glyph svg { display: block; }
 .m-hero-glyph--red { color: rgba(255, 90, 95, 0.32); }
 .m-hero-glyph--warm { color: rgba(255, 142, 97, 0.34); }
+
+/* Two of the four offsets are inline in Home.jsx and push their icon outside
+   the hero's box: the 220px render glyph by -3.5rem on the left, the 168px
+   radar glyph by -2.5rem at the bottom. The hero clips (overflow: hidden,
+   which the full-bleed canvas mount relies on), so both icons were sliced at
+   an arbitrary point — a straight cut through the radar's lower arc and
+   through the cube's left face. An inline style outranks an author rule, so
+   these two corrections carry !important; each redirects only the single
+   offset that was cutting an icon and parks that glyph fully inside the
+   section. The scope and shield glyphs are already inside and untouched. */
+.m-hero-glyph[style*="left: -3.5rem"] { left: 1rem !important; }
+.m-hero-glyph[style*="bottom: -2.5rem"] { bottom: 1.5rem !important; }
+
 @media (max-width: 900px) { .m-hero-glyph { display: none; } }
 
 /* --------------------------------------------------------------------------
@@ -2838,16 +2627,6 @@ b, strong { font-weight: 600; }
   color: var(--color-text);
 }
 .m-pill--ghost { background: transparent; }
-
-/* Bordered list used as a section switcher (mistral.ai's left rail). */
-.m-rail {
-  display: flex;
-  flex-direction: column;
-  border: var(--hairline);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: var(--color-bg-sunken);
-}
 .m-rail-item {
   display: flex;
   align-items: center;
@@ -2877,9 +2656,7 @@ b, strong { font-weight: 600; }
   .m-split > * + * { border-left: var(--hairline); }
 }
 .m-split > * { padding: clamp(2rem, 4vw, 3.5rem) 1.5rem; min-width: 0; }
-.m-split--reverse > *:first-child { order: 2; }
 @media (max-width: 899px) {
-  .m-split--reverse > *:first-child { order: 0; }
   .m-split > * + * { border-top: var(--hairline); }
 }
 
@@ -2893,7 +2670,6 @@ b, strong { font-weight: 600; }
   background: var(--color-bg);
   min-width: 0;
 }
-.m-cell--flush { border-right: 0; }
 
 /* A tile's top row: the discipline icon in a hairline square on the left, the
    step or department number in mono on the right. */
@@ -2913,7 +2689,7 @@ b, strong { font-weight: 600; }
   border: var(--hairline);
   color: var(--color-heading);
   background: var(--color-bg);
-  transition: color 140ms ease, border-color 140ms ease;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .m-iconbadge svg { display: block; }
 .m-cell:hover .m-iconbadge { color: var(--color-red); border-color: rgba(255, 90, 95, 0.45); }
@@ -2924,17 +2700,6 @@ b, strong { font-weight: 600; }
   color: var(--color-text-muted);
   padding-top: 0.9rem;
 }
-
-.m-stat {
-  font-family: var(--font-heading);
-  font-size: clamp(2.25rem, 3.4vw, 3rem);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--color-heading);
-  margin-bottom: 0.6rem;
-}
-.m-stat small { font-size: 0.45em; letter-spacing: 0; color: var(--color-text-muted); }
 .m-cell p { font-size: 0.95rem; line-height: 1.6; color: var(--color-text-dim); }
 
 /* Logo wall: cells of equal weight, grayscale marks. */
@@ -3025,6 +2790,19 @@ a.btn {
 }
 [data-slot='button'] { border-radius: var(--radius-md); box-shadow: none; }
 [data-slot='button']:hover { transform: none; }
+
+/* The shadcn components carry Tailwind's `transition-all`, which runs at 150ms
+   on Tailwind's own curve — so a Button or an Input re-timed differently from
+   every other control on the page, and animated properties (layout ones
+   included) that nothing here needs. Same --dur / --ease pair as the rest of
+   the site, and the property list narrowed to what these components actually
+   change: colour, border, shadow, transform, opacity. Unlayered, so it wins
+   over the layered utilities without !important. */
+[data-slot] {
+  transition-duration: var(--dur);
+  transition-timing-function: var(--ease);
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+}
 
 /* Small square chips: department and status tags. */
 .dept-tag,
@@ -3683,14 +3461,6 @@ select {
 .project-title { font-weight: 500; letter-spacing: -0.01em; }
 .project-tagline,
 .project-desc { color: var(--color-text-dim); }
-.project-link {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-text);
-}
-.project-link:hover { color: var(--color-red); }
 
 /* Team tiles: square portraits on the grid. */
 .team-card { padding: 1.75rem 1.5rem; }
@@ -3746,8 +3516,7 @@ select {
 }
 
 /* Empty states read as mono notes rather than centred grey paragraphs. */
-.empty-state,
-.no-content {
+.empty-state {
   padding: 2.5rem 1.5rem;
   text-align: center;
   font-family: var(--font-mono);
@@ -3891,3 +3660,9 @@ select {
 .category-services--prose p:last-child { margin-bottom: 0; }
 .category-services--prose ul { margin: 0 0 1rem 1.1rem; }
 .category-services--prose li { margin-bottom: 0.4rem; }
+
+/* Kept unlayered and last so it out-orders Bootstrap's own `a` rule, which
+   would otherwise paint every link brand red and underlined. Tailwind
+   utilities that set a colour on an anchor (the shadcn Button and Badge)
+   therefore carry the trailing ! - see components/ui/button.jsx. */
+a { color: inherit; text-decoration: none; }

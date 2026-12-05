@@ -39,8 +39,9 @@ const CONTACT_INFO = [
 ];
 
 export default function Contact() {
-  const { departments } = usePage().props;
-  const params = new URLSearchParams((usePage().url.split('?')[1] || ''));
+  const page = usePage();
+  const { departments } = page.props;
+  const params = new URLSearchParams(page.url.split('?')[1] || '');
 
   const form = useForm({
     name: '',
@@ -165,9 +166,9 @@ export default function Contact() {
             <div className="notice-card" style={{ marginTop: '1.5rem' }}>
               <p className="notice-label">Subscribe to Newsletter</p>
               <p style={{ marginBottom: '1rem', fontSize: '0.95rem' }}>Get research releases, project updates and lab news delivered directly to your inbox.</p>
-              <form onSubmit={subscribe} className="subscribe-form" aria-label="Subscribe to newsletter">
+              <form onSubmit={subscribe} aria-label="Subscribe to newsletter">
                 <div className="field" style={{ marginBottom: '0.75rem' }}>
-                  <Input type="email" name="email" placeholder="your@email.com" required value={news.data.email} onChange={(e) => news.setData('email', e.target.value)} />
+                  <Input type="email" name="email" aria-label="Email address" placeholder="your@email.com" required value={news.data.email} onChange={(e) => news.setData('email', e.target.value)} />
                 </div>
                 <input type="checkbox" name="botcheck" className="hidden" readOnly tabIndex={-1} aria-hidden="true" />
                 <Button type="submit" style={{ width: '100%', padding: '0.75rem', borderRadius: 8 }} disabled={news.processing}>Subscribe</Button>
