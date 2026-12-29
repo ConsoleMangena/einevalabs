@@ -25,6 +25,9 @@ Route::get('/sitemap.xml', [PageController::class, 'sitemap'])->name('sitemap');
 Route::post('/newsletter/subscribe', [NewsletterController::class, 'subscribe'])
     ->middleware('throttle:newsletter')
     ->name('newsletter.subscribe');
+Route::get('/newsletter/unsubscribe/{subscriber}', [NewsletterController::class, 'unsubscribe'])
+    ->middleware('signed')
+    ->name('newsletter.unsubscribe');
 
 Route::get('/blog', [PostController::class, 'index'])->name('posts.index');
 Route::get('/blog/feed.xml', [PostController::class, 'feed'])->name('posts.feed');

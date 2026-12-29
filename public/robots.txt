@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /cart
+Disallow: /checkout
+Disallow: /orders/status
 
 Sitemap: https://eineva.co.zw/sitemap.xml

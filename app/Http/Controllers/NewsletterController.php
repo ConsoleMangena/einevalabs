@@ -6,6 +6,7 @@ use App\Http\Requests\SubscribeRequest;
 use App\Jobs\SendWeb3FormsNotification;
 use App\Models\Subscriber;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
 class NewsletterController extends Controller
@@ -25,5 +26,12 @@ class NewsletterController extends Controller
         dispatch(SendWeb3FormsNotification::forSubscriber($subscriber));
 
         return back()->with('success', 'Thank you for subscribing to our newsletter!');
+    }
+
+    public function unsubscribe(Request $request, Subscriber $subscriber): RedirectResponse
+    {
+        $subscriber->delete();
+
+        return redirect()->route('home')->with('success', 'You have been unsubscribed from the EINEVA Labs newsletter.');
     }
 }

@@ -212,6 +212,38 @@ function QuoteDialog({ title, dept, subject, label = 'Request a quote', classNam
 }
 
 export default function Services() {
+  const FAQS = [
+    [
+      'Do you work with organizations outside Zimbabwe?',
+      'Yes. We are based in Zimbabwe and deliver software, cybersecurity, GIS, remote sensing, and tracking systems remotely for organizations worldwide, with on-site support available regionally when required.',
+    ],
+    [
+      'How are projects scoped and priced?',
+      'Every engagement starts with a short discovery call to confirm goals, timelines, and security requirements. You receive a written scope with fixed deliverables or a milestone plan before work begins.',
+    ],
+    [
+      'What payment methods do you support in the Marketplace?',
+      'Marketplace orders are processed securely through Pesepay, supporting EcoCash, Visa, Mastercard, and InnBucks. Order confirmation and receipts are emailed immediately once payment settles.',
+    ],
+    [
+      'Do you provide support and maintenance after delivery?',
+      'Yes. We offer ongoing maintenance, security patching, monitoring, and GIS/telemetry support agreements tailored to your operational needs.',
+    ],
+  ];
+
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map(([question, answer]) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: answer,
+      },
+    })),
+  };
+
   return (
     <App
       hero={
@@ -237,6 +269,7 @@ export default function Services() {
         <meta property="og:title" content="Services - EINEVA Labs" />
         <meta property="og:description" content="Software engineering, cybersecurity, GIS configuration, remote sensing, and tracking systems." />
         <meta property="og:image" content="https://eineva.co.zw/assets/images/og/og-services.png" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       </Head>
 
       <nav className="dept-nav" aria-label="Services navigation">
@@ -337,6 +370,26 @@ export default function Services() {
             </div>
           ))}
         </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" style={{ marginBottom: '3.5rem' }}>
+        <div style={{ marginBottom: '1.5rem' }}>
+          <p className="m-eyebrow" style={{ marginBottom: '0.65rem' }}>FAQ</p>
+          <h2 className="m-h2" style={{ fontSize: 'clamp(1.5rem, 2.8vw, 2.1rem)' }}>Common Questions</h2>
+        </div>
+        <Accordion type="single" collapsible>
+          {FAQS.map(([question, answer], i) => (
+            <AccordionItem value={`faq-${i}`} className="category" key={question}>
+              <AccordionTrigger className="category-header">
+                <span className="category-title">{question}</span>
+              </AccordionTrigger>
+              <AccordionContent className="category-services" style={{ padding: '1.15rem 1.25rem' }}>
+                <p style={{ margin: 0, color: 'var(--color-text-dim)', lineHeight: 1.65 }}>{answer}</p>
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
       </section>
 
       <div className="status-banner" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1.25rem' }}>
