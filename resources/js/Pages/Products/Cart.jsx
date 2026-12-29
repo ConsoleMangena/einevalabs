@@ -266,7 +266,7 @@ export default function Cart({ items, total }) {
                   </div>
                   <div className="flex items-start gap-2">
                     <Truck size={15} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
-                    <span>Order confirmation is emailed immediately. Hardware dispatch &amp; pickup arranged from Gweru.</span>
+                    <span>Order confirmation is emailed immediately. Hardware dispatch &amp; pickup arranged within Zimbabwe.</span>
                   </div>
                 </div>
               </div>

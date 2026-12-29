@@ -10,7 +10,7 @@ const STATS = [
   ['software', '5', 'Core Disciplines'],
   ['cyber', '100%', 'Authorised Security'],
   ['gis', 'Global', 'Reach'],
-  ['tracking', 'Gweru', 'Headquarters, ZW'],
+  ['tracking', 'Zimbabwe', 'Headquarters, ZW'],
 ];
 
 const VALUES = [
@@ -29,7 +29,7 @@ export default function About() {
         <PageBanner
           eyebrow="About Us"
           title="About EINEVA Labs"
-          subtitle="A technology and geospatial company based in Gweru, Zimbabwe, serving organizations worldwide."
+          subtitle="A technology and geospatial company based in Zimbabwe, serving organizations worldwide."
         />
       }
     >

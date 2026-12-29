@@ -7,7 +7,7 @@ export const SITE = {
   tagline: 'Secure Systems. Spatial Intelligence.',
   description:
     'Software engineering, cybersecurity, GIS configuration, remote sensing, and tracking systems that give organizations secure, real-time visibility over their operations and assets.',
-  location: 'Gweru, Zimbabwe',
+  location: 'Zimbabwe',
   market: 'Global',
   email: 'info@eineva.co.zw',
   careersEmail: 'careers@eineva.co.zw',

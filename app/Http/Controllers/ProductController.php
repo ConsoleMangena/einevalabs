@@ -12,6 +12,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
+use League\CommonMark\Environment\Environment;
+use League\CommonMark\Extension\CommonMark\CommonMarkCoreExtension;
+use League\CommonMark\Extension\ExternalLink\ExternalLinkExtension;
+use League\CommonMark\Extension\GithubFlavoredMarkdownExtension;
+use League\CommonMark\MarkdownConverter;
 use RuntimeException;
 
 class ProductController extends Controller
@@ -105,8 +110,60 @@ class ProductController extends Controller
     {
         $product = Product::where('slug', $slug)->firstOrFail();
 
+        $summary = $this->productSummary($product);
+        $summary['description_html'] = $this->renderMarkdown((string) $product->description);
+
+        $relatedProducts = Product::query()
+            ->where('category', $product->category)
+            ->where('id', '!=', $product->id)
+            ->orderByRaw('CASE WHEN price IS NULL THEN 1 ELSE 0 END')
+            ->latest('id')
+            ->limit(4)
+            ->get()
+            ->map(fn (Product $related) => $this->productSummary($related))
+            ->all();
+
         return Inertia::render('Products/Show', [
-            'product' => $this->productSummary($product),
+            'product' => $summary,
+            'relatedProducts' => $relatedProducts,
+        ]);
+    }
+
+    public function orderStatus()
+    {
+        return Inertia::render('Products/OrderStatus', [
+            'order' => null,
+            'lookup' => ['reference' => '', 'email' => ''],
+            'notFound' => false,
+        ]);
+    }
+
+    public function orderStatusLookup(Request $request)
+    {
+        $validated = $request->validate([
+            'reference' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'email:rfc', 'max:255'],
+        ]);
+
+        $reference = trim($validated['reference']);
+        $email = strtolower(trim($validated['email']));
+
+        $order = Order::query()
+            ->where(function ($q) use ($reference) {
+                $q->where('reference_number', $reference)
+                    ->orWhere('ulid', $reference);
+            })
+            ->whereRaw('LOWER(customer_email) = ?', [$email])
+            ->first();
+
+        return Inertia::render('Products/OrderStatus', [
+            'order' => $order ? array_merge($this->orderSummary($order), [
+                'status' => $order->status,
+                'paid_at_human' => $order->paid_at?->format('F d, Y H:i'),
+                'created_at_human' => $order->created_at?->format('F d, Y H:i'),
+            ]) : null,
+            'lookup' => ['reference' => $reference, 'email' => trim($validated['email'])],
+            'notFound' => $order === null,
         ]);
     }
 
@@ -391,6 +448,30 @@ class ProductController extends Controller
      * The storefront fields a product page needs, resolved through the model
      * accessors so prices and image URLs cannot drift from the database.
      */
+    private function renderMarkdown(string $source): string
+    {
+        $source = str_replace(['\\n', "\r\n"], "\n", $source);
+        if (trim($source) === '') {
+            return '';
+        }
+
+        $environment = new Environment([
+            'html_input' => 'escape',
+            'allow_unsafe_links' => false,
+            'max_nesting_level' => 25,
+        ]);
+
+        $environment->addExtension(new CommonMarkCoreExtension);
+        $environment->addExtension(new GithubFlavoredMarkdownExtension);
+        $environment->addExtension(new ExternalLinkExtension([
+            'open_in_new_window' => true,
+            'nofollow' => true,
+            'noopener' => true,
+        ]));
+
+        return (new MarkdownConverter($environment))->convert($source)->getContent();
+    }
+
     private function applySort($query, string $sort): void
     {
         match ($sort) {

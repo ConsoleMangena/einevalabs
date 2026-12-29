@@ -59,6 +59,12 @@ Route::post('/checkout/webhook', [ProductController::class, 'checkoutWebhook'])
     ->middleware('throttle:60,1')
     ->name('checkout.webhook');
 
+Route::get('/orders/status', [ProductController::class, 'orderStatus'])
+    ->name('orders.status');
+Route::post('/orders/status', [ProductController::class, 'orderStatusLookup'])
+    ->middleware('throttle:30,1')
+    ->name('orders.status.lookup');
+
 Route::get('/store', [ProductController::class, 'index'])->name('products.index');
 Route::get('/store/category/{category}', [ProductController::class, 'category'])
     ->where('category', '[^/]+')

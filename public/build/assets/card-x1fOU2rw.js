@@ -1,1 +1,0 @@
-import{l as e,t}from"./app-BR2HD0y1.js";import{r as n}from"./App-CP12Xlug.js";e();var r=t();function i({className:e,...t}){return(0,r.jsx)(`div`,{"data-slot":`card`,className:n(`bg-card text-card-foreground rounded-xl border border-border shadow-sm!`,e),...t})}export{i as t};

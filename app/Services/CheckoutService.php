@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Mail\OrderReceiptMail;
 use App\Models\Order;
 use App\Models\Product;
 use App\Services\Pesepay\Customer;
@@ -10,6 +11,7 @@ use App\Services\Pesepay\Pesepay;
 use App\Services\Pesepay\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use RuntimeException;
 
 /**
@@ -187,7 +189,19 @@ class CheckoutService
         ]);
 
         if ($response->paid()) {
+            $wasPaid = $order->isPaid();
             $order->markPaid($payload);
+
+            if (! $wasPaid && filled($order->customer_email)) {
+                try {
+                    Mail::to($order->customer_email)->send(new OrderReceiptMail($order->fresh() ?? $order));
+                } catch (\Throwable $e) {
+                    Log::error('Failed to send order receipt email.', [
+                        'order_ulid' => $order->ulid,
+                        'error' => $e->getMessage(),
+                    ]);
+                }
+            }
 
             return true;
         }

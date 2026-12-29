@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Head, Link, useForm } from '@inertiajs/react';
+import { MessageCircle } from 'lucide-react';
 import App from '@/Layouts/App';
 import PageBanner from '@/components/PageBanner';
 import { Button } from '@/components/ui/button';
 
-export default function ProductShow({ product }) {
+export default function ProductShow({ product, relatedProducts = [] }) {
   const gallery = [...(product.image_url ? [product.image_url] : []), ...(product.gallery_urls || [])]
     .filter((url, i, all) => all.indexOf(url) === i);
   const [mainImage, setMainImage] = useState(gallery[0] || null);
@@ -16,6 +17,36 @@ export default function ProductShow({ product }) {
   };
 
   const specs = Object.entries(product.specs || {});
+  const plainDescription = (product.description || '').replace(/<[^>]*>/g, '').slice(0, 155);
+  const productUrl = `https://eineva.co.zw/store/${product.slug}`;
+  const whatsappText = encodeURIComponent(
+    `Hello EINEVA Labs, I'd like to enquire about ${product.name} (${productUrl}).`,
+  );
+
+  const productJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    category: product.category,
+    description: plainDescription || undefined,
+    image: gallery.length > 0 ? gallery : undefined,
+    url: productUrl,
+    brand: {
+      '@type': 'Brand',
+      name: 'EINEVA Labs',
+    },
+    ...(product.purchasable && product.price !== null
+      ? {
+          offers: {
+            '@type': 'Offer',
+            price: Number(product.price).toFixed(2),
+            priceCurrency: 'USD',
+            availability: 'https://schema.org/InStock',
+            url: productUrl,
+          },
+        }
+      : {}),
+  };
 
   return (
     <App
@@ -30,9 +61,15 @@ export default function ProductShow({ product }) {
     >
       <Head
         title={`${product.name} - EINEVA Marketplace`}
-        description={(product.description || '').replace(/<[^>]*>/g, '').slice(0, 150)}
+        description={plainDescription}
       >
-        <link rel="canonical" href={`https://eineva.co.zw/store/${product.slug}`} />
+        <link rel="canonical" href={productUrl} />
+        <meta property="og:type" content="product" />
+        <meta property="og:url" content={productUrl} />
+        <meta property="og:title" content={`${product.name} - EINEVA Marketplace`} />
+        <meta property="og:description" content={plainDescription} />
+        {gallery[0] && <meta property="og:image" content={gallery[0]} />}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
       </Head>
 
       <div className="product-detail">
@@ -74,7 +111,9 @@ export default function ProductShow({ product }) {
               <p className="detail-price detail-price--request">Price on request</p>
             )}
 
-            <div className="detail-desc" dangerouslySetInnerHTML={{ __html: product.description || '' }} />
+            {/* description_html is produced server-side by CommonMark with
+                html_input=escape and allow_unsafe_links=false. */}
+            <div className="detail-desc" dangerouslySetInnerHTML={{ __html: product.description_html || '' }} />
 
             {specs.length > 0 && (
               <>
@@ -93,7 +132,7 @@ export default function ProductShow({ product }) {
               </>
             )}
 
-            <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
               {product.purchasable ? (
                 <form onSubmit={addToCart} style={{ display: 'inline' }}>
                   <Button type="submit" disabled={cart.processing}>Add to Cart</Button>
@@ -109,6 +148,17 @@ export default function ProductShow({ product }) {
                   Request a Quote
                 </Link>
               </Button>
+
+              <Button asChild variant="secondary">
+                <a
+                  href={`https://wa.me/263789575175?text=${whatsappText}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle size={15} aria-hidden="true" className="mr-1.5" />
+                  Ask on WhatsApp
+                </a>
+              </Button>
             </div>
 
             <p style={{ marginTop: '1rem', fontSize: '0.85rem', color: 'var(--color-text-muted)', fontFamily: 'var(--font-mono)' }}>
@@ -116,6 +166,44 @@ export default function ProductShow({ product }) {
             </p>
           </div>
         </div>
+
+        {relatedProducts.length > 0 && (
+          <section style={{ marginTop: '4rem', paddingTop: '2.5rem', borderTop: 'var(--hairline)' }}>
+            <div className="flex items-center justify-between" style={{ marginBottom: '1.5rem' }}>
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--color-ink)' }}>
+                More in {product.category}
+              </h2>
+              <Link
+                href={`/store/category/${encodeURIComponent(product.category)}`}
+                style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--color-red-bright)', textDecoration: 'none' }}
+              >
+                View all →
+              </Link>
+            </div>
+            <div className="product-grid" style={{ padding: 0, maxWidth: 'none' }}>
+              {relatedProducts.map((related) => (
+                <Link key={related.id} href={`/store/${related.slug}`} className="product-card">
+                  <div className="product-image">
+                    {related.image_url ? (
+                      <img src={related.image_url} alt={related.name} loading="lazy" />
+                    ) : (
+                      <span className="no-image">No image available</span>
+                    )}
+                  </div>
+                  <div className="product-content">
+                    <p className="product-category">{related.category}</p>
+                    <h3 className="product-title">{related.name}</h3>
+                    {related.purchasable ? (
+                      <p className="product-price">${related.formatted_price}</p>
+                    ) : (
+                      <p className="product-price product-price--request">Price on request</p>
+                    )}
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </App>
   );

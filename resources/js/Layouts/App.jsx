@@ -205,6 +205,7 @@ export default function App({ children, hero = null, flush = false }) {
                 <li><Link href="/projects">Projects</Link></li>
                 <li><Link href="/team">Team</Link></li>
                 <li><Link href="/store" prefetch>Marketplace</Link></li>
+                <li><Link href="/orders/status">Order status</Link></li>
                 <li><Link href="/blog" prefetch>Blog</Link></li>
               </ul>
             </div>
@@ -214,7 +215,7 @@ export default function App({ children, hero = null, flush = false }) {
               <ul className="el-footer-list">
                 <li><a href="mailto:info@eineva.co.zw">info@eineva.co.zw</a></li>
                 <li><a href="tel:+263789575175">+263 78 957 5175</a></li>
-                <li style={{ color: 'rgba(255,255,255,0.52)' }}>Gweru, Zimbabwe</li>
+                <li style={{ color: 'rgba(255,255,255,0.52)' }}>Zimbabwe</li>
                 <li style={{ marginTop: '0.5rem' }}>
                   <Link href="/contact" className="el-btn-crimson" style={{ height: 38, padding: '0 1.05rem', fontSize: '0.82rem' }}>
                     Start a project

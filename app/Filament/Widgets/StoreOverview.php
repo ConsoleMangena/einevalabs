@@ -4,6 +4,7 @@ namespace App\Filament\Widgets;
 
 use App\Models\ContactSubmission;
 use App\Models\Order;
+use App\Models\Post;
 use App\Models\Product;
 use App\Models\Subscriber;
 use Filament\Widgets\StatsOverviewWidget;
@@ -24,6 +25,8 @@ class StoreOverview extends StatsOverviewWidget
         $pendingCount = Order::query()->where('status', Order::STATUS_PENDING)->count();
         $subscriberCount = Subscriber::query()->count();
         $onRequestCount = Product::query()->whereNull('price')->count();
+        $publishedPosts = Post::query()->published()->count();
+        $draftPosts = Post::query()->count() - $publishedPosts;
 
         return [
             Stat::make('Revenue', '$'.number_format($revenue, 2))
@@ -49,6 +52,11 @@ class StoreOverview extends StatsOverviewWidget
             Stat::make('Enquiries', (string) ContactSubmission::query()->count())
                 ->description($subscriberCount.' newsletter '.Str::plural('subscriber', $subscriberCount))
                 ->descriptionIcon('heroicon-m-envelope')
+                ->color('gray'),
+
+            Stat::make('Published posts', (string) $publishedPosts)
+                ->description($draftPosts.' '.Str::plural('draft', $draftPosts))
+                ->descriptionIcon('heroicon-m-document-text')
                 ->color('gray'),
         ];
     }

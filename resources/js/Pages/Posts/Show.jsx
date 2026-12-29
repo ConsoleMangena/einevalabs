@@ -1,18 +1,54 @@
+import { useState } from 'react';
 import { Head, Link, useForm } from '@inertiajs/react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Check, Copy, Share2 } from 'lucide-react';
 import App from '@/Layouts/App';
 import PageBanner from '@/components/PageBanner';
 
 export default function PostShow({ post, relatedPosts = [] }) {
+  const [copied, setCopied] = useState(false);
   const news = useForm({ email: '', botcheck: '' });
   const subscribe = (e) => {
     e.preventDefault();
     news.post('/newsletter/subscribe', { preserveScroll: true });
   };
 
+  const articleUrl = `https://eineva.co.zw/blog/${post.slug}`;
+  const shareText = encodeURIComponent(post.title);
+  const shareUrl = encodeURIComponent(articleUrl);
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(articleUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
+
   const eyebrow = post.reading_time
     ? `${post.published_at_human} · ${post.reading_time} min read`
     : post.published_at_human;
+
+  const blogPostingJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.excerpt || undefined,
+    image: post.image_url ? [post.image_url] : undefined,
+    datePublished: post.published_at || undefined,
+    url: articleUrl,
+    mainEntityOfPage: articleUrl,
+    publisher: {
+      '@type': 'Organization',
+      name: 'EINEVA Labs',
+      url: 'https://eineva.co.zw/',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://eineva.co.zw/assets/logo/logo-full.png',
+      },
+    },
+  };
 
   return (
     <App
@@ -29,11 +65,13 @@ export default function PostShow({ post, relatedPosts = [] }) {
         title={post.title}
         description={post.excerpt || undefined}
       >
-        <link rel="canonical" href={`https://eineva.co.zw/blog/${post.slug}`} />
-        <meta property="og:url" content={`https://eineva.co.zw/blog/${post.slug}`} />
+        <link rel="canonical" href={articleUrl} />
+        <meta property="og:type" content="article" />
+        <meta property="og:url" content={articleUrl} />
         <meta property="og:title" content={post.title} />
         <meta property="og:description" content={post.excerpt || undefined} />
         {post.image_url && <meta property="og:image" content={post.image_url} />}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingJsonLd) }} />
       </Head>
 
       <div className="article-container">
@@ -51,10 +89,63 @@ export default function PostShow({ post, relatedPosts = [] }) {
           <div className="article-content" dangerouslySetInnerHTML={{ __html: post.content_html }} />
         </article>
 
+        {/* Share bar */}
+        <div
+          className="flex flex-wrap items-center justify-between gap-3"
+          style={{
+            marginTop: '2.5rem',
+            paddingTop: '1.25rem',
+            borderTop: 'var(--hairline)',
+          }}
+        >
+          <span className="inline-flex items-center gap-2" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: 'var(--color-text-dim)' }}>
+            <Share2 size={14} aria-hidden="true" />
+            Share this article
+          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={`https://wa.me/?text=${shareText}%20${shareUrl}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="m-pill m-pill--ghost"
+              style={{ height: 34, padding: '0 0.85rem', fontSize: '0.8rem' }}
+            >
+              WhatsApp
+            </a>
+            <a
+              href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="m-pill m-pill--ghost"
+              style={{ height: 34, padding: '0 0.85rem', fontSize: '0.8rem' }}
+            >
+              LinkedIn
+            </a>
+            <button
+              type="button"
+              onClick={copyLink}
+              className="m-pill m-pill--ghost"
+              style={{ height: 34, padding: '0 0.85rem', fontSize: '0.8rem', cursor: 'pointer' }}
+            >
+              {copied ? (
+                <>
+                  <Check size={13} aria-hidden="true" />
+                  Copied
+                </>
+              ) : (
+                <>
+                  <Copy size={13} aria-hidden="true" />
+                  Copy link
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+
         {/* Newsletter CTA */}
         <section
           style={{
-            marginTop: '3.5rem',
+            marginTop: '2.5rem',
             padding: '2rem',
             border: 'var(--hairline)',
             borderRadius: 'var(--radius-md)',

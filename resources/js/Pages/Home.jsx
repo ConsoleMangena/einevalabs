@@ -30,7 +30,7 @@ const ORG_JSONLD = {
   description: SITE.description,
   email: SITE.email,
   telephone: SITE.phoneHref,
-  address: { '@type': 'PostalAddress', addressLocality: 'Gweru', addressCountry: 'ZW' },
+  address: { '@type': 'PostalAddress', addressCountry: 'ZW' },
   sameAs: [
     'https://www.linkedin.com/in/consolemangena404/',
     'https://www.facebook.com/einevalabs/',

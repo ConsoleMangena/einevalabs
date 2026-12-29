@@ -80,4 +80,26 @@ return Application::configure(basePath: dirname(__DIR__))
                 ->toResponse($request)
                 ->setStatusCode(404);
         });
+
+        /* Branded 503 maintenance / unavailable page. */
+        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException $e, Request $request) {
+            if ($request->expectsJson() || $request->is('api/*')) {
+                return null;
+            }
+
+            return \Inertia\Inertia::render('Errors/503')
+                ->toResponse($request)
+                ->setStatusCode(503);
+        });
+
+        /* Branded 500 page when debug mode is off. */
+        $exceptions->respond(function (\Symfony\Component\HttpFoundation\Response $response, \Throwable $e, Request $request) {
+            if ($response->getStatusCode() === 500 && ! config('app.debug') && ! $request->expectsJson() && ! $request->is('api/*')) {
+                return \Inertia\Inertia::render('Errors/500')
+                    ->toResponse($request)
+                    ->setStatusCode(500);
+            }
+
+            return $response;
+        });
     })->create();

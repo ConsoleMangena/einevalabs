@@ -71,7 +71,7 @@ export default function Privacy() {
       <div className="legal-section">
         <h2>6. Contact</h2>
         <p>
-          EINEVA Labs · Gweru, Zimbabwe · <a href="mailto:info@eineva.co.zw">info@eineva.co.zw</a> · <a href="tel:+263789575175">+263 78 957 5175</a>.
+          EINEVA Labs · Zimbabwe · <a href="mailto:info@eineva.co.zw">info@eineva.co.zw</a> · <a href="tel:+263789575175">+263 78 957 5175</a>.
         </p>
       </div>
     </App>

@@ -32,7 +32,7 @@ const CONTACT_INFO = [
   },
   {
     label: 'Location',
-    value: 'Gweru, Zimbabwe',
+    value: 'Zimbabwe',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
     ),
@@ -84,12 +84,12 @@ export default function Contact() {
     >
       <Head
         title="Contact - EINEVA Labs"
-        description="Contact EINEVA Labs in Gweru, Zimbabwe for software engineering, cybersecurity, GIS configuration, remote sensing, and tracking systems."
+        description="Contact EINEVA Labs in Zimbabwe for software engineering, cybersecurity, GIS configuration, remote sensing, and tracking systems."
       >
         <link rel="canonical" href="https://eineva.co.zw/contact" />
         <meta property="og:url" content="https://eineva.co.zw/contact" />
         <meta property="og:title" content="Contact - EINEVA Labs" />
-        <meta property="og:description" content="Reach EINEVA Labs in Gweru, Zimbabwe to discuss your project or request a quote." />
+        <meta property="og:description" content="Reach EINEVA Labs in Zimbabwe to discuss your project or request a quote." />
       </Head>
 
       {/* Info Cards */}

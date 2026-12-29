@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark" class="dark">
 
 <head>
   <meta charset="utf-8">
@@ -7,21 +7,21 @@
   <title>EINEVA Labs | Technology &amp; Geospatial Company</title>
   <meta name="description" content="Eineva Labs is a technology and geospatial company providing software engineering, cybersecurity, GIS configuration, remote sensing, and tracking systems that give organizations secure, real-time visibility over their operations and assets.">
   <meta name="author" content="EINEVA Labs">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#0A0A0A">
   <script>
     (function () {
       try {
         var saved = localStorage.getItem('eineva-theme');
-        var theme = saved === 'dark' || saved === 'light'
-          ? saved
-          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var theme = saved === 'light' ? 'light' : 'dark';
         document.documentElement.dataset.theme = theme;
         document.documentElement.classList.toggle('dark', theme === 'dark');
         document.documentElement.style.colorScheme = theme;
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', theme === 'dark' ? '#0A0A0A' : '#FFFFFF');
       } catch (e) {
-        document.documentElement.dataset.theme = 'light';
+        document.documentElement.dataset.theme = 'dark';
+        document.documentElement.classList.add('dark');
+        document.documentElement.style.colorScheme = 'dark';
       }
     })();
   </script>
