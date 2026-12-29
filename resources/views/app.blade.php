@@ -41,6 +41,7 @@
   <meta name="twitter:description" content="Eineva Labs is a technology and geospatial company providing software engineering, cybersecurity, GIS configuration, remote sensing, and tracking systems that give organizations secure, real-time visibility over their operations and assets.">
   <meta name="twitter:image" content="{{ asset('assets/images/og-share.png') }}">
   <link rel="manifest" href="{{ asset('manifest.json') }}">
+  <link rel="alternate" type="application/rss+xml" title="EINEVA Labs — Field Notes &amp; Blog" href="{{ route('posts.feed') }}">
   <link rel="stylesheet" href="{{ asset('assets/vendor/bootstrap.min.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/styles.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/motion.css') }}">

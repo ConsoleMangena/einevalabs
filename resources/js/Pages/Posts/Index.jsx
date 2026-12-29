@@ -1,4 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
+import { Rss } from 'lucide-react';
 import App from '@/Layouts/App';
 import PageBanner from '@/components/PageBanner';
 import Pagination from '@/components/Pagination';
@@ -19,6 +20,7 @@ export default function PostsIndex({ posts }) {
         description="Engineering notes across software, cybersecurity, GIS configuration, Sentinel-2 remote sensing, and fleet tracking from EINEVA Labs."
       >
         <link rel="canonical" href="https://eineva.co.zw/blog" />
+        <link rel="alternate" type="application/rss+xml" title="EINEVA Labs RSS Feed" href="https://eineva.co.zw/blog/feed.xml" />
         <meta property="og:url" content="https://eineva.co.zw/blog" />
         <meta property="og:title" content="Field Notes & Blog - EINEVA Labs" />
         <meta property="og:description" content="Engineering notes across software, cybersecurity, GIS, remote sensing, and fleet telemetry from EINEVA Labs." />
@@ -26,6 +28,23 @@ export default function PostsIndex({ posts }) {
       </Head>
 
       <div className="blog-container">
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '1.25rem' }}>
+          <a
+            href="/blog/feed.xml"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5"
+            style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.78rem',
+              color: 'var(--color-text-dim)',
+              textDecoration: 'none',
+            }}
+          >
+            <Rss size={14} aria-hidden="true" style={{ color: 'var(--color-red-bright)' }} />
+            RSS Feed
+          </a>
+        </div>
 
         <div className="posts-grid">
           {posts.data.length === 0 && (
@@ -46,6 +65,9 @@ export default function PostsIndex({ posts }) {
               <div className="post-card-body">
                 <p className="post-date">
                   <time dateTime={post.published_at}>{post.published_at_human}</time>
+                  {post.reading_time && (
+                    <span> · {post.reading_time} min read</span>
+                  )}
                 </p>
                 <h2 className="post-heading">{post.title}</h2>
                 <p className="post-excerpt">{post.excerpt}</p>

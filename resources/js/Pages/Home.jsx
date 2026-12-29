@@ -1,7 +1,7 @@
+import { lazy, Suspense } from 'react';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import App from '@/Layouts/App';
-import HeroField from '@/components/HeroField';
 import {
   CodeIcon,
   MapGridIcon,
@@ -10,6 +10,8 @@ import {
   ShieldIcon,
 } from '@/components/BrandIcons';
 import { PACKAGES, PILLARS, SITE } from '@/data/businessPlan';
+
+const HeroField = lazy(() => import('@/components/HeroField'));
 
 const PILLAR_ICONS = {
   software: CodeIcon,
@@ -39,7 +41,9 @@ const ORG_JSONLD = {
 function HomeBanner() {
   return (
     <section className="el-home-hero m-hero" aria-label="Introduction">
-      <HeroField />
+      <Suspense fallback={null}>
+        <HeroField />
+      </Suspense>
       <div className="el-home-hero-glow" aria-hidden="true" />
 
       <div className="el-home-hero-inner">
@@ -88,7 +92,7 @@ function HomeBanner() {
   );
 }
 
-export default function Home() {
+export default function Home({ latestPosts = [], featuredProducts = [] }) {
   const news = useForm({ email: '', botcheck: '' });
   const subscribe = (e) => {
     e.preventDefault();
@@ -105,6 +109,7 @@ export default function Home() {
         <meta property="og:url" content="https://eineva.co.zw/" />
         <meta property="og:title" content="EINEVA Labs | Technology & Geospatial Company" />
         <meta property="og:description" content={SITE.description} />
+        <meta property="og:image" content="https://eineva.co.zw/assets/images/og-share.png" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSONLD) }} />
       </Head>
 
@@ -262,6 +267,112 @@ export default function Home() {
           />
         </div>
       </section>
+
+      {/* Featured Marketplace Hardware */}
+      {featuredProducts.length > 0 && (
+        <>
+          <div className="m-section-head m-full">
+            <div>
+              <p className="m-eyebrow" style={{ marginBottom: '0.75rem' }}>Marketplace</p>
+              <h2 className="m-h2">Hardware we deploy and trust.</h2>
+            </div>
+            <Link href="/store" className="m-pill">
+              Visit marketplace
+              <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
+            </Link>
+          </div>
+
+          <section className="m-full grid md:grid-cols-2 lg:grid-cols-4" style={{ borderLeft: 'var(--hairline)' }}>
+            {featuredProducts.map((product) => (
+              <Link
+                key={product.id}
+                href={`/store/${product.slug}`}
+                className="m-cell"
+                style={{ textDecoration: 'none', color: 'inherit' }}
+              >
+                <div
+                  style={{
+                    aspectRatio: '4 / 3',
+                    overflow: 'hidden',
+                    borderRadius: 'var(--radius-sm)',
+                    border: 'var(--hairline)',
+                    background: 'var(--color-bg-sunken)',
+                    marginBottom: '1rem',
+                    display: 'grid',
+                    placeItems: 'center',
+                  }}
+                >
+                  {product.image_url ? (
+                    <img
+                      src={product.image_url}
+                      alt={product.name}
+                      loading="lazy"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
+                  ) : (
+                    <span style={{ fontSize: '0.78rem', color: 'var(--color-text-dim)', fontFamily: 'var(--font-mono)' }}>
+                      {product.category}
+                    </span>
+                  )}
+                </div>
+                <p className="el-pkg-sector" style={{ marginBottom: '0.35rem', color: 'var(--color-red-bright)' }}>
+                  {product.category}
+                </p>
+                <h3 style={{ fontSize: '1.02rem', fontWeight: 600, letterSpacing: '-0.015em', marginBottom: '0.6rem', color: 'var(--color-ink)' }}>
+                  {product.name}
+                </h3>
+                <p style={{ marginTop: 'auto', fontFamily: 'var(--font-mono)', fontSize: '0.9rem', fontWeight: 600, color: 'var(--color-ink)' }}>
+                  {product.purchasable ? `$${product.formatted_price}` : 'Price on request'}
+                </p>
+              </Link>
+            ))}
+          </section>
+        </>
+      )}
+
+      {/* Latest Field Notes */}
+      {latestPosts.length > 0 && (
+        <>
+          <div className="m-section-head m-full">
+            <div>
+              <p className="m-eyebrow" style={{ marginBottom: '0.75rem' }}>Field Notes</p>
+              <h2 className="m-h2">Latest from the blog.</h2>
+            </div>
+            <Link href="/blog" className="m-pill">
+              All articles
+              <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
+            </Link>
+          </div>
+
+          <section className="m-full grid md:grid-cols-2 lg:grid-cols-3" style={{ borderLeft: 'var(--hairline)' }}>
+            {latestPosts.map((post) => (
+              <Link
+                key={post.id}
+                href={`/blog/${post.slug}`}
+                className="m-cell"
+                style={{ textDecoration: 'none', color: 'inherit' }}
+              >
+                <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text-dim)', marginBottom: '0.6rem' }}>
+                  <time dateTime={post.published_at}>{post.published_at_human}</time>
+                </p>
+                <h3 style={{ fontSize: '1.15rem', fontWeight: 600, letterSpacing: '-0.015em', marginBottom: '0.55rem', color: 'var(--color-ink)' }}>
+                  {post.title}
+                </h3>
+                <p style={{ marginBottom: '1.25rem', fontSize: '0.9rem', color: 'var(--color-text-dim)' }}>
+                  {post.excerpt}
+                </p>
+                <span
+                  className="inline-flex items-center gap-2 text-[0.86rem] font-semibold"
+                  style={{ color: 'var(--color-red-bright)', marginTop: 'auto' }}
+                >
+                  Read article
+                  <ArrowRight size={14} strokeWidth={2.2} aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </section>
+        </>
+      )}
 
       {/* CTA Band */}
       <section className="m-full" style={{ borderBottom: 'var(--hairline)' }}>

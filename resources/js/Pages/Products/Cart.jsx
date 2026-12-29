@@ -1,19 +1,46 @@
-import { Head, Link, useForm, usePage } from '@inertiajs/react';
+import { useState } from 'react';
+import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import App from '@/Layouts/App';
 import PageBanner from '@/components/PageBanner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card } from '@/components/ui/card';
-import { Trash2, ShoppingCart } from 'lucide-react';
+import { Trash2, ShoppingCart, Minus, Plus, ShieldCheck, Truck } from 'lucide-react';
 
 export default function Cart({ items, total }) {
   const { auth } = usePage().props;
   const checkout = useForm({ customer_email: auth?.user?.email || '' });
   const remove = useForm({});
+  const [busySlug, setBusySlug] = useState(null);
+  const [clearing, setClearing] = useState(false);
 
   const removeItem = (slug) => {
     remove.post(`/cart/remove/${slug}`, { preserveScroll: true });
+  };
+
+  const updateQuantity = (slug, quantity) => {
+    setBusySlug(slug);
+    router.post(
+      `/cart/update/${slug}`,
+      { quantity },
+      {
+        preserveScroll: true,
+        onFinish: () => setBusySlug(null),
+      },
+    );
+  };
+
+  const clearCart = () => {
+    setClearing(true);
+    router.post(
+      '/cart/clear',
+      {},
+      {
+        preserveScroll: true,
+        onFinish: () => setClearing(false),
+      },
+    );
   };
 
   const submitCheckout = (e) => {
@@ -54,41 +81,122 @@ export default function Cart({ items, total }) {
         ) : (
           <>
             <div>
-              {items.map(({ product, quantity, line_total }) => (
-                <div className="cart-item" key={product.slug}>
-                  <img
-                    src={product.image_url || '/assets/logo/logo-mark.png'}
-                    alt=""
-                    className="cart-item-image"
-                    loading="lazy"
-                    width="120"
-                    height="120"
-                  />
-                  <div className="cart-item-details">
-                    <h3>
-                      <Link href={`/store/${product.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>{product.name}</Link>
-                    </h3>
-                    <p>{product.category}</p>
-                    <p style={{ marginTop: '0.5rem', fontFamily: 'var(--font-mono)', fontSize: '0.9rem' }}>
-                      ${product.formatted_price} each &times; {quantity}
-                    </p>
+              {items.map(({ product, quantity, line_total }) => {
+                const isBusy = busySlug === product.slug;
+                return (
+                  <div className="cart-item" key={product.slug}>
+                    <img
+                      src={product.image_url || '/assets/logo/logo-mark.png'}
+                      alt=""
+                      className="cart-item-image"
+                      loading="lazy"
+                      width="120"
+                      height="120"
+                    />
+                    <div className="cart-item-details">
+                      <h3>
+                        <Link href={`/store/${product.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>{product.name}</Link>
+                      </h3>
+                      <p>{product.category}</p>
+                      <p style={{ marginTop: '0.5rem', fontFamily: 'var(--font-mono)', fontSize: '0.9rem' }}>
+                        ${product.formatted_price} each
+                      </p>
+
+                      <div
+                        className="inline-flex items-center gap-2"
+                        style={{
+                          marginTop: '0.75rem',
+                          border: 'var(--hairline)',
+                          borderRadius: 'var(--radius-sm)',
+                          padding: '0.15rem',
+                          width: 'fit-content',
+                        }}
+                        aria-label={`Quantity controls for ${product.name}`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => updateQuantity(product.slug, quantity - 1)}
+                          disabled={isBusy}
+                          aria-label={`Decrease quantity of ${product.name}`}
+                          style={{
+                            width: 28,
+                            height: 28,
+                            display: 'grid',
+                            placeItems: 'center',
+                            background: 'transparent',
+                            border: 'none',
+                            color: 'var(--color-text)',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          <Minus size={14} aria-hidden="true" />
+                        </button>
+                        <span
+                          style={{
+                            minWidth: 28,
+                            textAlign: 'center',
+                            fontFamily: 'var(--font-mono)',
+                            fontSize: '0.88rem',
+                            fontWeight: 600,
+                          }}
+                        >
+                          {quantity}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => updateQuantity(product.slug, quantity + 1)}
+                          disabled={isBusy}
+                          aria-label={`Increase quantity of ${product.name}`}
+                          style={{
+                            width: 28,
+                            height: 28,
+                            display: 'grid',
+                            placeItems: 'center',
+                            background: 'transparent',
+                            border: 'none',
+                            color: 'var(--color-text)',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          <Plus size={14} aria-hidden="true" />
+                        </button>
+                      </div>
+                    </div>
+                    <div className="cart-item__actions" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '1rem' }}>
+                      <span className="cart-item-price">{money(line_total)}</span>
+                      <button
+                        type="button"
+                        onClick={() => removeItem(product.slug)}
+                        disabled={remove.processing || isBusy}
+                        style={{ background: 'none', border: 'none', color: 'var(--color-red)', cursor: 'pointer', display: 'flex', alignItems: 'center', fontSize: '0.85rem' }}
+                        aria-label={`Remove ${product.name} from cart`}
+                        title="Remove"
+                      >
+                        <Trash2 size={16} style={{ marginRight: '0.25rem' }} aria-hidden="true" />
+                        Remove
+                      </button>
+                    </div>
                   </div>
-                  <div className="cart-item__actions" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '1rem' }}>
-                    <span className="cart-item-price">{money(line_total)}</span>
-                    <button
-                      type="button"
-                      onClick={() => removeItem(product.slug)}
-                      disabled={remove.processing}
-                      style={{ background: 'none', border: 'none', color: 'var(--color-red)', cursor: 'pointer', display: 'flex', alignItems: 'center', fontSize: '0.85rem' }}
-                      aria-label={`Remove ${product.name} from cart`}
-                      title="Remove"
-                    >
-                      <Trash2 size={16} style={{ marginRight: '0.25rem' }} aria-hidden="true" />
-                      Remove
-                    </button>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
+
+              <div style={{ marginTop: '1rem', display: 'flex', justifyContent: 'flex-end' }}>
+                <button
+                  type="button"
+                  onClick={clearCart}
+                  disabled={clearing}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    color: 'var(--color-text-dim)',
+                    cursor: 'pointer',
+                    fontSize: '0.85rem',
+                    textDecoration: 'underline',
+                  }}
+                >
+                  {clearing ? 'Clearing cart…' : 'Clear cart'}
+                </button>
+              </div>
             </div>
 
             <div className="cart-summary">
@@ -121,6 +229,46 @@ export default function Cart({ items, total }) {
                 <Button asChild variant="outline" className="w-full">
                   <Link href="/store">Continue Shopping</Link>
                 </Button>
+
+                <div
+                  style={{
+                    marginTop: '0.5rem',
+                    paddingTop: '1rem',
+                    borderTop: 'var(--hairline)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.65rem',
+                    fontSize: '0.8rem',
+                    color: 'var(--color-text-dim)',
+                  }}
+                >
+                  <div className="flex items-center gap-2">
+                    <ShieldCheck size={15} aria-hidden="true" style={{ color: 'var(--color-red-bright)', flexShrink: 0 }} />
+                    <span>Secure checkout powered by <strong>Pesepay</strong></span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5" aria-label="Accepted payment methods">
+                    {['EcoCash', 'Visa', 'Mastercard', 'InnBucks'].map((method) => (
+                      <span
+                        key={method}
+                        style={{
+                          fontFamily: 'var(--font-mono)',
+                          fontSize: '0.7rem',
+                          padding: '0.2rem 0.5rem',
+                          border: 'var(--hairline)',
+                          borderRadius: 'var(--radius-sm)',
+                          background: 'var(--color-bg-sunken)',
+                          color: 'var(--color-text)',
+                        }}
+                      >
+                        {method}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <Truck size={15} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
+                    <span>Order confirmation is emailed immediately. Hardware dispatch &amp; pickup arranged from Gweru.</span>
+                  </div>
+                </div>
               </div>
             </div>
           </>

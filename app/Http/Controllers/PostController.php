@@ -59,6 +59,7 @@ class PostController extends Controller
                 'image_url' => $post->image_url,
                 'published_at' => $post->published_at?->toIso8601String(),
                 'published_at_human' => $post->published_at?->format('M d, Y'),
+                'reading_time' => $this->readingTime((string) $post->content),
             ]);
 
         return Inertia::render('Posts/Index', ['posts' => $posts]);
@@ -76,6 +77,24 @@ class PostController extends Controller
         // so this HTML is safe to render unescaped in the React page.
         $contentHtml = $this->markdown->convert($source)->getContent();
 
+        $relatedPosts = Post::query()
+            ->published()
+            ->where('id', '!=', $post->id)
+            ->latest('published_at')
+            ->limit(3)
+            ->get()
+            ->map(fn (Post $related) => [
+                'id' => $related->id,
+                'title' => $related->title,
+                'slug' => $related->slug,
+                'excerpt' => $related->excerpt ?? Str::limit(strip_tags((string) $related->content), 120),
+                'image_url' => $related->image_url,
+                'published_at' => $related->published_at?->toIso8601String(),
+                'published_at_human' => $related->published_at?->format('M d, Y'),
+                'reading_time' => $this->readingTime((string) $related->content),
+            ])
+            ->all();
+
         return Inertia::render('Posts/Show', [
             'post' => [
                 'title' => $post->title,
@@ -84,8 +103,40 @@ class PostController extends Controller
                 'image_url' => $post->image_url,
                 'published_at' => $post->published_at?->toIso8601String(),
                 'published_at_human' => $post->published_at?->format('F d, Y'),
+                'reading_time' => $this->readingTime($source),
                 'content_html' => $contentHtml,
             ],
+            'relatedPosts' => $relatedPosts,
         ]);
+    }
+
+    public function feed()
+    {
+        $posts = Post::query()
+            ->published()
+            ->latest('published_at')
+            ->limit(25)
+            ->get()
+            ->map(fn (Post $post) => [
+                'title' => $post->title,
+                'url' => route('posts.show', $post),
+                'description' => $post->excerpt ?? Str::limit(strip_tags((string) $post->content), 240),
+                'pub_date' => $post->published_at?->toRssString(),
+                'guid' => route('posts.show', $post),
+            ]);
+
+        $xml = view('feed', [
+            'posts' => $posts,
+            'lastBuildDate' => optional($posts->first())['pub_date'] ?? now()->toRssString(),
+        ])->render();
+
+        return response($xml, 200, ['Content-Type' => 'application/rss+xml; charset=utf-8']);
+    }
+
+    private function readingTime(string $content): int
+    {
+        $words = str_word_count(strip_tags($content));
+
+        return max(1, (int) ceil($words / 200));
     }
 }

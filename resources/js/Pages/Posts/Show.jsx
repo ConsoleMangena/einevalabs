@@ -1,15 +1,26 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, useForm } from '@inertiajs/react';
+import { ArrowRight } from 'lucide-react';
 import App from '@/Layouts/App';
 import PageBanner from '@/components/PageBanner';
 
-export default function PostShow({ post }) {
+export default function PostShow({ post, relatedPosts = [] }) {
+  const news = useForm({ email: '', botcheck: '' });
+  const subscribe = (e) => {
+    e.preventDefault();
+    news.post('/newsletter/subscribe', { preserveScroll: true });
+  };
+
+  const eyebrow = post.reading_time
+    ? `${post.published_at_human} · ${post.reading_time} min read`
+    : post.published_at_human;
+
   return (
     <App
       hero={
         <PageBanner
           backHref="/blog"
           backLabel="Back to Blog"
-          eyebrow={post.published_at_human}
+          eyebrow={eyebrow}
           title={post.title}
         />
       }
@@ -39,6 +50,95 @@ export default function PostShow({ post }) {
               boundary here. */}
           <div className="article-content" dangerouslySetInnerHTML={{ __html: post.content_html }} />
         </article>
+
+        {/* Newsletter CTA */}
+        <section
+          style={{
+            marginTop: '3.5rem',
+            padding: '2rem',
+            border: 'var(--hairline)',
+            borderRadius: 'var(--radius-md)',
+            background: 'var(--color-bg-sunken)',
+          }}
+        >
+          <p className="m-eyebrow" style={{ marginBottom: '0.5rem' }}>Newsletter</p>
+          <h2 style={{ fontSize: '1.3rem', fontWeight: 700, marginBottom: '0.4rem', color: 'var(--color-ink)' }}>
+            Enjoyed this field note?
+          </h2>
+          <p style={{ fontSize: '0.9rem', color: 'var(--color-text-dim)', marginBottom: '1.25rem', maxWidth: '52ch' }}>
+            Get occasional engineering notes on software, cybersecurity, GIS, and remote sensing. No spam.
+          </p>
+          <form onSubmit={subscribe} aria-label="Subscribe to newsletter" className="flex flex-wrap gap-2">
+            <label className="sr-only" htmlFor="post-newsletter-email">Email address</label>
+            <input
+              id="post-newsletter-email"
+              type="email"
+              name="email"
+              placeholder="your@email.com"
+              autoComplete="email"
+              required
+              value={news.data.email}
+              onChange={(e) => news.setData('email', e.target.value)}
+              className="min-w-0 flex-1 border px-3 py-2 text-[0.9rem] outline-none"
+              style={{
+                background: 'var(--color-bg-card)',
+                borderColor: 'var(--color-border-hover)',
+                borderRadius: 'var(--radius-sm)',
+                color: 'var(--color-text)',
+                minWidth: 220,
+              }}
+            />
+            <input type="checkbox" name="botcheck" className="hidden" readOnly tabIndex={-1} aria-hidden="true" />
+            <button type="submit" className="m-cta m-cta--red" disabled={news.processing}>
+              {news.processing ? 'Sending' : 'Subscribe'}
+              <ArrowRight size={15} strokeWidth={2.2} aria-hidden="true" />
+            </button>
+          </form>
+        </section>
+
+        {/* Related Posts */}
+        {relatedPosts.length > 0 && (
+          <section style={{ marginTop: '3.5rem', paddingTop: '2.5rem', borderTop: 'var(--hairline)' }}>
+            <div className="flex items-center justify-between" style={{ marginBottom: '1.5rem' }}>
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--color-ink)' }}>More field notes</h2>
+              <Link href="/blog" className="inline-flex items-center gap-1 text-sm font-semibold no-underline" style={{ color: 'var(--color-red-bright)' }}>
+                All articles
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="grid gap-4 md:grid-cols-3">
+              {relatedPosts.map((related) => (
+                <Link
+                  key={related.id}
+                  href={`/blog/${related.slug}`}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    padding: '1.25rem',
+                    border: 'var(--hairline)',
+                    borderRadius: 'var(--radius-md)',
+                    background: 'var(--color-bg-card)',
+                    textDecoration: 'none',
+                    color: 'inherit',
+                  }}
+                >
+                  <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--color-text-dim)', marginBottom: '0.5rem' }}>
+                    {related.published_at_human} · {related.reading_time} min read
+                  </p>
+                  <h3 style={{ fontSize: '1rem', fontWeight: 600, marginBottom: '0.5rem', color: 'var(--color-ink)' }}>
+                    {related.title}
+                  </h3>
+                  <p style={{ fontSize: '0.84rem', color: 'var(--color-text-dim)', marginBottom: '0.75rem' }}>
+                    {related.excerpt}
+                  </p>
+                  <span style={{ marginTop: 'auto', fontSize: '0.82rem', fontWeight: 600, color: 'var(--color-red-bright)' }}>
+                    Read article →
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </App>
   );

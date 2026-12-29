@@ -18,8 +18,11 @@ class ProductController extends Controller
 {
     public function __construct(private readonly CheckoutService $checkout) {}
 
-    public function index()
+    public function index(Request $request)
     {
+        $search = trim($request->string('q')->toString());
+        $sort = $request->string('sort')->toString();
+
         // Count in the database rather than loading every product to group it
         // in PHP; only one representative image per category is needed for the
         // preview tile.
@@ -30,28 +33,71 @@ class ProductController extends Controller
             ->orderBy('category')
             ->pluck('aggregate', 'category');
 
+        $products = null;
+        if ($search !== '' || $sort !== '') {
+            $query = Product::query();
+
+            if ($search !== '') {
+                $like = '%'.$search.'%';
+                $query->where(function ($sub) use ($like) {
+                    $sub->where('name', 'like', $like)
+                        ->orWhere('description', 'like', $like)
+                        ->orWhere('category', 'like', $like);
+                });
+            }
+
+            $this->applySort($query, $sort);
+
+            $products = $query
+                ->paginate(24)
+                ->withQueryString()
+                ->through(fn (Product $product) => $this->productSummary($product));
+        }
+
         return Inertia::render('Products/Index', [
             'categories' => $categories,
             'previews' => $this->categoryPreviewImages($categories->keys()),
+            'products' => $products,
+            'filters' => [
+                'q' => $search,
+                'sort' => in_array($sort, ['latest', 'price_asc', 'price_desc', 'name'], true) ? $sort : 'latest',
+            ],
         ]);
     }
 
-    public function category(string $category)
+    public function category(Request $request, string $category)
     {
-        $products = Product::query()
-            ->where('category', $category)
-            ->latest('id')
+        $search = trim($request->string('q')->toString());
+        $sort = $request->string('sort')->toString();
+
+        $query = Product::query()->where('category', $category);
+
+        if ($search !== '') {
+            $like = '%'.$search.'%';
+            $query->where(function ($sub) use ($like) {
+                $sub->where('name', 'like', $like)
+                    ->orWhere('description', 'like', $like);
+            });
+        }
+
+        $this->applySort($query, $sort);
+
+        $products = $query
             ->paginate(24)
             ->withQueryString()
             ->through(fn (Product $product) => $this->productSummary($product));
 
-        if ($products->isEmpty()) {
+        if ($products->isEmpty() && $search === '') {
             abort(404);
         }
 
         return Inertia::render('Products/Category', [
             'products' => $products,
             'category' => $category,
+            'filters' => [
+                'q' => $search,
+                'sort' => in_array($sort, ['latest', 'price_asc', 'price_desc', 'name'], true) ? $sort : 'latest',
+            ],
         ]);
     }
 
@@ -116,6 +162,41 @@ class ProductController extends Controller
         ]);
     }
 
+    public function updateCart(Request $request, string $slug): RedirectResponse
+    {
+        $product = Product::where('slug', $slug)->firstOrFail();
+        $validated = $request->validate([
+            'quantity' => ['required', 'integer'],
+        ]);
+
+        $cart = $this->cartFromSession();
+        $quantity = (int) $validated['quantity'];
+
+        if ($quantity <= 0) {
+            unset($cart[$slug]);
+            $request->session()->put('cart', $cart);
+
+            return redirect()->route('products.cart')->with('success', 'Removed '.$product->name.' from cart.');
+        }
+
+        if (! $product->isPurchasable()) {
+            return redirect()->route('products.cart')->with('error', $product->name.' is currently available on request only.');
+        }
+
+        if ($quantity > CheckoutService::MAX_QUANTITY_PER_LINE) {
+            return redirect()->route('products.cart')->with('error', sprintf(
+                'You can order at most %d of %s.',
+                CheckoutService::MAX_QUANTITY_PER_LINE,
+                $product->name
+            ));
+        }
+
+        $cart[$slug] = ['quantity' => $quantity];
+        $request->session()->put('cart', $cart);
+
+        return redirect()->route('products.cart')->with('success', 'Updated quantity for '.$product->name.'.');
+    }
+
     public function removeFromCart(Request $request, string $slug): RedirectResponse
     {
         $cart = $this->cartFromSession();
@@ -124,6 +205,13 @@ class ProductController extends Controller
         $request->session()->put('cart', $cart);
 
         return redirect()->route('products.cart')->with('success', 'Removed from cart.');
+    }
+
+    public function clearCart(Request $request): RedirectResponse
+    {
+        $request->session()->forget('cart');
+
+        return redirect()->route('products.cart')->with('success', 'Cart cleared.');
     }
 
     /**
@@ -303,6 +391,16 @@ class ProductController extends Controller
      * The storefront fields a product page needs, resolved through the model
      * accessors so prices and image URLs cannot drift from the database.
      */
+    private function applySort($query, string $sort): void
+    {
+        match ($sort) {
+            'price_asc' => $query->orderByRaw('CASE WHEN price IS NULL THEN 1 ELSE 0 END')->orderBy('price'),
+            'price_desc' => $query->orderByRaw('CASE WHEN price IS NULL THEN 1 ELSE 0 END')->orderByDesc('price'),
+            'name' => $query->orderBy('name'),
+            default => $query->latest('id'),
+        };
+    }
+
     private function productSummary(Product $product): array
     {
         return [

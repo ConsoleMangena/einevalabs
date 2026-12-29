@@ -27,6 +27,7 @@ Route::post('/newsletter/subscribe', [NewsletterController::class, 'subscribe'])
     ->name('newsletter.subscribe');
 
 Route::get('/blog', [PostController::class, 'index'])->name('posts.index');
+Route::get('/blog/feed.xml', [PostController::class, 'feed'])->name('posts.feed');
 Route::get('/blog/{post:slug}', [PostController::class, 'show'])->name('posts.show');
 
 /*
@@ -38,7 +39,9 @@ Route::post('/store/{slug}/add-to-cart', [ProductController::class, 'addToCart']
     ->middleware('throttle:add-to-cart')
     ->name('products.addToCart');
 Route::get('/cart', [ProductController::class, 'cart'])->name('products.cart');
+Route::post('/cart/update/{slug}', [ProductController::class, 'updateCart'])->name('products.updateCart');
 Route::post('/cart/remove/{slug}', [ProductController::class, 'removeFromCart'])->name('products.removeFromCart');
+Route::post('/cart/clear', [ProductController::class, 'clearCart'])->name('products.clearCart');
 Route::post('/checkout', [ProductController::class, 'checkout'])
     ->middleware('throttle:checkout')
     ->name('checkout');
