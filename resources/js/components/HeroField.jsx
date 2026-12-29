@@ -20,11 +20,11 @@
 
 import { useEffect, useRef } from 'react';
 
-/* styles.css palette, repeated numerically because WebGL cannot read CSS vars
-   here without a per-frame getComputedStyle. Paper, ink, brand red. */
-const PAPER = 0xfbfbf8;
-const INK = 0x07070b;
-const RED = 0xff5a5f;
+/* Dark command-banner palette: matte jet black ground, crisp silver/white
+   traces, and precision crimson highlight nodes. */
+const PAPER = 0x0a0a0a;
+const INK = 0xd4d4d8;
+const RED = 0xe01e26;
 
 const NODE_COUNT = 150;
 const RED_COUNT = 7;
@@ -158,16 +158,16 @@ function createField(THREE, mount, hero, hoverMq) {
     sizeAttenuation: true,
     map: dot,
     transparent: true,
-    opacity: 0.55,
+    opacity: 0.5,
     depthWrite: false,
   });
   const redMaterial = new THREE.PointsMaterial({
     color: RED,
-    size: 0.016,
+    size: 0.018,
     sizeAttenuation: true,
     map: dot,
     transparent: true,
-    opacity: 0.9,
+    opacity: 0.95,
     depthWrite: false,
   });
 
@@ -195,7 +195,7 @@ function createField(THREE, mount, hero, hoverMq) {
   const lineMaterial = new THREE.LineBasicMaterial({
     vertexColors: true,
     transparent: true,
-    opacity: 0.3,
+    opacity: 0.28,
     depthWrite: false,
   });
   const lines = new THREE.LineSegments(lineGeo, lineMaterial);

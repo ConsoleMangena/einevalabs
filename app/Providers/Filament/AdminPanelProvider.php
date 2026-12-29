@@ -28,9 +28,13 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('EINEVA Labs')
+            ->brandLogo(asset('assets/logo/logo-mark.png'))
+            ->darkModeBrandLogo(asset('assets/logo/logo-mark-dark.png'))
+            ->brandLogoHeight('2rem')
+            ->favicon(asset('assets/logo/favicon-32.png'))
             ->font('DM Sans')
             ->colors([
-                'primary' => '#FF5A5F', // Airbnb Rausch
+                'primary' => '#E01E26',
             ])
             ->navigationGroups([
                 NavigationGroup::make('Store'),

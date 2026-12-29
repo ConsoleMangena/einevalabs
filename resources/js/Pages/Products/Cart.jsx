@@ -1,5 +1,6 @@
 import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import App from '@/Layouts/App';
+import PageBanner from '@/components/PageBanner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -23,7 +24,16 @@ export default function Cart({ items, total }) {
   const money = (n) => `$${Number(n).toFixed(2)}`;
 
   return (
-    <App>
+    <App
+      hero={
+        <PageBanner
+          backHref="/store"
+          backLabel="Continue Shopping"
+          eyebrow="Marketplace"
+          title="Your Cart"
+        />
+      }
+    >
       <Head
         title="Cart - EINEVA Marketplace"
         description="Your selected items from EINEVA Marketplace store"
@@ -33,26 +43,21 @@ export default function Cart({ items, total }) {
 
       <div className="cart-container">
         {items.length === 0 ? (
-          <>
-            <h1 className="page-title" style={{ marginBottom: '2rem' }}>Your Cart</h1>
-            <Card className="cart-empty">
-              <ShoppingCart size={52} strokeWidth={1.5} style={{ display: 'block', margin: '0 auto 1rem' }} aria-hidden="true" />
-              <p className="cart-empty-title">Your cart is empty</p>
-              <p className="cart-empty-text">Nothing in it yet. Browse the marketplace and add a product to start a checkout.</p>
-              <Button asChild className="mt-4">
-                <Link href="/store">Browse the marketplace</Link>
-              </Button>
-            </Card>
-          </>
+          <Card className="cart-empty">
+            <ShoppingCart size={52} strokeWidth={1.5} style={{ display: 'block', margin: '0 auto 1rem' }} aria-hidden="true" />
+            <p className="cart-empty-title">Your cart is empty</p>
+            <p className="cart-empty-text">Nothing in it yet. Browse the marketplace and add a product to start a checkout.</p>
+            <Button asChild className="mt-4">
+              <Link href="/store">Browse the marketplace</Link>
+            </Button>
+          </Card>
         ) : (
           <>
-            <h1 className="page-title" style={{ marginBottom: '2rem' }}>Your Cart</h1>
-
             <div>
               {items.map(({ product, quantity, line_total }) => (
                 <div className="cart-item" key={product.slug}>
                   <img
-                    src={product.image_url || '/assets/logo/einevalabs.png'}
+                    src={product.image_url || '/assets/logo/logo-mark.png'}
                     alt=""
                     className="cart-item-image"
                     loading="lazy"
@@ -107,7 +112,7 @@ export default function Cart({ items, total }) {
                       placeholder="you@example.com"
                       required
                     />
-                    {checkout.errors.customer_email && <p className="text-sm" style={{ color: '#E0484D' }}>{checkout.errors.customer_email}</p>}
+                    {checkout.errors.customer_email && <p className="text-sm" style={{ color: 'var(--color-red-bright)' }}>{checkout.errors.customer_email}</p>}
                   </div>
                   <Button type="submit" className="w-full" disabled={checkout.processing}>
                     Proceed to Checkout

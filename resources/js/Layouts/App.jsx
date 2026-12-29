@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, usePage, useForm } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { ShoppingCart, Menu, ArrowUpRight, ArrowRight } from 'lucide-react';
 import { toast } from 'sonner';
 import { useScrolledHeader } from '@/lib/motion';
@@ -11,76 +11,77 @@ import {
   SheetTrigger,
   SheetClose,
 } from '@/components/ui/sheet';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Toaster } from '@/components/ui/sonner';
+import ThemeToggle from '@/components/ThemeToggle';
+import { useTheme } from '@/lib/theme';
 
 const NAV = [
   { href: '/', name: 'home', label: 'Home' },
-  { href: '/about', name: 'about', label: 'About' },
   { href: '/services', name: 'services', label: 'Services' },
   { href: '/projects', name: 'projects', label: 'Projects' },
+  { href: '/about', name: 'about', label: 'About' },
   { href: '/team', name: 'team', label: 'Team' },
   { href: '/blog', name: 'posts.index', label: 'Blog', prefix: '/blog', plain: true },
   { href: '/contact', name: 'contact', label: 'Contact' },
 ];
 
-/* Blade-rendered destinations are not Inertia pages, so those links use a
-   plain anchor (full page load) instead of an Inertia visit. */
 function NavAnchor({ item, children, ...props }) {
   if (item.plain) return <a href={item.href} {...props}>{children}</a>;
   return <Link href={item.href} prefetch {...props}>{children}</Link>;
 }
 
-function Brand({ className = '' }) {
+function Brand({ dark = false }) {
   return (
-    <Link href="/" className={`m-brand ${className}`} aria-label="EINEVA Labs home">
-      <img src="/assets/logo/einevalabs.png" alt="" width="26" height="26" />
+    <Link href="/" className={`el-brand ${dark ? 'el-brand--dark' : ''}`} aria-label="EINEVA Labs home">
+      <img
+        src={dark ? '/assets/logo/logo-mark-dark.png' : '/assets/logo/logo-mark.png'}
+        alt=""
+        width="30"
+        height="30"
+      />
       <span>
-        EINEVA <strong>LABS</strong>
+        <strong>EINEVA</strong> LABS
       </span>
     </Link>
   );
 }
 
-export default function App({ children }) {
+export default function App({ children, hero = null, flush = false }) {
   const { cartCount, flash } = usePage().props;
   const pageUrl = usePage().url;
   const [open, setOpen] = useState(false);
-  /* Header scroll state: a passive, rAF-throttled listener from lib/motion.
-     `is-scrolled` only firms the background and the bottom hairline, so the
-     bar keeps its height and the page never shifts when it flips. */
-  const scrolled = useScrolledHeader(40);
+  const scrolled = useScrolledHeader(24);
+  const { isDark } = useTheme();
 
   useEffect(() => {
     if (flash?.success) toast.success(flash.success);
     if (flash?.error) toast.error(flash.error);
   }, [flash?.success, flash?.error]);
 
-  const news = useForm({ email: '', botcheck: '' });
-  const subscribe = (e) => {
-    e.preventDefault();
-    news.post('/newsletter/subscribe', { preserveScroll: true });
-  };
-
-  const isActive = (item) => (item.prefix ? pageUrl.startsWith(item.prefix) : pageUrl === item.href || pageUrl.startsWith(item.href + '?'));
+  const isActive = (item) =>
+    item.prefix
+      ? pageUrl.startsWith(item.prefix)
+      : item.href === '/'
+        ? pageUrl === '/' || pageUrl.startsWith('/?')
+        : pageUrl === item.href || pageUrl.startsWith(item.href + '?') || pageUrl.startsWith(item.href + '/');
 
   return (
     <>
-      {/* Keyboard users get here first: off-screen until it takes focus. */}
       <a href="#main-content" className="skip-link">Skip to content</a>
 
-      <header className={scrolled ? 'site-header is-scrolled' : 'site-header'} data-scrolled={scrolled ? 'true' : 'false'}>
-        <div className="m-bar">
-          <Brand />
+      <header
+        className={scrolled ? 'el-topbar is-scrolled' : 'el-topbar'}
+        data-scrolled={scrolled ? 'true' : 'false'}
+      >
+        <div className="el-topbar-inner">
+          <Brand dark={isDark} />
 
-          {/* Desktop navigation: one hairline cell per destination */}
-          <nav className="flex items-stretch max-lg:hidden" aria-label="Main">
+          <nav className="el-nav" aria-label="Main">
             {NAV.map((item) => (
               <NavAnchor
                 key={item.name}
                 item={item}
-                className="m-barcell"
+                className="el-nav-link"
                 aria-current={isActive(item) ? 'page' : undefined}
               >
                 {item.label}
@@ -88,32 +89,35 @@ export default function App({ children }) {
             ))}
           </nav>
 
-          <div className="m-bar-end">
-            <a href="/contact" className="m-barcell max-md:hidden">Get in touch</a>
+          <div className="el-topbar-end">
+            <a href="/store" className="el-topbar-textlink">Marketplace</a>
 
             {cartCount > 0 && (
-              <a href="/cart" className="m-iconbtn m-iconbtn--mobile" aria-label={`Cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}>
-                <ShoppingCart size={17} strokeWidth={2} aria-hidden="true" />
-                <span aria-hidden="true" className="text-[0.7rem] font-medium">{cartCount}</span>
+              <a
+                href="/cart"
+                className="el-topbar-cart"
+                aria-label={`Cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}
+              >
+                <ShoppingCart size={16} strokeWidth={2} aria-hidden="true" />
+                <span aria-hidden="true">{cartCount}</span>
               </a>
             )}
 
-            <a href="/store" className="m-cta m-cta--bar" aria-label="EINEVA Marketplace, EINEVA Labs store">
-              Marketplace
+            <Link href="/contact" className="el-topbar-cta">
+              Get in touch
               <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
-            </a>
+            </Link>
 
-            {/* Mobile navigation */}
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
-                <button type="button" className="m-iconbtn m-iconbtn--mobile" aria-label="Open navigation menu">
+                <button type="button" className="el-topbar-menu" aria-label="Open navigation menu">
                   <Menu size={20} aria-hidden="true" />
                 </button>
               </SheetTrigger>
               <SheetContent side="right" className="w-80">
                 <SheetHeader>
                   <SheetTitle>
-                    <Brand />
+                    <Brand dark={isDark} />
                   </SheetTitle>
                 </SheetHeader>
                 <nav className="flex flex-col px-6 pb-6" aria-label="Mobile">
@@ -122,7 +126,7 @@ export default function App({ children }) {
                       <NavAnchor
                         item={item}
                         aria-current={isActive(item) ? 'page' : undefined}
-                        className={`m-rail-item ${isActive(item) ? 'bg-background!' : ''}`}
+                        className="el-mobile-link"
                       >
                         {item.label}
                         <ArrowRight size={14} aria-hidden="true" />
@@ -130,31 +134,48 @@ export default function App({ children }) {
                     </SheetClose>
                   ))}
                   <SheetClose asChild>
-                    <a href="/store" className="m-cta mt-4 justify-center py-3">
+                    <a href="/store" className="el-mobile-link">
                       Marketplace
-                      <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
+                      <ArrowRight size={14} aria-hidden="true" />
                     </a>
+                  </SheetClose>
+                  <SheetClose asChild>
+                    <Link
+                      href="/contact"
+                      className="el-btn-crimson mt-5 justify-center"
+                      style={{ height: 42 }}
+                    >
+                      Get in touch
+                      <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
+                    </Link>
                   </SheetClose>
                 </nav>
               </SheetContent>
             </Sheet>
+
+            <ThemeToggle />
           </div>
         </div>
       </header>
 
-      <div className="container">
+      {hero}
+
+      <div className={flush ? 'el-shell el-shell--flush' : 'el-shell'}>
         <main id="main-content" tabIndex={-1}>
           {children}
         </main>
+      </div>
 
-        <footer className="site-footer m-band--ink" style={{ marginTop: 0 }}>
-          <div className="m-footer">
+      <footer className="el-footer">
+        <div className="el-footer-inner">
+          <div className="el-footer-grid">
             <div>
-              <Brand />
-              <p style={{ marginTop: '1rem', fontSize: '0.9rem', lineHeight: 1.6, color: 'rgba(251,251,248,0.62)', maxWidth: '34ch' }}>
-                Technology research, engineering and visualisation for Africa.
+              <Brand dark />
+              <p className="el-footer-tagline">Secure Systems. Spatial Intelligence.</p>
+              <p className="el-footer-blurb">
+                Software engineering, cybersecurity, GIS, remote sensing, and tracking systems for organizations worldwide.
               </p>
-              <div className="social mt-6 flex gap-2.5" aria-label="Social media links">
+              <div className="el-footer-social" aria-label="Social media links">
                 <a href="https://www.linkedin.com/in/consolemangena404/" target="_blank" rel="noopener" aria-label="LinkedIn">
                   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
                 </a>
@@ -168,25 +189,35 @@ export default function App({ children }) {
             </div>
 
             <div>
-              <h4>Pages</h4>
-              <ul className="mt-4 flex list-none flex-col gap-3 p-0" style={{ fontSize: '0.9rem', color: 'rgba(251,251,248,0.82)' }}>
-                <li><Link href="/about">About</Link></li>
-                <li><Link href="/services">Services</Link></li>
-                <li><Link href="/projects">Projects</Link></li>
-                <li><a href="/store">Marketplace</a></li>
-                <li><a href="/blog">Blog</a></li>
-                <li><Link href="/ethics">Ethics</Link></li>
+              <h4 className="el-footer-heading">Services</h4>
+              <ul className="el-footer-list">
+                <li><Link href="/services#dept-software">Software Engineering</Link></li>
+                <li><Link href="/services#dept-cyber">Cybersecurity</Link></li>
+                <li><Link href="/services#dept-gis">GIS Configuration</Link></li>
+                <li><Link href="/services#dept-remote-sensing">Remote Sensing</Link></li>
+                <li><Link href="/services#dept-tracking">Tracking Systems</Link></li>
               </ul>
             </div>
 
             <div>
-              <h4>Contact</h4>
-              <ul className="mt-4 flex list-none flex-col gap-3 p-0" style={{ fontSize: '0.9rem', color: 'rgba(251,251,248,0.82)' }}>
+              <h4 className="el-footer-heading">Company</h4>
+              <ul className="el-footer-list">
+                <li><Link href="/about">About</Link></li>
+                <li><Link href="/projects">Projects</Link></li>
+                <li><Link href="/team">Team</Link></li>
+                <li><a href="/store">Marketplace</a></li>
+                <li><a href="/blog">Blog</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="el-footer-heading">Contact</h4>
+              <ul className="el-footer-list">
                 <li><a href="mailto:info@eineva.co.zw">info@eineva.co.zw</a></li>
                 <li><a href="tel:+263789575175">+263 78 957 5175</a></li>
-                <li style={{ color: 'rgba(251,251,248,0.6)' }}>Gweru, Zimbabwe</li>
+                <li style={{ color: 'rgba(255,255,255,0.52)' }}>Gweru, Zimbabwe</li>
                 <li style={{ marginTop: '0.5rem' }}>
-                  <Link href="/contact" className="m-pill" style={{ height: 36, background: 'transparent', borderColor: 'rgba(251,251,248,0.24)', color: '#fbfbf8', fontSize: '0.82rem' }}>
+                  <Link href="/contact" className="el-btn-crimson" style={{ height: 38, padding: '0 1.05rem', fontSize: '0.82rem' }}>
                     Start a project
                     <ArrowUpRight size={14} strokeWidth={2.2} aria-hidden="true" />
                   </Link>
@@ -194,19 +225,27 @@ export default function App({ children }) {
               </ul>
             </div>
           </div>
+        </div>
 
-          <div className="m-footer-bottom">
-            <p style={{ margin: 0 }}>&copy; {new Date().getFullYear()} EINEVA Labs</p>
-            <div className="flex gap-6">
+        <div className="el-footer-bottom">
+          <div className="el-footer-bottom-inner">
+            <span>&copy; {new Date().getFullYear()} EINEVA Labs</span>
+            <div className="el-footer-bottom-links">
               <Link href="/privacy">Privacy</Link>
               <Link href="/ethics">Ethics</Link>
-              <Link href="/contact">Support</Link>
+              <Link href="/contact">Contact</Link>
             </div>
           </div>
-        </footer>
-      </div>
+        </div>
+      </footer>
 
-      <a href="https://wa.me/263789575175?text=Hello%20EINEVA%20Labs" target="_blank" rel="noopener" className="whatsapp-fab" aria-label="Chat with us on WhatsApp">
+      <a
+        href="https://wa.me/263789575175?text=Hello%20EINEVA%20Labs"
+        target="_blank"
+        rel="noopener"
+        className="whatsapp-fab"
+        aria-label="Chat with us on WhatsApp"
+      >
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" /></svg>
       </a>
 

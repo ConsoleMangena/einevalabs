@@ -1,11 +1,19 @@
 import { Head, Link } from '@inertiajs/react';
 import App from '@/Layouts/App';
+import PageBanner from '@/components/PageBanner';
 import { Button } from '@/components/ui/button';
 import { Clock, XCircle } from 'lucide-react';
 
 export default function Pending({ order, referenceNumber, failed = false }) {
   return (
-    <App>
+    <App
+      hero={
+        <PageBanner
+          eyebrow="Order Status"
+          title={failed ? 'Payment not completed' : 'Confirming your payment'}
+        />
+      }
+    >
       <Head
         title={(failed ? 'Payment not completed' : 'Confirming your payment') + ' - EINEVA Marketplace'}
         description={failed ? 'The payment provider reported that the payment was not completed.' : 'We are confirming your payment with the provider.'}
@@ -23,10 +31,6 @@ export default function Pending({ order, referenceNumber, failed = false }) {
           }}>
             {failed ? <XCircle size={34} aria-hidden="true" /> : <Clock size={34} aria-hidden="true" />}
           </div>
-
-          <h1 style={{ marginBottom: '0.5rem', fontSize: '1.75rem', fontFamily: 'var(--font-heading)' }}>
-            {failed ? 'Payment not completed' : 'Confirming your payment'}
-          </h1>
 
           {failed ? (
             <p style={{ color: 'var(--color-text-dim)', marginBottom: '1.5rem', lineHeight: 1.6 }}>

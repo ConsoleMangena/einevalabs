@@ -1,26 +1,31 @@
 import { Head, Link } from '@inertiajs/react';
 import App from '@/Layouts/App';
+import PageBanner from '@/components/PageBanner';
 import Pagination from '@/components/Pagination';
 
 export default function PostsIndex({ posts }) {
   return (
-    <App>
+    <App
+      hero={
+        <PageBanner
+          eyebrow="Engineering Notes"
+          title="Field Notes & Blog"
+          subtitle="Notes across software engineering, cybersecurity, open-source GIS, satellite remote sensing, and fleet telemetry."
+        />
+      }
+    >
       <Head
-        title="Blog"
-        description="Cybersecurity research, threat intelligence and security engineering writing from EINEVA Labs."
+        title="Field Notes & Blog"
+        description="Engineering notes across software, cybersecurity, GIS configuration, Sentinel-2 remote sensing, and fleet tracking from EINEVA Labs."
       >
         <link rel="canonical" href="https://eineva.co.zw/blog" />
         <meta property="og:url" content="https://eineva.co.zw/blog" />
-        <meta property="og:title" content="Blog - EINEVA Labs" />
-        <meta property="og:description" content="Cybersecurity research, threat intelligence and field notes from EINEVA Labs." />
+        <meta property="og:title" content="Field Notes & Blog - EINEVA Labs" />
+        <meta property="og:description" content="Engineering notes across software, cybersecurity, GIS, remote sensing, and fleet telemetry from EINEVA Labs." />
         <meta property="og:image" content="https://eineva.co.zw/assets/images/og/og-blog.png" />
       </Head>
 
       <div className="blog-container">
-        <div className="blog-header">
-          <h1 className="blog-title">Our Blog</h1>
-          <p className="blog-subtitle">Cybersecurity research, threat intelligence and field notes.</p>
-        </div>
 
         <div className="posts-grid">
           {posts.data.length === 0 && (

@@ -1,11 +1,20 @@
 import { Head, Link } from '@inertiajs/react';
 import App from '@/Layouts/App';
+import PageBanner from '@/components/PageBanner';
 import { Button } from '@/components/ui/button';
 import { CheckCircle2, ArrowLeft } from 'lucide-react';
 
 export default function CheckoutSuccess({ order, total }) {
   return (
-    <App>
+    <App
+      hero={
+        <PageBanner
+          eyebrow="Order Confirmed"
+          title="Payment confirmed"
+          subtitle="Your payment was verified with our payment provider. Thank you."
+        />
+      }
+    >
       <Head
         title="Order confirmed - EINEVA Marketplace"
         description="Your order has been received and payment confirmed."
@@ -21,11 +30,6 @@ export default function CheckoutSuccess({ order, total }) {
           }}>
             <CheckCircle2 size={40} aria-hidden="true" />
           </div>
-
-          <h1 style={{ marginBottom: '0.5rem', fontSize: '2rem', fontFamily: 'var(--font-heading)' }}>Payment confirmed</h1>
-          <p style={{ color: 'var(--color-text-dim)', marginBottom: '2rem', fontSize: '1.1rem' }}>
-            Your payment was verified with our payment provider. Thank you.
-          </p>
 
           <div style={{ display: 'inline-block', padding: '1rem 2rem', background: 'rgba(127,127,127,0.06)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--color-border)', margin: '0 auto 2rem' }}>
             <span style={{ fontSize: '0.9rem', color: 'var(--color-text-dim)', textTransform: 'uppercase', letterSpacing: 1, display: 'block', marginBottom: '0.25rem' }}>Total paid</span>
@@ -47,8 +51,7 @@ export default function CheckoutSuccess({ order, total }) {
             <dd style={{ margin: 0 }}>
               {(order.items || []).map((item, i) => (
                 <div key={i}>
-                  {item.quantity ?? 0} &times; {item.name ?? 'Item'}
-                  &mdash; {order.currency} {Number(item.line_total ?? 0).toFixed(2)}
+                  {item.quantity ?? 0} &times; {item.name ?? 'Item'}: {order.currency} {Number(item.line_total ?? 0).toFixed(2)}
                 </div>
               ))}
             </dd>

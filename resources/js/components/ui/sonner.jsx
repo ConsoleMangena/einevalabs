@@ -1,10 +1,13 @@
 import { Toaster as SonnerToaster } from 'sonner';
+import { useTheme } from '@/lib/theme';
 
 function Toaster({ ...props }) {
+  const { theme } = useTheme();
+
   return (
     <SonnerToaster
       data-slot="toaster"
-      theme="light"
+      theme={theme}
       position="bottom-right"
       className="toaster group"
       style={{

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Head, Link, useForm } from '@inertiajs/react';
 import App from '@/Layouts/App';
+import PageBanner from '@/components/PageBanner';
 import { Button } from '@/components/ui/button';
 
 export default function ProductShow({ product }) {
@@ -17,7 +18,16 @@ export default function ProductShow({ product }) {
   const specs = Object.entries(product.specs || {});
 
   return (
-    <App>
+    <App
+      hero={
+        <PageBanner
+          backHref="/store"
+          backLabel="Back to Marketplace"
+          eyebrow={product.category}
+          title={product.name}
+        />
+      }
+    >
       <Head
         title={`${product.name} - EINEVA Marketplace`}
         description={(product.description || '').replace(/<[^>]*>/g, '').slice(0, 150)}
@@ -26,8 +36,6 @@ export default function ProductShow({ product }) {
       </Head>
 
       <div className="product-detail">
-        <Link href="/store" className="back-link">&larr; Back to EINEVA Marketplace</Link>
-
         <div className="detail-grid">
           <div className="detail-gallery">
             <div className="detail-image">

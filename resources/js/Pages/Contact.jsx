@@ -1,5 +1,6 @@
 import { Head, useForm, usePage } from '@inertiajs/react';
 import App from '@/Layouts/App';
+import PageBanner from '@/components/PageBanner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -12,19 +13,19 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { CONTACT_TOPICS, SITE } from '@/data/businessPlan';
 
-/* The three ways to reach the lab. Kept as data so the cards stay identical. */
 const CONTACT_INFO = [
   {
     label: 'Email',
-    value: <a href="mailto:info@eineva.co.zw">info@eineva.co.zw</a>,
+    value: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>,
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
     ),
   },
   {
-    label: 'Phone',
-    value: <a href="tel:+263789575175">+263 78 957 5175</a>,
+    label: 'Phone / WhatsApp',
+    value: <a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a>,
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
     ),
@@ -54,6 +55,14 @@ export default function Contact() {
 
   const news = useForm({ email: '', botcheck: '' });
 
+  const pickTopic = (topic) => {
+    form.setData((prev) => ({
+      ...prev,
+      department: topic.department,
+      subject: topic.subject,
+    }));
+  };
+
   const submit = (e) => {
     e.preventDefault();
     form.post('/contact', { preserveScroll: true });
@@ -64,25 +73,27 @@ export default function Contact() {
   };
 
   return (
-    <App>
+    <App
+      hero={
+        <PageBanner
+          eyebrow="Get In Touch"
+          title="Contact Us"
+          subtitle="Tell us what you are trying to solve and we will get back to you promptly."
+        />
+      }
+    >
       <Head
         title="Contact - EINEVA Labs"
-        description="Contact EINEVA Labs in Gweru, Zimbabwe for penetration testing and threat intelligence, custom software and API development, or immersive CGI & film — CGI/VFX, 3D/2D animation, films, VR/AR."
+        description="Contact EINEVA Labs in Gweru, Zimbabwe for software engineering, cybersecurity, GIS configuration, remote sensing, and tracking systems."
       >
         <link rel="canonical" href="https://eineva.co.zw/contact" />
         <meta property="og:url" content="https://eineva.co.zw/contact" />
         <meta property="og:title" content="Contact - EINEVA Labs" />
-        <meta property="og:description" content="Reach EINEVA Labs in Gweru, Zimbabwe for software engineering, immersive CGI & film and frontend work, or cybersecurity. Tell us what you need or describe the problem." />
+        <meta property="og:description" content="Reach EINEVA Labs in Gweru, Zimbabwe to discuss your project or request a quote." />
       </Head>
 
-      <div className="contact-hero">
-        <div className="hero-badge">Get In Touch</div>
-        <h1 className="page-title">Contact Us</h1>
-        <p className="page-sub">Tell us what you are trying to solve. We will tell you which part of the lab it needs.</p>
-      </div>
-
-      {/* Info Cards row */}
-      <div className="info-cards">
+      {/* Info Cards */}
+      <div className="info-cards" style={{ marginBottom: '2.5rem' }}>
         <div className="grid gap-4 md:grid-cols-3">
           {CONTACT_INFO.map((info) => (
             <Card className="info-card" key={info.label}>
@@ -94,42 +105,61 @@ export default function Contact() {
         </div>
       </div>
 
-      {/* Two-column: Form + Sidebar */}
+      {/* Main Form + Sidebar */}
       <div className="contact-main">
         <div className="row g-4">
           <div className="col-lg-7">
+            <div className="flex flex-wrap gap-2" style={{ marginBottom: '1rem' }} role="group" aria-label="Common solutions">
+              {CONTACT_TOPICS.map((topic) => {
+                const selected = form.data.subject === topic.subject && form.data.department === topic.department;
+                return (
+                  <button
+                    key={topic.label}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => pickTopic(topic)}
+                    className="el-quickpick"
+                    style={{ width: 'auto', padding: '0.45rem 0.85rem', borderRadius: 'var(--radius-sm)' }}
+                  >
+                    <span className="el-quickpick-label" style={{ fontSize: '0.8rem' }}>{topic.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
             <form className="contact-form" onSubmit={submit} aria-label="Send a message to EINEVA Labs">
               <p className="form-title">Send a message</p>
+
               <div className="row g-3">
                 <div className="col-sm-6">
                   <div className="field">
                     <Label htmlFor="contact-name">Name</Label>
                     <Input type="text" id="contact-name" name="name" placeholder="Your name" autoComplete="name" required value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} />
-                    {form.errors.name && <p className="text-sm" style={{ color: '#E0484D' }}>{form.errors.name}</p>}
+                    {form.errors.name && <p className="text-sm" style={{ color: 'var(--color-red-bright)' }}>{form.errors.name}</p>}
                   </div>
                 </div>
                 <div className="col-sm-6">
                   <div className="field">
                     <Label htmlFor="contact-email">Email</Label>
                     <Input type="email" id="contact-email" name="email" placeholder="your@email.com" autoComplete="email" required value={form.data.email} onChange={(e) => form.setData('email', e.target.value)} />
-                    {form.errors.email && <p className="text-sm" style={{ color: '#E0484D' }}>{form.errors.email}</p>}
+                    {form.errors.email && <p className="text-sm" style={{ color: 'var(--color-red-bright)' }}>{form.errors.email}</p>}
                   </div>
                 </div>
               </div>
               <div className="field">
-                <Label htmlFor="contact-department">What do you need? <span style={{ color: 'var(--color-text-muted)', fontWeight: 400 }}>(optional)</span></Label>
+                <Label htmlFor="contact-department">Service <span style={{ color: 'var(--color-text-muted)', fontWeight: 400 }}>(optional)</span></Label>
                 <Select
                   name="department"
                   value={form.data.department || '__none__'}
                   onValueChange={(v) => form.setData('department', v === '__none__' ? '' : v)}
                 >
-                  <SelectTrigger id="contact-department" aria-label="What do you need?">
-                    <SelectValue placeholder="Not sure / not specified" />
+                  <SelectTrigger id="contact-department" aria-label="Service">
+                    <SelectValue placeholder="Not sure yet" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="__none__">Not sure / not specified</SelectItem>
+                    <SelectItem value="__none__">Not sure yet</SelectItem>
                     {Object.values(departments || {}).map((d) => (
-                      <SelectItem key={d.slug} value={d.slug}>{d.label}: {d.blurb}</SelectItem>
+                      <SelectItem key={d.slug} value={d.slug}>{d.label}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
@@ -140,20 +170,22 @@ export default function Contact() {
               </div>
               <div className="field">
                 <Label htmlFor="contact-message">Message</Label>
-                <Textarea id="contact-message" name="message" placeholder="Tell us more..." required minLength={10} maxLength={5000} value={form.data.message} onChange={(e) => form.setData('message', e.target.value)} />
-                {form.errors.message && <p className="text-sm" style={{ color: '#E0484D' }}>{form.errors.message}</p>}
+                <Textarea id="contact-message" name="message" placeholder="Tell us about your project..." required minLength={10} maxLength={5000} value={form.data.message} onChange={(e) => form.setData('message', e.target.value)} />
+                {form.errors.message && <p className="text-sm" style={{ color: 'var(--color-red-bright)' }}>{form.errors.message}</p>}
               </div>
               <input type="checkbox" name="botcheck" className="hidden" readOnly tabIndex={-1} aria-hidden="true" />
               <Button type="submit" disabled={form.processing}>{form.processing ? 'Sending...' : 'Send message'}</Button>
             </form>
           </div>
           <div className="col-lg-5">
-            <div className="notice-card">
+            <div className="notice-card" style={{ borderTop: '3px solid var(--color-red)' }}>
               <p className="notice-label">Ready to engage</p>
-              <p>EINEVA Labs is fully operational and ready to engage. Pick what you need if you already know, otherwise just describe the problem and we will route it.</p>
+              <p style={{ marginBottom: 0 }}>
+                Serving organizations worldwide. Pick a service if you already know what you need, or simply describe the problem and we will route it to the right lead.
+              </p>
             </div>
 
-            <div className="hours-card">
+            <div className="hours-card" style={{ marginTop: '1.25rem' }}>
               <p className="hours-label">Response Hours</p>
               {[['Monday to Friday', '08:00 to 17:00'], ['Saturday', '09:00 to 13:00'], ['Emergency', '24/7']].map(([d, t]) => (
                 <div className="hours-row" key={d}>
@@ -163,15 +195,15 @@ export default function Contact() {
               ))}
             </div>
 
-            <div className="notice-card" style={{ marginTop: '1.5rem' }}>
-              <p className="notice-label">Subscribe to Newsletter</p>
-              <p style={{ marginBottom: '1rem', fontSize: '0.95rem' }}>Get research releases, project updates and lab news delivered directly to your inbox.</p>
+            <div className="notice-card" style={{ marginTop: '1.25rem' }}>
+              <p className="notice-label">Newsletter</p>
+              <p style={{ marginBottom: '0.85rem', fontSize: '0.92rem' }}>Updates on our software, security, and geospatial work.</p>
               <form onSubmit={subscribe} aria-label="Subscribe to newsletter">
                 <div className="field" style={{ marginBottom: '0.75rem' }}>
                   <Input type="email" name="email" aria-label="Email address" placeholder="your@email.com" required value={news.data.email} onChange={(e) => news.setData('email', e.target.value)} />
                 </div>
                 <input type="checkbox" name="botcheck" className="hidden" readOnly tabIndex={-1} aria-hidden="true" />
-                <Button type="submit" style={{ width: '100%', padding: '0.75rem', borderRadius: 8 }} disabled={news.processing}>Subscribe</Button>
+                <Button type="submit" style={{ width: '100%' }} disabled={news.processing}>Subscribe</Button>
               </form>
             </div>
           </div>

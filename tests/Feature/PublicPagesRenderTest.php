@@ -26,7 +26,7 @@ class PublicPagesRenderTest extends TestCase
      * The three departments are sections on one page rather than their own
      * routes, so this asserts all three headings render together.
      */
-    public function test_services_page_renders_all_three_departments(): void
+    public function test_services_page_renders_all_gisepartments(): void
     {
         // The department sections are rendered by the React page from its
         // bundle, so assert the page component; the copy itself lives in
@@ -59,8 +59,8 @@ class PublicPagesRenderTest extends TestCase
         // Asserted against config rather than a literal so renaming a capability in
         // config/departments.php does not require editing this test.
         $this->assertSame(
-            config('departments.three_d.label'),
-            (new ContactSubmission(['department' => 'three_d']))->departmentLabel()
+            config('departments.gis.label'),
+            (new ContactSubmission(['department' => 'gis']))->departmentLabel()
         );
         $this->assertNull((new ContactSubmission)->departmentLabel());
     }

@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import App from '@/Layouts/App';
+import PageBanner from '@/components/PageBanner';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 const SECTIONS = [
@@ -15,7 +16,7 @@ const SECTIONS = [
           to serve the defensive side.
         </p>
         <p>
-          We are a research lab, not an actor in the threat economy. We do not break into systems for
+          We are a technology and geospatial company, not an actor in the threat economy. We do not break into systems for
           access, do not sell access or data, do not deploy ransomware, and do not build tools intended to
           harm people or infrastructure. Everything we do is meant to leave a client stronger than we
           found it.
@@ -121,10 +122,7 @@ const SECTIONS = [
     title: '8. Legal and Professional Standards',
     body: (
       <p>
-        We operate in accordance with applicable law, including Zimbabwe's cybercrime legislation and the
-        laws of each jurisdiction in which an engagement is performed, and we work to align with recognised
-        professional standards and ethical codes in the security testing field. When a request would require
-        us to act outside the law, outside the agreed scope, or outside these commitments, we decline it.
+        We operate in accordance with applicable law, including Zimbabwe&apos;s cybercrime legislation and the laws of each jurisdiction in which an engagement is performed, and subcontract commercial drone capture strictly to CAAZ-certified operators (SI 271 of 2018). When a request would require us to act outside the law, agreed scope, or these commitments, we decline it.
       </p>
     ),
   },
@@ -157,7 +155,15 @@ const SECTIONS = [
 
 export default function Ethics() {
   return (
-    <App>
+    <App
+      hero={
+        <PageBanner
+          eyebrow="Policy · Updated December 2026"
+          title="Ethics & Responsible Security Policy"
+          subtitle="How we handle offensive and defensive security work and responsible engineering."
+        />
+      }
+    >
       <Head
         title="Ethics & Responsible Security Policy - EINEVA Labs"
         description="How EINEVA Labs handles offensive and defensive security work: authorisation, rules of engagement, responsible disclosure and firm limits."
@@ -166,13 +172,6 @@ export default function Ethics() {
         <meta property="og:url" content="https://eineva.co.zw/ethics" />
         <meta property="og:title" content="Ethics & Responsible Security Policy - EINEVA Labs" />
       </Head>
-
-      <div className="logo">
-        <img src="/assets/logo/einevalabs.png" alt="EINEVA Labs" width="150" height="150" loading="eager" style={{ maxWidth: '100%', height: 'auto', display: 'inline-block' }} />
-      </div>
-      <h1 className="page-title">Ethics &amp; Responsible Security Policy</h1>
-      <p className="page-sub">How we handle offensive and defensive security work</p>
-      <p className="legal-meta">Last updated: 29 September 2026</p>
 
       <Accordion type="multiple" defaultValue={SECTIONS.filter((s) => s.open).map((s) => s.title)}>
         {SECTIONS.map((s) => (

@@ -1,26 +1,28 @@
 import { Head, Link } from '@inertiajs/react';
 import App from '@/Layouts/App';
+import PageBanner from '@/components/PageBanner';
 import Pagination from '@/components/Pagination';
 import { Button } from '@/components/ui/button';
 
 export default function ProductsCategory({ products, category }) {
   return (
-    <App>
+    <App
+      hero={
+        <PageBanner
+          backHref="/store"
+          backLabel="Back to Marketplace"
+          eyebrow="Marketplace Category"
+          title={category}
+          subtitle={`Showing ${products.total} ${products.total === 1 ? 'item' : 'items'} in this category.`}
+        />
+      }
+    >
       <Head
         title={`${category} - EINEVA Marketplace`}
         description={`Browse ${category} at EINEVA Marketplace, the EINEVA Labs equipment store.`}
       >
         <link rel="canonical" href={`https://eineva.co.zw/store/category/${encodeURIComponent(category)}`} />
       </Head>
-
-      <Link href="/store" className="back-link">&larr; Back to EINEVA Marketplace</Link>
-
-      <div className="store-hero" style={{ padding: '3rem 1rem' }}>
-        <h1 className="page-title">{category}</h1>
-        <p className="page-sub">
-          Showing {products.total} {products.total === 1 ? 'item' : 'items'} in this category.
-        </p>
-      </div>
 
       <div className="product-grid">
         {products.data.map((product) => (

@@ -1,33 +1,39 @@
 import { Head, Link } from '@inertiajs/react';
 import App from '@/Layouts/App';
+import PageBanner from '@/components/PageBanner';
 
 const CATEGORY_DESCRIPTIONS = {
-  Workstations: 'Hardened laptops for field and lab use.',
-  Comms: 'Secured handsets for sensitive conversations.',
+  'Tracking Hardware': 'Industrial GPS trackers (Teltonika, Queclink), fuel probes & CAN-bus telemetry kits.',
+  'Field & Lab Hardware': 'Prototyping boards, IoT sensors, and geospatial field accessories.',
+  Workstations: 'Hardened laptops configured for security, GIS, and field engineering.',
+  Comms: 'Secured handsets and dual-SIM roaming gear for remote operations.',
   'Apparel & Accessories': 'EINEVA Labs apparel, drinkware, and desk gear.',
-  'Lab Hardware': 'Prototyping boards and network gear.',
+  'Lab Hardware': 'Prototyping boards, sensors, and network gear.',
 };
 
 export default function ProductsIndex({ categories, previews }) {
   const entries = Object.entries(categories || {});
 
   return (
-    <App>
+    <App
+      hero={
+        <PageBanner
+          eyebrow="Hardware & Field Equipment"
+          title="EINEVA Marketplace"
+          subtitle="GPS/IoT tracking hardware, fuel sensors, hardened workstations, secured comms, and field gear we deploy and trust."
+        />
+      }
+    >
       <Head
-        title="EINEVA Marketplace"
-        description="Hardened workstations, secured handsets, lab prototyping hardware, and apparel for security engineers, software developers, and creators."
+        title="EINEVA Marketplace - Hardware, Sensors & Field Gear"
+        description="Industrial GPS/IoT tracking hardware, fuel sensors, hardened workstations, secured handsets, and lab hardware from EINEVA Labs."
       >
         <link rel="canonical" href="https://eineva.co.zw/store" />
         <meta property="og:url" content="https://eineva.co.zw/store" />
         <meta property="og:title" content="EINEVA Marketplace - EINEVA Labs" />
-        <meta property="og:description" content="Gear we build on and trust in our own lab." />
+        <meta property="og:description" content="Tracking hardware, field gear, hardened workstations, and lab equipment deployed and trusted by EINEVA Labs." />
         <meta property="og:image" content="https://eineva.co.zw/assets/images/og/og-store.png" />
       </Head>
-
-      <div className="store-hero">
-        <h1 className="page-title">EINEVA Marketplace</h1>
-        <p className="page-sub">Gear we build on and trust in our own lab. Hardened workstations, secured handsets, prototyping hardware, and apparel for security engineers, software developers, and creators.</p>
-      </div>
 
       <div className="category-grid">
         {entries.length === 0 && (

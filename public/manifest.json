@@ -1,31 +1,31 @@
 {
   "name": "EINEVA Labs",
   "short_name": "EINEVA",
-  "description": "Africa's dedicated cybersecurity research and innovation laboratory.",
+  "description": "Eineva Labs is a technology and geospatial company providing software engineering, cybersecurity, GIS configuration, remote sensing, and tracking systems.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0a0a0f",
-  "theme_color": "#0a0a0f",
+  "background_color": "#0A0A0A",
+  "theme_color": "#E01E26",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/assets/images/logos/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "/assets/images/logos/favicon-round.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/assets/logo/einevalabs.png",
-      "sizes": "200x200",
+      "src": "/assets/logo/favicon-192.png",
+      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/assets/logo/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/logo/favicon-round.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

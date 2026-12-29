@@ -1,9 +1,18 @@
 import { Head } from '@inertiajs/react';
 import App from '@/Layouts/App';
+import PageBanner from '@/components/PageBanner';
 
 export default function Privacy() {
   return (
-    <App>
+    <App
+      hero={
+        <PageBanner
+          eyebrow="Legal · Updated December 2026"
+          title="Privacy Policy"
+          subtitle="How EINEVA Labs collects, uses, and protects your information."
+        />
+      }
+    >
       <Head
         title="Privacy Policy - EINEVA Labs"
         description="Privacy policy for EINEVA Labs - how we collect, use, and protect information when you visit our website or contact us."
@@ -11,92 +20,58 @@ export default function Privacy() {
         <link rel="canonical" href="https://eineva.co.zw/privacy" />
         <meta property="og:url" content="https://eineva.co.zw/privacy" />
         <meta property="og:title" content="Privacy Policy - EINEVA Labs" />
-        <meta property="og:description" content="How EINEVA Labs collects, uses, and protects your information." />
+        <meta property="og:description" content="How EINEVA Labs collects, secures, and protects your information." />
         <meta name="robots" content="index, follow" />
       </Head>
-
-      <div className="logo">
-        <img src="/assets/logo/einevalabs.png" alt="EINEVA Labs" width="150" height="150" loading="eager" style={{ maxWidth: '100%', height: 'auto', display: 'inline-block' }} />
-      </div>
-      <h1 className="page-title">Privacy Policy</h1>
-      <p className="legal-meta">Last updated: 5 June 2026</p>
 
       <div className="legal-section">
         <h2>1. Introduction</h2>
         <p>
-          EINEVA Labs ("we", "us", or "our") respects your privacy. This Privacy Policy
-          explains what information we collect when you visit <a href="https://eineva.co.zw">eineva.co.zw</a>,
-          how we use it, and the choices you have. By using the site, you agree to the practices
-          described here.
+          EINEVA Labs (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) respects your privacy. This policy explains what information we collect when you visit <a href="https://eineva.co.zw">eineva.co.zw</a>, place an order through the Marketplace, or contact our team.
         </p>
       </div>
 
       <div className="legal-section">
         <h2>2. Information We Collect</h2>
-        <p>We collect only the minimum information needed to operate the site and respond to you:</p>
         <ul>
-          <li><strong>Email address</strong> - if you submit the waitlist or contact form</li>
-          <li><strong>Name and message</strong> - if you send us a message via the contact form</li>
-          <li><strong>Standard server logs</strong> - IP address, browser type, referring page, and timestamps, retained by our hosting provider</li>
+          <li><strong>Contact &amp; Quote Forms:</strong> Name, email, selected service, subject, and message submitted through our enquiry forms.</li>
+          <li><strong>Newsletter Subscriptions:</strong> Email address submitted voluntarily for updates.</li>
+          <li><strong>Marketplace Orders:</strong> Email address for receipts and order fulfilment details handled via our payment processor (Pesepay); we do not store payment card or mobile-money credentials.</li>
+          <li><strong>Standard Server Logs:</strong> IP address, browser metadata, referrer, and timestamps retained to maintain security and diagnose technical issues.</li>
         </ul>
       </div>
 
       <div className="legal-section">
-        <h2>3. How We Use Your Information</h2>
-        <p>Information you provide is used to:</p>
+        <h2>3. How We Protect Information</h2>
         <ul>
-          <li>Notify you about EINEVA Labs updates and services</li>
-          <li>Respond to enquiries you send us through the contact form</li>
-          <li>Maintain basic site security and diagnose technical issues</li>
+          <li>Encrypted connections (TLS) across web and API traffic.</li>
+          <li>Access controls restricting enquiry and operational records to authorised staff.</li>
+          <li>Regular backups and server hardening across our hosting infrastructure.</li>
         </ul>
         <p>We do not sell, rent, or trade your personal information to third parties.</p>
       </div>
 
       <div className="legal-section">
         <h2>4. Third-Party Services</h2>
-        <p>Our site uses the following third-party services that may process data on our behalf:</p>
         <ul>
-          <li><strong>Web3Forms</strong> - processes contact and waitlist form submissions. See <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms' privacy policy</a>.</li>
-          <li><strong>Hosting provider</strong> - serves the website and stores standard request logs</li>
-          <li><strong>Social platforms</strong> - LinkedIn, Facebook, and GitHub load only when you click their links</li>
+          <li><strong>Google Analytics (GA4):</strong> Loaded on this website to understand aggregate traffic and page usage patterns. You can restrict analytics cookies via browser controls.</li>
+          <li><strong>Web3Forms:</strong> Processes outbound notification emails for contact and newsletter submissions (<a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms privacy policy</a>).</li>
+          <li><strong>Pesepay:</strong> Processes Marketplace checkout payments and verification callbacks.</li>
+          <li><strong>Hosting Provider:</strong> Serves the website and stores standard request logs.</li>
         </ul>
       </div>
 
       <div className="legal-section">
-        <h2>5. Cookies</h2>
+        <h2>5. Data Retention &amp; Your Rights</h2>
         <p>
-          Our site does not set tracking or marketing cookies. We do not use analytics or
-          advertising networks. Standard functional cookies may be set by our hosting provider
-          for load balancing and security.
+          We retain enquiry and newsletter records only as long as needed to respond to you or until you ask us to delete them. You can request a copy, correction, or deletion of your information, or unsubscribe at any time, by emailing <a href="mailto:info@eineva.co.zw">info@eineva.co.zw</a>.
         </p>
       </div>
 
       <div className="legal-section">
-        <h2>6. Data Retention</h2>
+        <h2>6. Contact</h2>
         <p>
-          We retain form submissions only as long as needed to fulfil the purpose you submitted
-          them for, or until you ask us to delete them. Server logs are retained according to
-          our hosting provider's standard retention policy.
-        </p>
-      </div>
-
-      <div className="legal-section">
-        <h2>7. Your Rights</h2>
-        <p>You can at any time:</p>
-        <ul>
-          <li>Request a copy of the personal data we hold about you</li>
-          <li>Ask us to correct or delete your data</li>
-          <li>Unsubscribe from our notifications</li>
-        </ul>
-        <p>To exercise any of these rights, email <a href="mailto:info@eineva.co.zw">info@eineva.co.zw</a>.</p>
-      </div>
-
-      <div className="legal-section">
-        <h2>8. Contact</h2>
-        <p>
-          If you have questions about this policy, contact us at
-          <a href="mailto:info@eineva.co.zw">info@eineva.co.zw</a> or
-          <a href="tel:+263789575175">+263 78 957 5175</a>. EINEVA Labs is based in Gweru, Zimbabwe.
+          EINEVA Labs · Gweru, Zimbabwe · <a href="mailto:info@eineva.co.zw">info@eineva.co.zw</a> · <a href="tel:+263789575175">+263 78 957 5175</a>.
         </p>
       </div>
     </App>

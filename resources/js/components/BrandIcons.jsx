@@ -1,12 +1,8 @@
 /* EINEVA Labs icon set.
 
-   Drawn in the same language as the logo in public/assets/logo: 45° angles,
-   miter joins, and circuit traces that finish in a node. Every icon is a
-   stroke drawing on a 24 grid, so it takes its colour from currentColor and
-   scales without a second asset.
-
-   Nothing here is fetched over the wire — they are inlined at build time and
-   hidden from assistive tech, so a decorative icon never reads aloud. */
+   Drawn in the same language as the official emblem in public/assets/logo:
+   45-degree geometry, miter joins, matte black structure, and crimson circuit
+   traces ending in open nodes. Inlined at build time — zero external requests. */
 
 function Svg({ size = 20, children, ...rest }) {
   return (
@@ -28,22 +24,16 @@ function Svg({ size = 20, children, ...rest }) {
   );
 }
 
-/* The house mark: the logo's red chevron with its circuit trace and node,
-   kept as SVG so it can sit inside a headline and still be crisp. */
+/* The official uploaded EINEVA Labs geometric emblem. */
 export function Mark({ className = 'm-mark' }) {
   return (
     <span className={className} aria-hidden="true">
-      <svg viewBox="0 0 32 32" fill="none" focusable="false">
-        <path d="M3.4 5.2h9.8L23 16 13.2 26.8H3.4L13.2 16z" fill="currentColor" />
-        <path d="M23 16h4.6" stroke="currentColor" strokeWidth="1.9" />
-        <circle cx="29.2" cy="16" r="1.9" fill="currentColor" />
-      </svg>
+      <img src="/assets/logo/logo-mark.png" alt="" width="64" height="64" loading="eager" />
     </span>
   );
 }
 
-/* Software engineering: angle brackets round a trace, the node on top like a
-   wire leaving the board. */
+/* Software engineering: angle brackets round a trace with node. */
 export function CodeIcon(props) {
   return (
     <Svg {...props}>
@@ -55,7 +45,7 @@ export function CodeIcon(props) {
   );
 }
 
-/* Immersive CGI & film: a wireframe volume, the thing we render. */
+/* Spatial / terrain wireframe: stacked elevation & vector geometry. */
 export function RenderIcon(props) {
   return (
     <Svg {...props}>
@@ -66,8 +56,31 @@ export function RenderIcon(props) {
   );
 }
 
-/* Cybersecurity: the shield, keyhole first, because we hold the line as well
-   as test it. */
+/* GIS configuration: spatial grid & parcel layers. */
+export function MapGridIcon(props) {
+  return (
+    <Svg {...props}>
+      <path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z" />
+      <path d="M9 4v14M15 6v14" strokeOpacity="0.65" />
+      <circle cx="12" cy="11.5" r="1.5" fill="currentColor" stroke="none" />
+    </Svg>
+  );
+}
+
+/* Remote sensing: orbital satellite sweep over earth grid. */
+export function SatelliteIcon(props) {
+  return (
+    <Svg {...props}>
+      <path d="M13.5 6.5l4 4-4 4-4-4 4-4z" />
+      <path d="M7.5 12.5L4 16l4 4 3.5-3.5" />
+      <path d="M16.5 4.5l3-2 2 2-2 3" />
+      <path d="M5 6a7 7 0 0 1 6-3" strokeOpacity="0.65" />
+      <circle cx="6.5" cy="8.5" r="1.2" fill="currentColor" stroke="none" />
+    </Svg>
+  );
+}
+
+/* Cybersecurity: shield with keyhole. */
 export function ShieldIcon(props) {
   return (
     <Svg {...props}>
@@ -78,7 +91,7 @@ export function ShieldIcon(props) {
   );
 }
 
-/* Assess: a surveyor's reticle — what we aim before we measure. */
+/* Discovery & scoping: surveyor reticle. */
 export function ScopeIcon(props) {
   return (
     <Svg {...props}>
@@ -89,7 +102,7 @@ export function ScopeIcon(props) {
   );
 }
 
-/* Build: two modules joined by a trace. */
+/* Build & prototype: two modules joined by a circuit trace. */
 export function BuildIcon(props) {
   return (
     <Svg {...props}>
@@ -100,8 +113,7 @@ export function BuildIcon(props) {
   );
 }
 
-/* Monitor & detect: a sweep across a watched perimeter. Open arcs, so it
-   cannot be mistaken for a clock face. */
+/* Remote monitoring: sweep across a watched perimeter. */
 export function RadarIcon(props) {
   return (
     <Svg {...props}>
@@ -113,7 +125,7 @@ export function RadarIcon(props) {
   );
 }
 
-/* Monitor & detect: telemetry, a trace that cannot flatline unnoticed. */
+/* Telemetry & tracking: live signal trace. */
 export function PulseIcon(props) {
   return (
     <Svg {...props}>
@@ -122,7 +134,7 @@ export function PulseIcon(props) {
   );
 }
 
-/* Respond & explain: the shield that comes back checked. */
+/* Hardened / verified operations: checked shield. */
 export function RespondIcon(props) {
   return (
     <Svg {...props}>

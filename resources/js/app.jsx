@@ -5,7 +5,7 @@ import { createInertiaApp } from '@inertiajs/react';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 
 createInertiaApp({
-    title: (title) => (title ? `${title} - EINEVA Labs` : 'EINEVA Labs | Software Engineering, Immersive CGI & Cybersecurity'),
+    title: (title) => (title ? `${title} - EINEVA Labs` : 'EINEVA Labs | Technology & Geospatial Company'),
     resolve: (name) =>
         resolvePageComponent(`./Pages/${name}.jsx`, import.meta.glob('./Pages/**/*.jsx')),
     setup({ el, App, props }) {

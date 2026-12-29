@@ -1,9 +1,19 @@
 import { Head, Link } from '@inertiajs/react';
 import App from '@/Layouts/App';
+import PageBanner from '@/components/PageBanner';
 
 export default function PostShow({ post }) {
   return (
-    <App>
+    <App
+      hero={
+        <PageBanner
+          backHref="/blog"
+          backLabel="Back to Blog"
+          eyebrow={post.published_at_human}
+          title={post.title}
+        />
+      }
+    >
       <Head
         title={post.title}
         description={post.excerpt || undefined}
@@ -16,19 +26,12 @@ export default function PostShow({ post }) {
       </Head>
 
       <div className="article-container">
-        <Link href="/blog" className="back-link">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" style={{ width: 20, height: 20, marginRight: 8 }}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
-          Back to Blog
-        </Link>
-
         <article>
-          <header className="article-header">
-            {post.image_url && <img src={post.image_url} alt={post.title} className="article-image" />}
-            <time className="article-date" dateTime={post.published_at}>
-              {post.published_at_human}
-            </time>
-            <h1 className="article-title">{post.title}</h1>
-          </header>
+          {post.image_url && (
+            <header className="article-header" style={{ borderBottom: 0, paddingBottom: 0 }}>
+              <img src={post.image_url} alt={post.title} className="article-image" />
+            </header>
+          )}
 
           {/* content_html comes from the CommonMark converter configured with
               html_input=escape and allow_unsafe_links=false, so no raw tag or
