@@ -72,6 +72,15 @@ class ProductController extends Controller
 
     public function category(Request $request, string $category)
     {
+        // The category was historically stored with a typo ("High Perfomance
+        // PC") and the misspelled URL is already indexed in search engines.
+        // Laravel urldecodes the path segment before it reaches this method,
+        // so this single comparison covers every encoding variant; send a
+        // permanent redirect to the corrected category name.
+        if ($category === 'High Perfomance PC') {
+            return redirect()->route('products.category', ['category' => 'High Performance PC'], 301);
+        }
+
         $search = trim($request->string('q')->toString());
         $sort = $request->string('sort')->toString();
 

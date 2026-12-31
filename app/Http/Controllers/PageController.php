@@ -85,33 +85,44 @@ class PageController extends Controller
      * XML sitemap for the public pages plus blog posts and store products.
      * Post/product URLs are wrapped defensively so the sitemap still renders
      * (with the static pages) if the database is unreachable.
+     *
+     * <changefreq> and <priority> are emitted nowhere: Google ignores both.
+     * <lastmod> appears only where a real date exists (posts and products,
+     * from their own timestamps); static pages and category URLs render
+     * <loc> only rather than a fabricated date.
      */
     public function sitemap()
     {
         $pages = [
-            ['loc' => route('home'), 'changefreq' => 'weekly', 'priority' => '1.0'],
-            ['loc' => route('about'), 'changefreq' => 'monthly', 'priority' => '0.8'],
-            ['loc' => route('services'), 'changefreq' => 'weekly', 'priority' => '0.9'],
-            ['loc' => route('projects'), 'changefreq' => 'weekly', 'priority' => '0.9'],
-            ['loc' => route('projects.sitesurveyor'), 'changefreq' => 'monthly', 'priority' => '0.8'],
-            ['loc' => route('team'), 'changefreq' => 'monthly', 'priority' => '0.7'],
-            ['loc' => route('contact'), 'changefreq' => 'monthly', 'priority' => '0.7'],
-            ['loc' => route('posts.index'), 'changefreq' => 'daily', 'priority' => '0.8'],
-            ['loc' => route('products.index'), 'changefreq' => 'daily', 'priority' => '0.8'],
-            ['loc' => route('privacy'), 'changefreq' => 'yearly', 'priority' => '0.3'],
-            ['loc' => route('ethics'), 'changefreq' => 'yearly', 'priority' => '0.3'],
+            ['loc' => route('home')],
+            ['loc' => route('about')],
+            ['loc' => route('services')],
+            ['loc' => route('projects')],
+            ['loc' => route('projects.sitesurveyor')],
+            ['loc' => route('team')],
+            ['loc' => route('contact')],
+            ['loc' => route('posts.index')],
+            ['loc' => route('products.index')],
+            ['loc' => route('privacy')],
+            ['loc' => route('ethics')],
         ];
 
         try {
             foreach (Post::query()->published()->latest('published_at')->get() as $post) {
-                $pages[] = ['loc' => route('posts.show', $post), 'lastmod' => optional($post->updated_at)->toDateString(), 'changefreq' => 'monthly', 'priority' => '0.7'];
+                $pages[] = [
+                    'loc' => route('posts.show', $post),
+                    'lastmod' => optional($post->updated_at ?? $post->published_at)->toDateString(),
+                ];
             }
             $categories = Product::query()->select('category')->distinct()->orderBy('category')->pluck('category');
             foreach ($categories as $category) {
-                $pages[] = ['loc' => route('products.category', ['category' => $category]), 'changefreq' => 'weekly', 'priority' => '0.7'];
+                $pages[] = ['loc' => route('products.category', ['category' => $category])];
             }
             foreach (Product::query()->latest()->get() as $product) {
-                $pages[] = ['loc' => route('products.show', $product), 'lastmod' => optional($product->updated_at)->toDateString(), 'changefreq' => 'weekly', 'priority' => '0.6'];
+                $pages[] = [
+                    'loc' => route('products.show', $product),
+                    'lastmod' => optional($product->updated_at)->toDateString(),
+                ];
             }
         } catch (\Throwable $e) {
             report($e);
