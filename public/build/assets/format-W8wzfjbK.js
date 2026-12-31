@@ -1,0 +1,1 @@
+function e(e,t=`USD`){return new Intl.NumberFormat(`en-US`,{style:`currency`,currency:t}).format(Number(e)||0)}export{e as t};
