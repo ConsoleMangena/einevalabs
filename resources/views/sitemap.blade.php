@@ -6,8 +6,6 @@
 @if(isset($page['lastmod']))
     <lastmod>{{ $page['lastmod'] }}</lastmod>
 @endif
-    <changefreq>{{ $page['changefreq'] }}</changefreq>
-    <priority>{{ $page['priority'] }}</priority>
   </url>
 @endforeach
 </urlset>
