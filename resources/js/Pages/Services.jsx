@@ -261,7 +261,7 @@ export default function Services() {
       }
     >
       <Head
-        title="Services - EINEVA Labs | Technology & Geospatial Company"
+        title="Software, Cybersecurity & GIS Services in Zimbabwe | EINEVA Labs"
         description={SITE.description}
       >
         <link rel="canonical" href="https://eineva.co.zw/services" />

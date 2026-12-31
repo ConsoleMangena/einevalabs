@@ -49,7 +49,7 @@ export default function ProductsCategory({ products, category, filters = { q: ''
       }
     >
       <Head
-        title={`${category} - EINEVA Marketplace`}
+        title={`${category} | EINEVA Marketplace`}
         description={`Browse ${category} at EINEVA Marketplace, the EINEVA Labs equipment store.`}
       >
         <link rel="canonical" href={`https://eineva.co.zw/store/category/${encodeURIComponent(category)}`} />

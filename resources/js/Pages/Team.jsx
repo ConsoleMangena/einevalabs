@@ -53,7 +53,7 @@ export default function Team() {
       }
     >
       <Head
-        title="Team - EINEVA Labs | Technology & Geospatial Company"
+        title="Meet the Team | EINEVA Labs Technology & Geospatial Experts"
         description={SITE.description}
       >
         <link rel="canonical" href="https://eineva.co.zw/team" />

@@ -14,7 +14,7 @@ export default function Privacy() {
       }
     >
       <Head
-        title="Privacy Policy - EINEVA Labs"
+        title="Privacy Policy | EINEVA Labs"
         description="Privacy policy for EINEVA Labs - how we collect, use, and protect information when you visit our website or contact us."
       >
         <link rel="canonical" href="https://eineva.co.zw/privacy" />

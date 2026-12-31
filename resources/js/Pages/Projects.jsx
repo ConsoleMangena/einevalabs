@@ -23,7 +23,7 @@ export default function Projects() {
       }
     >
       <Head
-        title="Projects - EINEVA Labs | Technology & Geospatial Systems"
+        title="Projects | EINEVA Labs Technology & Geospatial Systems"
         description={SITE.description}
       >
         <link rel="canonical" href="https://eineva.co.zw/projects" />

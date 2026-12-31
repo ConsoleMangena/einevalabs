@@ -62,7 +62,7 @@ export default function PostShow({ post, relatedPosts = [] }) {
       }
     >
       <Head
-        title={post.title}
+        title={`${post.title} | EINEVA Labs`}
         description={post.excerpt || undefined}
       >
         <link rel="canonical" href={articleUrl} />

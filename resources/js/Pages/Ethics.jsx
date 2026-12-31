@@ -165,7 +165,7 @@ export default function Ethics() {
       }
     >
       <Head
-        title="Ethics & Responsible Security Policy - EINEVA Labs"
+        title="Ethics & Responsible Security Policy | EINEVA Labs"
         description="How EINEVA Labs handles offensive and defensive security work: authorisation, rules of engagement, responsible disclosure and firm limits."
       >
         <link rel="canonical" href="https://eineva.co.zw/ethics" />

@@ -48,7 +48,7 @@ export default function SiteSurveyor() {
       }
     >
       <Head
-        title="SiteSurveyor Framework - EINEVA Labs"
+        title="SiteSurveyor Framework | EINEVA Labs Open-Source Surveying"
         description="SiteSurveyor Framework - An open-source surveying framework combining Tauri cross-platform performance, Rust & WebAssembly, Solana blockchain integrity, and OpenClaw AI automation."
       >
         <link rel="canonical" href="https://eineva.co.zw/projects/sitesurveyor" />

@@ -4,8 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EINEVA Labs | Technology &amp; Geospatial Company</title>
-  <meta name="description" content="Eineva Labs is a technology and geospatial company providing software engineering, cybersecurity, GIS configuration, remote sensing, and tracking systems that give organizations secure, real-time visibility over their operations and assets.">
+  @php($seo = \App\Support\Seo::resolve($page ?? []))
+  <title>{{ $seo['title'] }}</title>
+  <meta name="description" content="{{ $seo['description'] }}">
+  <link rel="canonical" href="{{ $seo['canonical'] }}">
   <meta name="author" content="EINEVA Labs">
   <meta name="theme-color" content="#0A0A0A">
   <script>
@@ -27,9 +29,9 @@
   </script>
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="{{ url()->current() }}">
-  <meta property="og:title" content="EINEVA Labs | Technology &amp; Geospatial Company">
-  <meta property="og:description" content="Eineva Labs is a technology and geospatial company providing software engineering, cybersecurity, GIS configuration, remote sensing, and tracking systems that give organizations secure, real-time visibility over their operations and assets.">
+  <meta property="og:url" content="{{ $seo['canonical'] }}">
+  <meta property="og:title" content="{{ $seo['title'] }}">
+  <meta property="og:description" content="{{ $seo['description'] }}">
   <meta property="og:image" content="{{ asset('assets/images/og-share.png') }}">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">

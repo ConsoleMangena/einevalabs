@@ -60,7 +60,7 @@ export default function ProductShow({ product, relatedProducts = [] }) {
       }
     >
       <Head
-        title={`${product.name} - EINEVA Marketplace`}
+        title={`${product.name} | EINEVA Marketplace`}
         description={plainDescription}
       >
         <link rel="canonical" href={productUrl} />

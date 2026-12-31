@@ -16,7 +16,7 @@ export default function PostsIndex({ posts }) {
       }
     >
       <Head
-        title="Field Notes & Blog"
+        title="Field Notes & Blog | EINEVA Labs Engineering Articles"
         description="Engineering notes across software, cybersecurity, GIS configuration, Sentinel-2 remote sensing, and fleet tracking from EINEVA Labs."
       >
         <link rel="canonical" href="https://eineva.co.zw/blog" />

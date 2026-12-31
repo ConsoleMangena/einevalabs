@@ -83,7 +83,7 @@ export default function Contact() {
       }
     >
       <Head
-        title="Contact - EINEVA Labs"
+        title="Contact EINEVA Labs | Software, GIS & Security, Zimbabwe"
         description="Contact EINEVA Labs in Zimbabwe for software engineering, cybersecurity, GIS configuration, remote sensing, and tracking systems."
       >
         <link rel="canonical" href="https://eineva.co.zw/contact" />

@@ -34,7 +34,7 @@ export default function About() {
       }
     >
       <Head
-        title="About - EINEVA Labs | Technology & Geospatial Company"
+        title="About EINEVA Labs | Tech & Geospatial Company, Zimbabwe"
         description={SITE.description}
       >
         <link rel="canonical" href="https://eineva.co.zw/about" />

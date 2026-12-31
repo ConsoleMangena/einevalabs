@@ -102,7 +102,7 @@ export default function Home({ latestPosts = [], featuredProducts = [] }) {
   return (
     <App hero={<HomeBanner />} flush>
       <Head
-        title="EINEVA Labs | Technology & Geospatial Company"
+        title="EINEVA Labs | Technology & Geospatial Company in Zimbabwe"
         description={SITE.description}
       >
         <link rel="canonical" href="https://eineva.co.zw/" />

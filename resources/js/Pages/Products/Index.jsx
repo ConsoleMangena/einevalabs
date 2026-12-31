@@ -57,7 +57,7 @@ export default function ProductsIndex({ categories, previews, products = null, f
       }
     >
       <Head
-        title="EINEVA Marketplace - Hardware, Sensors & Field Gear"
+        title="EINEVA Marketplace | GPS Trackers, Sensors & Field Gear"
         description="Industrial GPS/IoT tracking hardware, fuel sensors, hardened workstations, secured handsets, and lab hardware from EINEVA Labs."
       >
         <link rel="canonical" href="https://eineva.co.zw/store" />
