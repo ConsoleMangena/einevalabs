@@ -159,4 +159,15 @@ class NewFeaturesTest extends TestCase
 
         $this->assertDatabaseMissing('subscribers', ['id' => $subscriber->id]);
     }
+
+    public function test_google_site_verification_file_is_published(): void
+    {
+        $path = public_path('google53813d9bd0a30112.html');
+
+        $this->assertFileExists($path);
+        $this->assertSame(
+            'google-site-verification: google53813d9bd0a30112.html',
+            trim(file_get_contents($path))
+        );
+    }
 }
