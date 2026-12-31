@@ -7,10 +7,10 @@ import { SITE } from '@/data/businessPlan';
 import { useTheme } from '@/lib/theme';
 
 const STATS = [
-  ['software', '5', 'Core Disciplines'],
-  ['cyber', '100%', 'Authorised Security'],
-  ['gis', 'Global', 'Reach'],
-  ['tracking', 'Zimbabwe', 'Headquarters, ZW'],
+  ['software', '5', 'Core disciplines'],
+  ['cyber', '100%', 'Engagements under written authorisation'],
+  ['gis', 'Global', 'Delivery reach'],
+  ['tracking', 'Harare, ZW', 'Headquarters'],
 ];
 
 const VALUES = [
@@ -100,12 +100,12 @@ export default function About() {
       </div>
 
       {/* Mission & Vision */}
-      <h2 className="section-title">Mission &amp; Vision</h2>
+      <h2 className="m-h2" style={{ marginBottom: '1.5rem' }}>Mission &amp; Vision</h2>
       <div className="row g-4" style={{ marginBottom: '4rem' }}>
         <div className="col-md-6">
           <Card className="mv-card h-100" style={{ padding: '2rem', borderTop: '3px solid var(--color-red)' }}>
             <div className="mv-icon" aria-hidden="true"><ShieldCheck size={24} strokeWidth={1.6} /></div>
-            <p className="mv-label">Our Mission</p>
+            <h3 className="mv-label">Our Mission</h3>
             <p style={{ marginBottom: 0, lineHeight: 1.7 }}>
               To engineer reliable software, hardened security architectures, custom GIS environments, and integrated remote sensing and tracking systems that turn complex data into clear, protected decisions.
             </p>
@@ -114,7 +114,7 @@ export default function About() {
         <div className="col-md-6">
           <Card className="mv-card h-100" style={{ padding: '2rem', borderTop: '3px solid var(--color-ink)' }}>
             <div className="mv-icon" aria-hidden="true"><ShieldCheck size={24} strokeWidth={1.6} /></div>
-            <p className="mv-label">Our Vision</p>
+            <h3 className="mv-label">Our Vision</h3>
             <p style={{ marginBottom: 0, lineHeight: 1.7 }}>
               To become a premier technology and geospatial intelligence partner worldwide, recognized for secure-by-design platforms that give organizations real-time visibility over their digital and physical worlds.
             </p>
@@ -123,7 +123,7 @@ export default function About() {
       </div>
 
       {/* Core Values */}
-      <h2 className="section-title">Core Values</h2>
+      <h2 className="m-h2" style={{ marginBottom: '1.5rem' }}>Core Values</h2>
       <div className="row g-3" style={{ marginBottom: '4rem' }}>
         {VALUES.map(([title, desc], i) => (
           <div className="col-md-6 col-lg-3" key={title}>

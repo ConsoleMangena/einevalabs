@@ -144,8 +144,8 @@ const SECTIONS = [
     body: (
       <p>
         If you need clarification about this policy, or you want to confirm the authorisation and scope of
-        work we are doing for you, contact us at
-        <a href="mailto:info@eineva.co.zw">info@eineva.co.zw</a> or
+        work we are doing for you, contact us at{' '}
+        <a href="mailto:info@eineva.co.zw">info@eineva.co.zw</a> or{' '}
         <Link href="/contact">our contact page</Link>. We will put the relevant authorisation and
         scope documentation in writing on request.
       </p>
@@ -173,6 +173,7 @@ export default function Ethics() {
         <meta property="og:title" content="Ethics & Responsible Security Policy - EINEVA Labs" />
       </Head>
 
+      <h2 className="sr-only">Policy sections</h2>
       <Accordion type="multiple" defaultValue={SECTIONS.filter((s) => s.open).map((s) => s.title)}>
         {SECTIONS.map((s) => (
           <AccordionItem value={s.title} className="category" key={s.title}>

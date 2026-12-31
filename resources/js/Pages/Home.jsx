@@ -40,7 +40,7 @@ const ORG_JSONLD = {
 
 function HomeBanner() {
   return (
-    <section className="el-home-hero m-hero" aria-label="Introduction">
+    <section className="el-home-hero" aria-label="Introduction">
       <Suspense fallback={null}>
         <HeroField />
       </Suspense>
@@ -96,7 +96,10 @@ export default function Home({ latestPosts = [], featuredProducts = [] }) {
   const news = useForm({ email: '', botcheck: '' });
   const subscribe = (e) => {
     e.preventDefault();
-    news.post('/newsletter/subscribe', { preserveScroll: true });
+    news.post('/newsletter/subscribe', {
+      preserveScroll: true,
+      onSuccess: () => news.reset(),
+    });
   };
 
   return (
@@ -259,7 +262,7 @@ export default function Home({ latestPosts = [], featuredProducts = [] }) {
         >
           <img
             src="/assets/images/logos/sitesurveyor.jpeg"
-            alt="SiteSurveyor"
+            alt="SiteSurveyor Framework logo"
             width="180"
             height="180"
             loading="lazy"
@@ -402,30 +405,44 @@ export default function Home({ latestPosts = [], featuredProducts = [] }) {
               Updates on our software, security research, and geospatial work. No spam.
             </p>
           </div>
-          <form onSubmit={subscribe} aria-label="Subscribe to newsletter" className="flex w-full gap-0">
-            <label className="sr-only" htmlFor="notify-email">Email address</label>
-            <input
-              id="notify-email"
-              type="email"
-              name="email"
-              placeholder="your@email.com"
-              autoComplete="email"
-              required
-              value={news.data.email}
-              onChange={(e) => news.setData('email', e.target.value)}
-              className="min-w-0 flex-1 border-0 border-b px-0 py-3 text-[0.95rem] outline-none"
-              style={{
-                background: 'transparent',
-                borderBottomColor: 'var(--color-border-hover)',
-                color: 'var(--color-text)',
-              }}
-            />
-            <input type="checkbox" name="botcheck" className="hidden" readOnly tabIndex={-1} aria-hidden="true" />
-            <button type="submit" className="m-cta m-cta--red" disabled={news.processing}>
-              {news.processing ? 'Sending' : 'Subscribe'}
-              <ArrowRight size={15} strokeWidth={2.2} aria-hidden="true" />
-            </button>
-          </form>
+          <div className="w-full">
+            <form onSubmit={subscribe} aria-label="Subscribe to newsletter" className="flex w-full gap-0">
+              <label className="sr-only" htmlFor="notify-email">Email address</label>
+              <input
+                id="notify-email"
+                type="email"
+                name="email"
+                placeholder="your@email.com"
+                autoComplete="email"
+                required
+                value={news.data.email}
+                onChange={(e) => news.setData('email', e.target.value)}
+                aria-invalid={news.errors.email ? true : undefined}
+                aria-describedby={news.errors.email ? 'notify-email-error' : undefined}
+                className="min-w-0 flex-1 border-0 border-b px-0 py-3 text-[0.95rem] outline-none"
+                style={{
+                  background: 'transparent',
+                  borderBottomColor: 'var(--color-border-hover)',
+                  color: 'var(--color-text)',
+                }}
+              />
+              <input type="checkbox" name="botcheck" className="hp-field" readOnly tabIndex={-1} aria-hidden="true" />
+              <button type="submit" className="m-cta m-cta--red" disabled={news.processing}>
+                {news.processing ? 'Subscribing…' : 'Subscribe'}
+                <ArrowRight size={15} strokeWidth={2.2} aria-hidden="true" />
+              </button>
+            </form>
+            {news.errors.email && (
+              <p id="notify-email-error" role="alert" className="text-sm" style={{ color: 'var(--color-red-bright)', marginTop: '0.75rem', marginBottom: 0 }}>
+                {news.errors.email}
+              </p>
+            )}
+            {news.wasSuccessful && (
+              <p role="status" className="text-sm" style={{ marginTop: '0.75rem', marginBottom: 0, color: 'var(--color-text-dim)' }}>
+                Subscribed — you are on the list.
+              </p>
+            )}
+          </div>
         </div>
       </section>
     </App>

@@ -65,11 +65,17 @@ export default function Contact() {
 
   const submit = (e) => {
     e.preventDefault();
-    form.post('/contact', { preserveScroll: true });
+    form.post('/contact', {
+      preserveScroll: true,
+      onSuccess: () => form.reset(),
+    });
   };
   const subscribe = (e) => {
     e.preventDefault();
-    news.post('/newsletter/subscribe', { preserveScroll: true });
+    news.post('/newsletter/subscribe', {
+      preserveScroll: true,
+      onSuccess: () => news.reset(),
+    });
   };
 
   return (
@@ -134,15 +140,15 @@ export default function Contact() {
                 <div className="col-sm-6">
                   <div className="field">
                     <Label htmlFor="contact-name">Name</Label>
-                    <Input type="text" id="contact-name" name="name" placeholder="Your name" autoComplete="name" required value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} />
-                    {form.errors.name && <p className="text-sm" style={{ color: 'var(--color-red-bright)' }}>{form.errors.name}</p>}
+                    <Input type="text" id="contact-name" name="name" placeholder="Your name" autoComplete="name" required value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} aria-invalid={form.errors.name ? true : undefined} aria-describedby={form.errors.name ? 'contact-name-error' : undefined} />
+                    {form.errors.name && <p id="contact-name-error" role="alert" className="text-sm" style={{ color: 'var(--color-red-bright)' }}>{form.errors.name}</p>}
                   </div>
                 </div>
                 <div className="col-sm-6">
                   <div className="field">
                     <Label htmlFor="contact-email">Email</Label>
-                    <Input type="email" id="contact-email" name="email" placeholder="your@email.com" autoComplete="email" required value={form.data.email} onChange={(e) => form.setData('email', e.target.value)} />
-                    {form.errors.email && <p className="text-sm" style={{ color: 'var(--color-red-bright)' }}>{form.errors.email}</p>}
+                    <Input type="email" id="contact-email" name="email" placeholder="your@email.com" autoComplete="email" required value={form.data.email} onChange={(e) => form.setData('email', e.target.value)} aria-invalid={form.errors.email ? true : undefined} aria-describedby={form.errors.email ? 'contact-email-error' : undefined} />
+                    {form.errors.email && <p id="contact-email-error" role="alert" className="text-sm" style={{ color: 'var(--color-red-bright)' }}>{form.errors.email}</p>}
                   </div>
                 </div>
               </div>
@@ -153,7 +159,7 @@ export default function Contact() {
                   value={form.data.department || '__none__'}
                   onValueChange={(v) => form.setData('department', v === '__none__' ? '' : v)}
                 >
-                  <SelectTrigger id="contact-department" aria-label="Service">
+                  <SelectTrigger id="contact-department" aria-label="Service" aria-invalid={form.errors.department ? true : undefined} aria-describedby={form.errors.department ? 'contact-department-error' : undefined}>
                     <SelectValue placeholder="Not sure yet" />
                   </SelectTrigger>
                   <SelectContent>
@@ -163,18 +169,20 @@ export default function Contact() {
                     ))}
                   </SelectContent>
                 </Select>
+                {form.errors.department && <p id="contact-department-error" role="alert" className="text-sm" style={{ color: 'var(--color-red-bright)' }}>{form.errors.department}</p>}
               </div>
               <div className="field">
                 <Label htmlFor="contact-subject">Subject</Label>
-                <Input type="text" id="contact-subject" name="subject" placeholder="What's it about?" value={form.data.subject} onChange={(e) => form.setData('subject', e.target.value)} />
+                <Input type="text" id="contact-subject" name="subject" placeholder="What's it about?" maxLength={255} value={form.data.subject} onChange={(e) => form.setData('subject', e.target.value)} aria-invalid={form.errors.subject ? true : undefined} aria-describedby={form.errors.subject ? 'contact-subject-error' : undefined} />
+                {form.errors.subject && <p id="contact-subject-error" role="alert" className="text-sm" style={{ color: 'var(--color-red-bright)' }}>{form.errors.subject}</p>}
               </div>
               <div className="field">
                 <Label htmlFor="contact-message">Message</Label>
-                <Textarea id="contact-message" name="message" placeholder="Tell us about your project..." required minLength={10} maxLength={5000} value={form.data.message} onChange={(e) => form.setData('message', e.target.value)} />
-                {form.errors.message && <p className="text-sm" style={{ color: 'var(--color-red-bright)' }}>{form.errors.message}</p>}
+                <Textarea id="contact-message" name="message" placeholder="Tell us about your project..." required minLength={10} maxLength={5000} value={form.data.message} onChange={(e) => form.setData('message', e.target.value)} aria-invalid={form.errors.message ? true : undefined} aria-describedby={form.errors.message ? 'contact-message-error' : undefined} />
+                {form.errors.message && <p id="contact-message-error" role="alert" className="text-sm" style={{ color: 'var(--color-red-bright)' }}>{form.errors.message}</p>}
               </div>
-              <input type="checkbox" name="botcheck" className="hidden" readOnly tabIndex={-1} aria-hidden="true" />
-              <Button type="submit" disabled={form.processing}>{form.processing ? 'Sending...' : 'Send message'}</Button>
+              <input type="checkbox" name="botcheck" className="hp-field" readOnly tabIndex={-1} aria-hidden="true" />
+              <Button type="submit" disabled={form.processing}>{form.processing ? 'Sending…' : 'Send message'}</Button>
             </form>
           </div>
           <div className="col-lg-5">
@@ -200,10 +208,16 @@ export default function Contact() {
               <p style={{ marginBottom: '0.85rem', fontSize: '0.92rem' }}>Updates on our software, security, and geospatial work.</p>
               <form onSubmit={subscribe} aria-label="Subscribe to newsletter">
                 <div className="field" style={{ marginBottom: '0.75rem' }}>
-                  <Input type="email" name="email" aria-label="Email address" placeholder="your@email.com" required value={news.data.email} onChange={(e) => news.setData('email', e.target.value)} />
+                  <Input type="email" id="contact-news-email" name="email" aria-label="Email address" placeholder="your@email.com" required value={news.data.email} onChange={(e) => news.setData('email', e.target.value)} aria-invalid={news.errors.email ? true : undefined} aria-describedby={news.errors.email ? 'contact-news-email-error' : undefined} />
+                  {news.errors.email && <p id="contact-news-email-error" role="alert" className="text-sm" style={{ color: 'var(--color-red-bright)' }}>{news.errors.email}</p>}
                 </div>
-                <input type="checkbox" name="botcheck" className="hidden" readOnly tabIndex={-1} aria-hidden="true" />
-                <Button type="submit" style={{ width: '100%' }} disabled={news.processing}>Subscribe</Button>
+                <input type="checkbox" name="botcheck" className="hp-field" readOnly tabIndex={-1} aria-hidden="true" />
+                <Button type="submit" style={{ width: '100%' }} disabled={news.processing}>{news.processing ? 'Subscribing…' : 'Subscribe'}</Button>
+                {news.wasSuccessful && (
+                  <p role="status" className="text-sm" style={{ marginTop: '0.75rem', marginBottom: 0, color: 'var(--color-text-dim)' }}>
+                    Subscribed — you are on the list.
+                  </p>
+                )}
               </form>
             </div>
           </div>

@@ -120,3 +120,6 @@ export const CONTACT_TOPICS = [
   { label: 'Custom Software & Cloud', department: 'software', subject: 'Custom Software & Cloud Build enquiry' },
   { label: 'Security Assessment & Hardening', department: 'cyber', subject: 'Security Assessment & Hardening enquiry' },
 ];
+
+export const GITHUB_ORG_URL = 'https://github.com/einevalabs';
+export const SITESURVEYOR_REPO_URL = 'https://github.com/einevalabs/sitesurveyor-framework';

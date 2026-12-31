@@ -54,7 +54,7 @@ export default function Privacy() {
       <div className="legal-section">
         <h2>4. Third-Party Services</h2>
         <ul>
-          <li><strong>Google Analytics (GA4):</strong> Loaded on this website to understand aggregate traffic and page usage patterns. You can restrict analytics cookies via browser controls.</li>
+          <li><strong>Google Analytics (GA4):</strong> Google Analytics 4 (gtag.js, measurement ID G-LWDW7M7KBX) loads on every page of this site to help us understand aggregate traffic and page usage patterns. This site does not offer an in-site consent prompt or analytics opt-out; you can block Google Analytics through your browser&apos;s privacy controls or a content blocker.</li>
           <li><strong>Web3Forms:</strong> Processes outbound notification emails for contact and newsletter submissions (<a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms privacy policy</a>).</li>
           <li><strong>Pesepay:</strong> Processes Marketplace checkout payments and verification callbacks.</li>
           <li><strong>Hosting Provider:</strong> Serves the website and stores standard request logs.</li>

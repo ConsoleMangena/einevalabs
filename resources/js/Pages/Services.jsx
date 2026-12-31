@@ -188,22 +188,22 @@ function QuoteDialog({ title, dept, subject, label = 'Request a quote', classNam
         <form onSubmit={submit} className="flex flex-col gap-4">
           <div className="grid gap-2">
             <Label htmlFor={`quote-name-${uid}`}>Name</Label>
-            <Input id={`quote-name-${uid}`} type="text" name="name" placeholder="Your name" autoComplete="name" required value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} />
-            {form.errors.name && <p className="text-sm" style={{ color: 'var(--color-red-bright)' }}>{form.errors.name}</p>}
+            <Input id={`quote-name-${uid}`} type="text" name="name" placeholder="Your name" autoComplete="name" required value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} aria-invalid={form.errors.name ? true : undefined} aria-describedby={form.errors.name ? `quote-name-error-${uid}` : undefined} />
+            {form.errors.name && <p id={`quote-name-error-${uid}`} role="alert" className="text-sm" style={{ color: 'var(--color-red-bright)' }}>{form.errors.name}</p>}
           </div>
           <div className="grid gap-2">
             <Label htmlFor={`quote-email-${uid}`}>Email</Label>
-            <Input id={`quote-email-${uid}`} type="email" name="email" placeholder="your@email.com" autoComplete="email" required value={form.data.email} onChange={(e) => form.setData('email', e.target.value)} />
-            {form.errors.email && <p className="text-sm" style={{ color: 'var(--color-red-bright)' }}>{form.errors.email}</p>}
+            <Input id={`quote-email-${uid}`} type="email" name="email" placeholder="your@email.com" autoComplete="email" required value={form.data.email} onChange={(e) => form.setData('email', e.target.value)} aria-invalid={form.errors.email ? true : undefined} aria-describedby={form.errors.email ? `quote-email-error-${uid}` : undefined} />
+            {form.errors.email && <p id={`quote-email-error-${uid}`} role="alert" className="text-sm" style={{ color: 'var(--color-red-bright)' }}>{form.errors.email}</p>}
           </div>
           <div className="grid gap-2">
             <Label htmlFor={`quote-message-${uid}`}>What do you need?</Label>
-            <Textarea id={`quote-message-${uid}`} name="message" placeholder="Describe your project, fleet size, site, or security scope..." required minLength={10} maxLength={5000} value={form.data.message} onChange={(e) => form.setData('message', e.target.value)} />
-            {form.errors.message && <p className="text-sm" style={{ color: 'var(--color-red-bright)' }}>{form.errors.message}</p>}
+            <Textarea id={`quote-message-${uid}`} name="message" placeholder="Describe your project, fleet size, site, or security scope..." required minLength={10} maxLength={5000} value={form.data.message} onChange={(e) => form.setData('message', e.target.value)} aria-invalid={form.errors.message ? true : undefined} aria-describedby={form.errors.message ? `quote-message-error-${uid}` : undefined} />
+            {form.errors.message && <p id={`quote-message-error-${uid}`} role="alert" className="text-sm" style={{ color: 'var(--color-red-bright)' }}>{form.errors.message}</p>}
           </div>
-          <input type="checkbox" name="botcheck" className="hidden" readOnly tabIndex={-1} aria-hidden="true" />
+          <input type="checkbox" name="botcheck" className="hp-field" readOnly tabIndex={-1} aria-hidden="true" />
           <DialogFooter>
-            <Button type="submit" disabled={form.processing}>{form.processing ? 'Sending...' : 'Send request'}</Button>
+            <Button type="submit" disabled={form.processing}>{form.processing ? 'Sending…' : 'Send request'}</Button>
           </DialogFooter>
         </form>
       </DialogContent>

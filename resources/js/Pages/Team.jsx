@@ -62,7 +62,7 @@ export default function Team() {
         <meta property="og:description" content="Leadership and open engineering roles at EINEVA Labs." />
       </Head>
 
-      <h2 className="section-title">Leadership</h2>
+      <h2 className="m-h2" style={{ marginBottom: '1.5rem' }}>Leadership</h2>
       <div className="team-grid" style={{ marginBottom: '3.5rem', maxWidth: 680 }}>
         {LEADERSHIP.map((m) => (
           <Card className="team-card" key={m.name}>
@@ -74,7 +74,7 @@ export default function Team() {
         ))}
       </div>
 
-      <h2 className="section-title">Open Roles</h2>
+      <h2 className="m-h2" style={{ marginBottom: '1.5rem' }}>Open Roles</h2>
       <div className="team-grid" style={{ marginBottom: '1rem' }}>
         {OPEN_ROLES.map((m) => (
           <Card className="team-card" key={m.name}>
