@@ -64,6 +64,7 @@
 
   @vite(['resources/css/app.css', 'resources/js/app.jsx'])
   @inertiaHead
+  @include('seo.schema', ['schemas' => \App\Support\Schema::resolve($page ?? [])])
 </head>
 
 <body>
