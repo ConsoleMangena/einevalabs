@@ -78,16 +78,8 @@ export default function ProductsIndex({ categories, previews, products = null, f
         />
       }
     >
-      <Head
-        title="EINEVA Marketplace | GPS Trackers, Sensors & Field Gear"
-        description="Industrial GPS/IoT tracking hardware, fuel sensors, hardened workstations, secured handsets, and lab hardware from EINEVA Labs."
-      >
-        <link rel="canonical" href="https://eineva.co.zw/store" />
-        <meta property="og:url" content="https://eineva.co.zw/store" />
-        <meta property="og:title" content="EINEVA Marketplace - EINEVA Labs" />
-        <meta property="og:description" content="Tracking hardware, field gear, hardened workstations, and lab equipment deployed and trusted by EINEVA Labs." />
-        <meta property="og:image" content="https://eineva.co.zw/assets/images/og/og-store.png" />
-      </Head>
+      {/* Canonical, description and og/twitter tags are rendered server-side (app.blade.php); only the title stays here. */}
+      <Head title="EINEVA Marketplace | GPS Trackers, Sensors & Field Gear" />
 
       <div
         className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-3 px-4"

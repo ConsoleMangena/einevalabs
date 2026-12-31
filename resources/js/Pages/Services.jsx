@@ -20,7 +20,7 @@ import {
   Code2, Server, Box, Wrench, Settings, ShieldCheck, Zap, Cloud, Cpu, FileText,
   Target, Smartphone, Layers, Search, MapPin, Globe, Navigation, Database, Lock, Activity, ArrowUpRight,
 } from 'lucide-react';
-import { PACKAGES, PROCESS_STEPS, SITE } from '@/data/businessPlan';
+import { PACKAGES, PROCESS_STEPS } from '@/data/businessPlan';
 
 const ICONS = {
   Code2, Server, Box, Wrench, Settings, ShieldCheck, Zap, Cloud, Cpu, FileText,
@@ -260,15 +260,8 @@ export default function Services() {
         />
       }
     >
-      <Head
-        title="Software, Cybersecurity & GIS Services in Zimbabwe | EINEVA Labs"
-        description={SITE.description}
-      >
-        <link rel="canonical" href="https://eineva.co.zw/services" />
-        <meta property="og:url" content="https://eineva.co.zw/services" />
-        <meta property="og:title" content="Services - EINEVA Labs" />
-        <meta property="og:description" content="Software engineering, cybersecurity, GIS configuration, remote sensing, and tracking systems." />
-        <meta property="og:image" content="https://eineva.co.zw/assets/images/og/og-services.png" />
+      {/* Canonical, description and og/twitter tags are rendered server-side (app.blade.php); only the title stays here. */}
+      <Head title="Software, Cybersecurity & GIS Services in Zimbabwe | EINEVA Labs">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       </Head>
 

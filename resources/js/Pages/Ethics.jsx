@@ -164,14 +164,8 @@ export default function Ethics() {
         />
       }
     >
-      <Head
-        title="Ethics & Responsible Security Policy | EINEVA Labs"
-        description="How EINEVA Labs handles offensive and defensive security work: authorisation, rules of engagement, responsible disclosure and firm limits."
-      >
-        <link rel="canonical" href="https://eineva.co.zw/ethics" />
-        <meta property="og:url" content="https://eineva.co.zw/ethics" />
-        <meta property="og:title" content="Ethics & Responsible Security Policy - EINEVA Labs" />
-      </Head>
+      {/* Canonical, description and og/twitter tags are rendered server-side (app.blade.php); only the title stays here. */}
+      <Head title="Ethics & Responsible Security Policy | EINEVA Labs" />
 
       <h2 className="sr-only">Policy sections</h2>
       <Accordion type="multiple" defaultValue={SECTIONS.filter((s) => s.open).map((s) => s.title)}>

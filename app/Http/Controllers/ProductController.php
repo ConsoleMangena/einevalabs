@@ -27,7 +27,8 @@ class ProductController extends Controller
     public function index(Request $request)
     {
         $search = trim($request->string('q')->toString());
-        $sort = $this->effectiveSort($request->string('sort')->toString());
+        $sortParam = $request->string('sort')->toString();
+        $sort = $this->effectiveSort($sortParam);
 
         // Count in the database rather than loading every product to group it
         // in PHP; only one representative image per category is needed for the
@@ -40,29 +41,33 @@ class ProductController extends Controller
             ->pluck('aggregate', 'category');
 
         /*
-         * The sort is always applied, including 'latest'. The storefront
-         * dropdown omits the parameter when "Newest" is chosen, so an absent
-         * sort means 'latest' here. Skipping the query when no sort was
-         * sent made the dropdown look dead: choosing "Newest" dropped the
-         * customer out of the product grid with no ordering applied.
+         * Bare /store renders the category tiles (products stays null). The
+         * storefront dropdown always sends the sort parameter — including
+         * 'latest' — whenever the customer searches or sorts, so an explicit
+         * sort (or a search) is what switches to the product grid. An absent
+         * sort defaults to 'latest' via effectiveSort().
          */
-        $query = Product::query();
+        $products = null;
 
-        if ($search !== '') {
-            $like = '%'.$search.'%';
-            $query->where(function ($sub) use ($like) {
-                $sub->where('name', 'like', $like)
-                    ->orWhere('description', 'like', $like)
-                    ->orWhere('category', 'like', $like);
-            });
+        if ($search !== '' || $sortParam !== '') {
+            $query = Product::query();
+
+            if ($search !== '') {
+                $like = '%'.$search.'%';
+                $query->where(function ($sub) use ($like) {
+                    $sub->where('name', 'like', $like)
+                        ->orWhere('description', 'like', $like)
+                        ->orWhere('category', 'like', $like);
+                });
+            }
+
+            $this->applySort($query, $sort);
+
+            $products = $query
+                ->paginate(24)
+                ->withQueryString()
+                ->through(fn (Product $product) => $this->productSummary($product));
         }
-
-        $this->applySort($query, $sort);
-
-        $products = $query
-            ->paginate(24)
-            ->withQueryString()
-            ->through(fn (Product $product) => $this->productSummary($product));
 
         return Inertia::render('Products/Index', [
             'categories' => $categories,

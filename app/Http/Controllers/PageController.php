@@ -27,7 +27,7 @@ class PageController extends Controller
                     'excerpt' => $post->excerpt ?? Str::limit(strip_tags((string) $post->content), 120),
                     'image_url' => $post->image_url,
                     'published_at' => $post->published_at?->toIso8601String(),
-                    'published_at_human' => $post->published_at?->format('M d, Y'),
+                    'published_at_human' => $post->published_at?->format(PostController::PUBLISHED_DATE_FORMAT),
                 ])
                 ->all();
 

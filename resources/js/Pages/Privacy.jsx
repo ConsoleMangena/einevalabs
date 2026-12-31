@@ -13,16 +13,8 @@ export default function Privacy() {
         />
       }
     >
-      <Head
-        title="Privacy Policy | EINEVA Labs"
-        description="Privacy policy for EINEVA Labs - how we collect, use, and protect information when you visit our website or contact us."
-      >
-        <link rel="canonical" href="https://eineva.co.zw/privacy" />
-        <meta property="og:url" content="https://eineva.co.zw/privacy" />
-        <meta property="og:title" content="Privacy Policy - EINEVA Labs" />
-        <meta property="og:description" content="How EINEVA Labs collects, secures, and protects your information." />
-        <meta name="robots" content="index, follow" />
-      </Head>
+      {/* Canonical, description and og/twitter tags are rendered server-side (app.blade.php); only the title stays here. */}
+      <Head title="Privacy Policy | EINEVA Labs" />
 
       <div className="legal-section">
         <h2>1. Introduction</h2>

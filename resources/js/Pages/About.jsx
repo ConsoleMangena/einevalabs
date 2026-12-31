@@ -3,7 +3,6 @@ import { ArrowUpRight, ShieldCheck } from 'lucide-react';
 import App from '@/Layouts/App';
 import PageBanner from '@/components/PageBanner';
 import { Card } from '@/components/ui/card';
-import { SITE } from '@/data/businessPlan';
 import { useTheme } from '@/lib/theme';
 
 const STATS = [
@@ -33,15 +32,8 @@ export default function About() {
         />
       }
     >
-      <Head
-        title="About EINEVA Labs | Tech & Geospatial Company, Zimbabwe"
-        description={SITE.description}
-      >
-        <link rel="canonical" href="https://eineva.co.zw/about" />
-        <meta property="og:url" content="https://eineva.co.zw/about" />
-        <meta property="og:title" content="About - EINEVA Labs | Technology & Geospatial Company" />
-        <meta property="og:description" content={SITE.description} />
-      </Head>
+      {/* Canonical, description and og/twitter tags are rendered server-side (app.blade.php); only the title stays here. */}
+      <Head title="About EINEVA Labs | Tech & Geospatial Company, Zimbabwe" />
 
       {/* Overview */}
       <div

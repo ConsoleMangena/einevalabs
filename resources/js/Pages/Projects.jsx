@@ -3,7 +3,6 @@ import { ArrowUpRight } from 'lucide-react';
 import App from '@/Layouts/App';
 import PageBanner from '@/components/PageBanner';
 import { Card } from '@/components/ui/card';
-import { SITE } from '@/data/businessPlan';
 
 export default function Projects() {
   return (
@@ -22,16 +21,8 @@ export default function Projects() {
         />
       }
     >
-      <Head
-        title="Projects | EINEVA Labs Technology & Geospatial Systems"
-        description={SITE.description}
-      >
-        <link rel="canonical" href="https://eineva.co.zw/projects" />
-        <meta property="og:url" content="https://eineva.co.zw/projects" />
-        <meta property="og:title" content="Projects - EINEVA Labs" />
-        <meta property="og:description" content="Explore open-source and engineering projects by EINEVA Labs, including SiteSurveyor Framework." />
-        <meta property="og:image" content="https://eineva.co.zw/assets/images/og/og-projects.png" />
-      </Head>
+      {/* Canonical, description and og/twitter tags are rendered server-side (app.blade.php); only the title stays here. */}
+      <Head title="Projects | EINEVA Labs Technology & Geospatial Systems" />
 
       <div className="projects-grid">
         <Card className="project-card" style={{ padding: '2rem' }}>

@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { UserPlus } from 'lucide-react';
-import { SITE } from '@/data/businessPlan';
 
 const LEADERSHIP = [
   {
@@ -52,15 +51,8 @@ export default function Team() {
         />
       }
     >
-      <Head
-        title="Meet the Team | EINEVA Labs Technology & Geospatial Experts"
-        description={SITE.description}
-      >
-        <link rel="canonical" href="https://eineva.co.zw/team" />
-        <meta property="og:url" content="https://eineva.co.zw/team" />
-        <meta property="og:title" content="Team - EINEVA Labs" />
-        <meta property="og:description" content="Leadership and open engineering roles at EINEVA Labs." />
-      </Head>
+      {/* Canonical, description and og/twitter tags are rendered server-side (app.blade.php); only the title stays here. */}
+      <Head title="Meet the Team | EINEVA Labs Technology & Geospatial Experts" />
 
       <h2 className="m-h2" style={{ marginBottom: '1.5rem' }}>Leadership</h2>
       <div className="team-grid" style={{ marginBottom: '3.5rem', maxWidth: 680 }}>

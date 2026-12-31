@@ -21,23 +21,6 @@ const PILLAR_ICONS = {
   tracking: PulseIcon,
 };
 
-const ORG_JSONLD = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: SITE.company,
-  url: 'https://eineva.co.zw/',
-  logo: 'https://eineva.co.zw/assets/logo/logo-full.png',
-  description: SITE.description,
-  email: SITE.email,
-  telephone: SITE.phoneHref,
-  address: { '@type': 'PostalAddress', addressCountry: 'ZW' },
-  sameAs: [
-    'https://www.linkedin.com/in/consolemangena404/',
-    'https://www.facebook.com/einevalabs/',
-    'https://github.com/einevalabs',
-  ],
-};
-
 function HomeBanner() {
   return (
     <section className="el-home-hero" aria-label="Introduction">
@@ -104,17 +87,8 @@ export default function Home({ latestPosts = [], featuredProducts = [] }) {
 
   return (
     <App hero={<HomeBanner />} flush>
-      <Head
-        title="EINEVA Labs | Technology & Geospatial Company in Zimbabwe"
-        description={SITE.description}
-      >
-        <link rel="canonical" href="https://eineva.co.zw/" />
-        <meta property="og:url" content="https://eineva.co.zw/" />
-        <meta property="og:title" content="EINEVA Labs | Technology & Geospatial Company" />
-        <meta property="og:description" content={SITE.description} />
-        <meta property="og:image" content="https://eineva.co.zw/assets/images/og-share.png" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSONLD) }} />
-      </Head>
+      {/* Canonical, description and og/twitter tags are rendered server-side (app.blade.php); only the title stays here. */}
+      <Head title="EINEVA Labs | Technology & Geospatial Company in Zimbabwe" />
 
       {/* Five Core Services (clean 3x2 grid) */}
       <div className="m-section-head m-full">

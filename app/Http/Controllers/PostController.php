@@ -20,7 +20,7 @@ class PostController extends Controller
      * cards compact. Previously index/related used 'M d, Y' while show used
      * 'F d, Y', so the same date rendered three different ways.
      */
-    private const PUBLISHED_DATE_FORMAT = 'M j, Y';
+    public const PUBLISHED_DATE_FORMAT = 'M j, Y';
 
     private MarkdownConverter $markdown;
 

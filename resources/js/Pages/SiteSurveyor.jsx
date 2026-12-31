@@ -48,16 +48,8 @@ export default function SiteSurveyor() {
         />
       }
     >
-      <Head
-        title="SiteSurveyor Framework | EINEVA Labs Open-Source Surveying"
-        description="SiteSurveyor Framework - An open-source surveying framework combining Tauri cross-platform performance, Rust & WebAssembly, Solana blockchain integrity, and OpenClaw AI automation."
-      >
-        <link rel="canonical" href="https://eineva.co.zw/projects/sitesurveyor" />
-        <meta property="og:url" content="https://eineva.co.zw/projects/sitesurveyor" />
-        <meta property="og:title" content="SiteSurveyor Framework - EINEVA Labs" />
-        <meta property="og:description" content="A complete framework for developing surveying systems with OpenClaw AI automation and Solana blockchain, built with Rust, Tauri, and WebAssembly." />
-        <meta property="og:image" content="https://eineva.co.zw/assets/images/og/og-projects.png" />
-      </Head>
+      {/* Canonical, description and og/twitter tags are rendered server-side (app.blade.php); only the title stays here. */}
+      <Head title="SiteSurveyor Framework | EINEVA Labs Open-Source Surveying" />
 
       <div className="product-hero">
         <div className="row align-items-center g-5">

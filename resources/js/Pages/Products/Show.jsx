@@ -29,36 +29,10 @@ export default function ProductShow({ product, relatedProducts = [] }) {
   };
 
   const specs = Object.entries(product.specs || {});
-  const plainDescription = (product.description || '').replace(/<[^>]*>/g, '').slice(0, 155);
   const productUrl = `https://eineva.co.zw/store/${product.slug}`;
   const whatsappText = encodeURIComponent(
     `Hello EINEVA Labs, I'd like to enquire about ${product.name} (${productUrl}).`,
   );
-
-  const productJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: product.name,
-    category: product.category,
-    description: plainDescription || undefined,
-    image: gallery.length > 0 ? gallery : undefined,
-    url: productUrl,
-    brand: {
-      '@type': 'Brand',
-      name: 'EINEVA Labs',
-    },
-    ...(product.purchasable && product.price !== null
-      ? {
-          offers: {
-            '@type': 'Offer',
-            price: Number(product.price).toFixed(2),
-            priceCurrency: 'USD',
-            availability: 'https://schema.org/InStock',
-            url: productUrl,
-          },
-        }
-      : {}),
-  };
 
   return (
     <App
@@ -71,18 +45,8 @@ export default function ProductShow({ product, relatedProducts = [] }) {
         />
       }
     >
-      <Head
-        title={`${product.name} | EINEVA Marketplace`}
-        description={plainDescription}
-      >
-        <link rel="canonical" href={productUrl} />
-        <meta property="og:type" content="product" />
-        <meta property="og:url" content={productUrl} />
-        <meta property="og:title" content={`${product.name} - EINEVA Marketplace`} />
-        <meta property="og:description" content={plainDescription} />
-        {gallery[0] && <meta property="og:image" content={gallery[0]} />}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
-      </Head>
+      {/* Canonical, description and og/twitter tags are rendered server-side (app.blade.php); only the title stays here. */}
+      <Head title={`${product.name} | EINEVA Marketplace`} />
 
       <div className="product-detail">
         <div className="detail-grid">

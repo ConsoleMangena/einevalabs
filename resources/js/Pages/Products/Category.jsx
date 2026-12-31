@@ -16,7 +16,7 @@ export default function ProductsCategory({ products, category, filters = { q: ''
   const applyFilters = (nextQuery, nextSort) => {
     const params = {};
     if (nextQuery.trim() !== '') params.q = nextQuery.trim();
-    if (nextSort && nextSort !== 'latest') params.sort = nextSort;
+    if (nextSort) params.sort = nextSort;
     router.get(baseUrl, params, { preserveState: true, preserveScroll: true, replace: true });
   };
 
@@ -49,12 +49,8 @@ export default function ProductsCategory({ products, category, filters = { q: ''
         />
       }
     >
-      <Head
-        title={`${category} | EINEVA Marketplace`}
-        description={`Browse ${category} at EINEVA Marketplace, the EINEVA Labs equipment store.`}
-      >
-        <link rel="canonical" href={`https://eineva.co.zw/store/category/${encodeURIComponent(category)}`} />
-      </Head>
+      {/* Canonical, description and og/twitter tags are rendered server-side (app.blade.php); only the title stays here. */}
+      <Head title={`${category} | EINEVA Marketplace`} />
 
       <div
         className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-3 px-4"

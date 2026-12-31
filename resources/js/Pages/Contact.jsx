@@ -88,15 +88,8 @@ export default function Contact() {
         />
       }
     >
-      <Head
-        title="Contact EINEVA Labs | Software, GIS & Security, Zimbabwe"
-        description="Contact EINEVA Labs in Zimbabwe for software engineering, cybersecurity, GIS configuration, remote sensing, and tracking systems."
-      >
-        <link rel="canonical" href="https://eineva.co.zw/contact" />
-        <meta property="og:url" content="https://eineva.co.zw/contact" />
-        <meta property="og:title" content="Contact - EINEVA Labs" />
-        <meta property="og:description" content="Reach EINEVA Labs in Zimbabwe to discuss your project or request a quote." />
-      </Head>
+      {/* Canonical, description and og/twitter tags are rendered server-side (app.blade.php); only the title stays here. */}
+      <Head title="Contact EINEVA Labs | Software, GIS & Security, Zimbabwe" />
 
       {/* Info Cards */}
       <div className="info-cards" style={{ marginBottom: '2.5rem' }}>
