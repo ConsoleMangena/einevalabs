@@ -1,54 +1,73 @@
 import { useState } from 'react';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { ArrowRight, Check, Copy, Share2 } from 'lucide-react';
+import { toast } from 'sonner';
 import App from '@/Layouts/App';
 import PageBanner from '@/components/PageBanner';
 
-export default function PostShow({ post, relatedPosts = [] }) {
+export default function PostShow({ post, relatedPosts = [], previousPost = null, nextPost = null }) {
   const [copied, setCopied] = useState(false);
+  const [copyAnnouncement, setCopyAnnouncement] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
   const news = useForm({ email: '', botcheck: '' });
   const subscribe = (e) => {
     e.preventDefault();
-    news.post('/newsletter/subscribe', { preserveScroll: true });
+    news.post('/newsletter/subscribe', {
+      preserveScroll: true,
+      onSuccess: () => {
+        news.reset();
+        setSubscribed(true);
+      },
+    });
   };
 
   const articleUrl = `https://eineva.co.zw/blog/${post.slug}`;
   const shareText = encodeURIComponent(post.title);
   const shareUrl = encodeURIComponent(articleUrl);
 
+  const announceCopied = () => {
+    setCopied(true);
+    setCopyAnnouncement('Link copied to clipboard');
+    setTimeout(() => {
+      setCopied(false);
+      setCopyAnnouncement('');
+    }, 2000);
+  };
+
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(articleUrl);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      announceCopied();
     } catch {
-      // Clipboard API unavailable
+      /* Clipboard API unavailable (insecure context, old browser, denied
+         permission): fall back to the legacy execCommand path before giving
+         up. The old empty catch failed silently. */
+      const textarea = document.createElement('textarea');
+      textarea.value = articleUrl;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      let fallbackOk = false;
+      try {
+        fallbackOk = document.execCommand('copy');
+      } catch {
+        fallbackOk = false;
+      }
+      document.body.removeChild(textarea);
+      if (fallbackOk) {
+        announceCopied();
+      } else {
+        setCopyAnnouncement('Copying the link failed');
+        toast.error('Could not copy the link. Copy it from the address bar instead.');
+      }
     }
   };
 
   const eyebrow = post.reading_time
     ? `${post.published_at_human} · ${post.reading_time} min read`
     : post.published_at_human;
-
-  const blogPostingJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: post.title,
-    description: post.excerpt || undefined,
-    image: post.image_url ? [post.image_url] : undefined,
-    datePublished: post.published_at || undefined,
-    url: articleUrl,
-    mainEntityOfPage: articleUrl,
-    publisher: {
-      '@type': 'Organization',
-      name: 'EINEVA Labs',
-      url: 'https://eineva.co.zw/',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://eineva.co.zw/assets/logo/logo-full.png',
-      },
-    },
-  };
 
   return (
     <App
@@ -61,18 +80,9 @@ export default function PostShow({ post, relatedPosts = [] }) {
         />
       }
     >
-      <Head
-        title={`${post.title} | EINEVA Labs`}
-        description={post.excerpt || undefined}
-      >
-        <link rel="canonical" href={articleUrl} />
-        <meta property="og:type" content="article" />
-        <meta property="og:url" content={articleUrl} />
-        <meta property="og:title" content={post.title} />
-        <meta property="og:description" content={post.excerpt || undefined} />
-        {post.image_url && <meta property="og:image" content={post.image_url} />}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingJsonLd) }} />
-      </Head>
+      {/* All og/twitter/canonical/JSON-LD tags are rendered server-side
+          (app.blade.php + the backend head work); only the title stays here. */}
+      <Head title={`${post.title} | EINEVA Labs`} />
 
       <div className="article-container">
         <article>
@@ -88,6 +98,57 @@ export default function PostShow({ post, relatedPosts = [] }) {
               boundary here. */}
           <div className="article-content" dangerouslySetInnerHTML={{ __html: post.content_html }} />
         </article>
+
+        {/* Previous/next post navigation (previousPost/nextPost props from
+            PostController@show: previous = older, next = newer). */}
+        {(previousPost || nextPost) && (
+          <nav
+            aria-label="Post navigation"
+            className="flex flex-wrap items-center gap-3"
+            style={{
+              marginTop: '2.5rem',
+              paddingTop: '1.25rem',
+              borderTop: 'var(--hairline)',
+              justifyContent: 'space-between',
+            }}
+          >
+            {previousPost ? (
+              <Link
+                href={`/blog/${previousPost.slug}`}
+                style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', textDecoration: 'none' }}
+              >
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--color-text-dim)' }}>
+                  ← Older
+                </span>
+                <span style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--color-red-bright)' }}>
+                  {previousPost.title}
+                </span>
+              </Link>
+            ) : (
+              <span aria-hidden="true" />
+            )}
+            {nextPost && (
+              <Link
+                href={`/blog/${nextPost.slug}`}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.2rem',
+                  textDecoration: 'none',
+                  textAlign: 'right',
+                  marginLeft: 'auto',
+                }}
+              >
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--color-text-dim)' }}>
+                  Newer →
+                </span>
+                <span style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--color-red-bright)' }}>
+                  {nextPost.title}
+                </span>
+              </Link>
+            )}
+          </nav>
+        )}
 
         {/* Share bar */}
         <div
@@ -139,6 +200,11 @@ export default function PostShow({ post, relatedPosts = [] }) {
                 </>
               )}
             </button>
+            {/* Visually hidden live region: the "Copied" label swap alone is
+                silent for screen readers. */}
+            <span className="sr-only" aria-live="polite">
+              {copyAnnouncement}
+            </span>
           </div>
         </div>
 
@@ -160,31 +226,54 @@ export default function PostShow({ post, relatedPosts = [] }) {
             Get occasional engineering notes on software, cybersecurity, GIS, and remote sensing. No spam.
           </p>
           <form onSubmit={subscribe} aria-label="Subscribe to newsletter" className="flex flex-wrap gap-2">
-            <label className="sr-only" htmlFor="post-newsletter-email">Email address</label>
-            <input
-              id="post-newsletter-email"
-              type="email"
-              name="email"
-              placeholder="your@email.com"
-              autoComplete="email"
-              required
-              value={news.data.email}
-              onChange={(e) => news.setData('email', e.target.value)}
-              className="min-w-0 flex-1 border px-3 py-2 text-[0.9rem] outline-none"
-              style={{
-                background: 'var(--color-bg-card)',
-                borderColor: 'var(--color-border-hover)',
-                borderRadius: 'var(--radius-sm)',
-                color: 'var(--color-text)',
-                minWidth: 220,
-              }}
-            />
+            <div className="min-w-0 flex-1" style={{ minWidth: 220 }}>
+              <label className="sr-only" htmlFor="post-newsletter-email">Email address</label>
+              <input
+                id="post-newsletter-email"
+                type="email"
+                name="email"
+                placeholder="your@email.com"
+                autoComplete="email"
+                required
+                value={news.data.email}
+                onChange={(e) => {
+                  news.setData('email', e.target.value);
+                  setSubscribed(false);
+                }}
+                aria-invalid={news.errors.email ? true : undefined}
+                aria-describedby={news.errors.email ? 'post-newsletter-error' : undefined}
+                className="w-full border px-3 py-2 text-[0.9rem] outline-none"
+                style={{
+                  background: 'var(--color-bg-card)',
+                  borderColor: news.errors.email ? 'var(--color-red-bright)' : 'var(--color-border-hover)',
+                  borderRadius: 'var(--radius-sm)',
+                  color: 'var(--color-text)',
+                }}
+              />
+              {news.errors.email && (
+                <p
+                  id="post-newsletter-error"
+                  role="alert"
+                  style={{ marginTop: '0.4rem', marginBottom: 0, fontSize: '0.82rem', color: 'var(--color-red-bright)' }}
+                >
+                  {news.errors.email}
+                </p>
+              )}
+            </div>
             <input type="checkbox" name="botcheck" className="hidden" readOnly tabIndex={-1} aria-hidden="true" />
             <button type="submit" className="m-cta m-cta--red" disabled={news.processing}>
-              {news.processing ? 'Sending' : 'Subscribe'}
+              {news.processing ? 'Subscribing…' : 'Subscribe'}
               <ArrowRight size={15} strokeWidth={2.2} aria-hidden="true" />
             </button>
           </form>
+          {subscribed && (
+            <p
+              role="status"
+              style={{ marginTop: '0.9rem', marginBottom: 0, fontSize: '0.88rem', fontWeight: 600, color: 'var(--color-ink)' }}
+            >
+              Subscribed — check your inbox.
+            </p>
+          )}
         </section>
 
         {/* Related Posts */}
