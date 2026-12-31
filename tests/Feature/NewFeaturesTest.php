@@ -170,4 +170,43 @@ class NewFeaturesTest extends TestCase
             trim(file_get_contents($path))
         );
     }
+
+    public function test_favicon_ico_is_published_with_multiple_sizes(): void
+    {
+        $path = public_path('favicon.ico');
+
+        $this->assertFileExists($path);
+
+        $data = file_get_contents($path);
+        $header = unpack('vreserved/vtype/vcount', substr($data, 0, 6));
+
+        $this->assertSame(0, $header['reserved']);
+        $this->assertSame(1, $header['type']);
+        $this->assertGreaterThanOrEqual(3, $header['count']);
+
+        $sizes = [];
+
+        for ($i = 0; $i < $header['count']; $i++) {
+            $entry = unpack('Cwidth/Cheight/Ccolors/Creserved/vplanes/vbits/Vlength/Voffset', substr($data, 6 + $i * 16, 16));
+            $size = $entry['width'] === 0 ? 256 : $entry['width'];
+            $sizes[] = $size;
+
+            $info = getimagesizefromstring(substr($data, $entry['offset'], $entry['length']));
+            $this->assertNotFalse($info, "ICO entry {$i} is not a valid image");
+            $this->assertSame($size, $info[0]);
+            $this->assertSame($size, $info[1]);
+        }
+
+        $this->assertContains(32, $sizes);
+        $this->assertContains(256, $sizes);
+    }
+
+    public function test_homepage_declares_high_resolution_favicon_links(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('favicon.ico', false)
+            ->assertSee('sizes="192x192"', false)
+            ->assertSee('assets/logo/favicon-192.png', false);
+    }
 }

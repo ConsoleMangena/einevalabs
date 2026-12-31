@@ -46,9 +46,10 @@
   <link rel="stylesheet" href="{{ asset('assets/styles.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/motion.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/hero3d.css') }}">
+  <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/logo/favicon-32.png') }}" />
   <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('assets/logo/favicon-64.png') }}" />
-  <link rel="shortcut icon" href="{{ asset('assets/logo/favicon-32.png') }}" type="image/png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('assets/logo/favicon-192.png') }}" />
   <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('assets/logo/apple-touch-icon.png') }}" />
 
 <!-- Google tag (gtag.js) -->
