@@ -1,10 +1,39 @@
-import { Head, Link } from '@inertiajs/react';
+import { useEffect } from 'react';
+import { Head, Link, router, useForm } from '@inertiajs/react';
 import App from '@/Layouts/App';
 import PageBanner from '@/components/PageBanner';
 import { Button } from '@/components/ui/button';
 import { Clock, XCircle } from 'lucide-react';
 
+const POLL_INTERVAL_MS = 12000;
+
 export default function Pending({ order, referenceNumber, failed = false }) {
+  const restore = useForm({});
+
+  /*
+   * Real polling: while the payment is still unconfirmed, re-ask the server
+   * for the order every few seconds so the page settles on its own instead of
+   * claiming to update automatically while nothing ever reloads it. The
+   * reload is partial - only the props this page renders are re-requested -
+   * and the interval is cleaned up on unmount (a settled order swaps this
+   * page for the success page, which unmounts it).
+   */
+  useEffect(() => {
+    if (failed) {
+      return undefined;
+    }
+
+    const interval = setInterval(() => {
+      router.reload({ only: ['order', 'referenceNumber', 'failed'] });
+    }, POLL_INTERVAL_MS);
+
+    return () => clearInterval(interval);
+  }, [failed]);
+
+  const restoreBasket = () => {
+    restore.post('/cart/restore');
+  };
+
   return (
     <App
       hero={
@@ -35,7 +64,8 @@ export default function Pending({ order, referenceNumber, failed = false }) {
           {failed ? (
             <p style={{ color: 'var(--color-text-dim)', marginBottom: '1.5rem', lineHeight: 1.6 }}>
               The payment provider reported that this payment was not completed, so nothing has been charged.
-              You can try again, or get in touch if the money has left your account and we have not seen it.
+              Your basket is saved - restore it and try again, or get in touch if the money has left your account
+              and we have not seen it.
             </p>
           ) : (
             <>
@@ -56,6 +86,11 @@ export default function Pending({ order, referenceNumber, failed = false }) {
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', maxWidth: 320, margin: '0 auto' }}>
+            {failed && (
+              <Button type="button" onClick={restoreBasket} disabled={restore.processing}>
+                {restore.processing ? 'Restoring basket…' : 'Restore basket'}
+              </Button>
+            )}
             {!failed && (
               <Button asChild>
                 <Link href="/checkout/return">Check again</Link>

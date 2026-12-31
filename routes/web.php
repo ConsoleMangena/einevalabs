@@ -45,6 +45,7 @@ Route::get('/cart', [ProductController::class, 'cart'])->name('products.cart');
 Route::post('/cart/update/{slug}', [ProductController::class, 'updateCart'])->name('products.updateCart');
 Route::post('/cart/remove/{slug}', [ProductController::class, 'removeFromCart'])->name('products.removeFromCart');
 Route::post('/cart/clear', [ProductController::class, 'clearCart'])->name('products.clearCart');
+Route::post('/cart/restore', [ProductController::class, 'restoreCart'])->name('cart.restore');
 Route::post('/checkout', [ProductController::class, 'checkout'])
     ->middleware('throttle:checkout')
     ->name('checkout');

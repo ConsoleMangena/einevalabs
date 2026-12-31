@@ -55,8 +55,12 @@ class CheckoutHttpTest extends TestCase
         $this->assertSame('REF-1234', $order->reference_number);
     }
 
-    public function test_checkout_clears_the_cart_and_remembers_the_order_for_the_return_leg(): void
+    public function test_checkout_snapshots_the_cart_and_remembers_the_order_for_the_return_leg(): void
     {
+        // The cart is NOT cleared at the gateway handoff: the customer has not
+        // paid yet, and a rejected or abandoned payment must leave the basket
+        // intact (and restorable via cart.restore). It is cleared only in
+        // checkoutSuccess() once the order verifies as paid.
         Product::factory()->create(['slug' => 'bench', 'price' => 120.00]);
 
         $this->swap(Pesepay::class, new FakePesepay(initiateResult: $this->initiateResponse()));
@@ -64,7 +68,8 @@ class CheckoutHttpTest extends TestCase
         $this->withSession(['cart' => ['bench' => ['quantity' => 1]]])
             ->post(route('checkout'), ['customer_email' => 'ada@example.com'])
             ->assertRedirect(self::GATEWAY_URL)
-            ->assertSessionMissing('cart')
+            ->assertSessionHas('cart', ['bench' => ['quantity' => 1]])
+            ->assertSessionHas('checkout_cart_snapshot', ['bench' => ['quantity' => 1]])
             ->assertSessionHas('checkout_order_ulid', Order::firstOrFail()->ulid);
     }
 
@@ -179,6 +184,73 @@ class CheckoutHttpTest extends TestCase
         $this->get(route('checkout.return'))
             ->assertRedirect(route('products.cart'))
             ->assertSessionHas('error');
+    }
+
+    public function test_a_verified_payment_clears_the_cart_and_its_snapshot(): void
+    {
+        // The basket is consumed only once the gateway confirms settlement -
+        // never at the handoff, and never for a pending or failed payment.
+        $order = $this->placeOrder();
+
+        $this->swap(Pesepay::class, new FakePesepay(checkResult: $this->checkResponse('SUCCESS')));
+
+        $this->withSession([
+            'checkout_order_ulid' => $order->ulid,
+            'cart' => ['bench' => ['quantity' => 1]],
+            'checkout_cart_snapshot' => ['bench' => ['quantity' => 1]],
+        ])
+            ->get(route('checkout.return'))
+            ->assertOk()
+            ->assertSessionMissing('cart')
+            ->assertSessionMissing('checkout_cart_snapshot');
+    }
+
+    public function test_a_pending_payment_keeps_the_cart_and_its_snapshot(): void
+    {
+        $order = $this->placeOrder();
+
+        $this->swap(Pesepay::class, new FakePesepay(checkResult: $this->checkResponse('PENDING')));
+
+        $this->withSession([
+            'checkout_order_ulid' => $order->ulid,
+            'cart' => ['bench' => ['quantity' => 1]],
+            'checkout_cart_snapshot' => ['bench' => ['quantity' => 1]],
+        ])
+            ->get(route('checkout.return'))
+            ->assertOk()
+            ->assertSessionHas('cart', ['bench' => ['quantity' => 1]])
+            ->assertSessionHas('checkout_cart_snapshot', ['bench' => ['quantity' => 1]]);
+    }
+
+    /*
+     |----------------------------------------------------------------------
+     | Restoring the basket
+     |----------------------------------------------------------------------
+     */
+
+    public function test_the_cart_can_be_restored_from_the_checkout_snapshot(): void
+    {
+        Product::factory()->create(['slug' => 'bench', 'price' => 120.00]);
+
+        $this->withSession([
+            'cart' => [],
+            'checkout_cart_snapshot' => ['bench' => ['quantity' => 3]],
+        ])
+            ->post(route('cart.restore'))
+            ->assertRedirect(route('products.cart'))
+            ->assertSessionHas('success')
+            ->assertSessionHas('cart', ['bench' => ['quantity' => 3]]);
+    }
+
+    public function test_restoring_without_a_snapshot_leaves_the_cart_unchanged(): void
+    {
+        Product::factory()->create(['slug' => 'bench', 'price' => 120.00]);
+
+        $this->withSession(['cart' => ['bench' => ['quantity' => 1]]])
+            ->post(route('cart.restore'))
+            ->assertRedirect(route('products.cart'))
+            ->assertSessionHas('error')
+            ->assertSessionHas('cart', ['bench' => ['quantity' => 1]]);
     }
 
     public function test_the_return_page_will_not_render_a_success_page_for_a_terminal_rejection(): void

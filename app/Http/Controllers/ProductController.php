@@ -6,6 +6,7 @@ use App\Http\Requests\CheckoutRequest;
 use App\Models\Order;
 use App\Models\Product;
 use App\Services\CheckoutService;
+use App\Services\PesepayClient;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -26,7 +27,7 @@ class ProductController extends Controller
     public function index(Request $request)
     {
         $search = trim($request->string('q')->toString());
-        $sort = $request->string('sort')->toString();
+        $sort = $this->effectiveSort($request->string('sort')->toString());
 
         // Count in the database rather than loading every product to group it
         // in PHP; only one representative image per category is needed for the
@@ -38,26 +39,30 @@ class ProductController extends Controller
             ->orderBy('category')
             ->pluck('aggregate', 'category');
 
-        $products = null;
-        if ($search !== '' || $sort !== '') {
-            $query = Product::query();
+        /*
+         * The sort is always applied, including 'latest'. The storefront
+         * dropdown omits the parameter when "Newest" is chosen, so an absent
+         * sort means 'latest' here. Skipping the query when no sort was
+         * sent made the dropdown look dead: choosing "Newest" dropped the
+         * customer out of the product grid with no ordering applied.
+         */
+        $query = Product::query();
 
-            if ($search !== '') {
-                $like = '%'.$search.'%';
-                $query->where(function ($sub) use ($like) {
-                    $sub->where('name', 'like', $like)
-                        ->orWhere('description', 'like', $like)
-                        ->orWhere('category', 'like', $like);
-                });
-            }
-
-            $this->applySort($query, $sort);
-
-            $products = $query
-                ->paginate(24)
-                ->withQueryString()
-                ->through(fn (Product $product) => $this->productSummary($product));
+        if ($search !== '') {
+            $like = '%'.$search.'%';
+            $query->where(function ($sub) use ($like) {
+                $sub->where('name', 'like', $like)
+                    ->orWhere('description', 'like', $like)
+                    ->orWhere('category', 'like', $like);
+            });
         }
+
+        $this->applySort($query, $sort);
+
+        $products = $query
+            ->paginate(24)
+            ->withQueryString()
+            ->through(fn (Product $product) => $this->productSummary($product));
 
         return Inertia::render('Products/Index', [
             'categories' => $categories,
@@ -65,7 +70,7 @@ class ProductController extends Controller
             'products' => $products,
             'filters' => [
                 'q' => $search,
-                'sort' => in_array($sort, ['latest', 'price_asc', 'price_desc', 'name'], true) ? $sort : 'latest',
+                'sort' => $sort,
             ],
         ]);
     }
@@ -73,7 +78,7 @@ class ProductController extends Controller
     public function category(Request $request, string $category)
     {
         $search = trim($request->string('q')->toString());
-        $sort = $request->string('sort')->toString();
+        $sort = $this->effectiveSort($request->string('sort')->toString());
 
         $query = Product::query()->where('category', $category);
 
@@ -101,7 +106,7 @@ class ProductController extends Controller
             'category' => $category,
             'filters' => [
                 'q' => $search,
-                'sort' => in_array($sort, ['latest', 'price_asc', 'price_desc', 'name'], true) ? $sort : 'latest',
+                'sort' => $sort,
             ],
         ]);
     }
@@ -216,6 +221,7 @@ class ProductController extends Controller
                 'line_total' => $line['line_total'],
             ])->values()->all(),
             'total' => $this->cartTotal($items),
+            'currency' => PesepayClient::currency(),
         ]);
     }
 
@@ -272,11 +278,51 @@ class ProductController extends Controller
     }
 
     /**
+     * Put the basket snapshotted at checkout back into the session cart.
+     *
+     * Reached from the pending/failed page after an abandoned or rejected
+     * payment, so the customer is never left with an empty cart through no
+     * fault of their own. POST only, like the other cart mutations, so it
+     * sits behind CSRF protection. Quantities are re-bounded here because
+     * the session payload is client-visible state.
+     */
+    public function restoreCart(Request $request): RedirectResponse
+    {
+        $snapshot = $request->session()->get('checkout_cart_snapshot');
+
+        if (! is_array($snapshot) || $snapshot === []) {
+            return redirect()->route('products.cart')
+                ->with('error', 'There is no saved basket to restore. Your cart is unchanged.');
+        }
+
+        $cart = $this->cartFromSession();
+
+        foreach ($snapshot as $slug => $line) {
+            if (! is_string($slug) || $slug === '' || ! is_array($line)) {
+                continue;
+            }
+
+            $quantity = (int) ($line['quantity'] ?? 0);
+
+            if ($quantity < 1) {
+                continue;
+            }
+
+            $cart[$slug] = ['quantity' => min($quantity, CheckoutService::MAX_QUANTITY_PER_LINE)];
+        }
+
+        $request->session()->put('cart', $cart);
+
+        return redirect()->route('products.cart')
+            ->with('success', 'Your basket has been restored. Review it and check out again when you are ready.');
+    }
+
+    /**
      * Create the order and hand off to the gateway.
      *
      * POST only: this mutates state, spends a gateway reference number, and
-     * clears the cart. As a GET it fired on link prefetch, and a double visit
-     * produced two live payments against one basket.
+     * snapshots the cart. As a GET it fired on link prefetch, and a double
+     * visit produced two live payments against one basket.
      */
     public function checkout(CheckoutRequest $request): RedirectResponse
     {
@@ -318,7 +364,15 @@ class ProductController extends Controller
         }
 
         $request->session()->put('checkout_order_ulid', $order->ulid);
-        $request->session()->forget('cart');
+
+        /*
+         * Snapshot the basket instead of clearing it. The customer has not
+         * paid yet: a rejected or abandoned payment must leave the cart
+         * intact so it can be retried or restored (cart.restore) instead of
+         * being destroyed at the gateway handoff. The real cart is cleared
+         * only in checkoutSuccess() once the order verifies as paid.
+         */
+        $request->session()->put('checkout_cart_snapshot', $cart);
 
         return redirect()->away($redirectUrl);
     }
@@ -344,7 +398,7 @@ class ProductController extends Controller
 
         if (! is_string($ulid) || $ulid === '') {
             return redirect()->route('products.cart')
-                ->with('error', 'We could not find a recent order for this session.');
+                ->with('error', 'We could not find a recent order for this session. You can look up any order on the order status page (/orders/status) with its reference number and checkout email.');
         }
 
         $order = Order::where('ulid', $ulid)->first();
@@ -353,7 +407,7 @@ class ProductController extends Controller
             $request->session()->forget('checkout_order_ulid');
 
             return redirect()->route('products.cart')
-                ->with('error', 'We could not find a recent order for this session.');
+                ->with('error', 'We could not find a recent order for this session. You can look up any order on the order status page (/orders/status) with its reference number and checkout email.');
         }
 
         try {
@@ -369,6 +423,12 @@ class ProductController extends Controller
 
         if ($paid) {
             $request->session()->forget('checkout_order_ulid');
+
+            // Payment verified against the gateway: only now is the basket
+            // actually consumed. Until this point the cart (and its snapshot)
+            // stay intact so a rejected or abandoned payment can be retried.
+            $request->session()->forget('cart');
+            $request->session()->forget('checkout_cart_snapshot');
         }
 
         if (! $paid && $order->isPending()) {
@@ -470,6 +530,16 @@ class ProductController extends Controller
         ]));
 
         return (new MarkdownConverter($environment))->convert($source)->getContent();
+    }
+
+    /**
+     * The sort the customer asked for, normalized to a value applySort()
+     * understands. Anything missing or unknown means 'latest', so the
+     * storefront dropdown always has a real ordering behind it.
+     */
+    private function effectiveSort(string $sort): string
+    {
+        return in_array($sort, ['latest', 'price_asc', 'price_desc', 'name'], true) ? $sort : 'latest';
     }
 
     private function applySort($query, string $sort): void
