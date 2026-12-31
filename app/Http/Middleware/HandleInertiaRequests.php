@@ -24,6 +24,15 @@ class HandleInertiaRequests extends Middleware
             'cartCount' => collect($request->session()->get('cart', []))
                 ->sum(fn ($line) => is_array($line) ? (int) ($line['quantity'] ?? 0) : 0),
 
+            /*
+             * Shared so pages such as the cart can prefill the checkout email
+             * for a signed-in customer. only() keeps the payload to what the
+             * frontend actually reads.
+             */
+            'auth' => [
+                'user' => fn () => $request->user()?->only('id', 'name', 'email'),
+            ],
+
             'departments' => config('departments', []),
 
             'flash' => [

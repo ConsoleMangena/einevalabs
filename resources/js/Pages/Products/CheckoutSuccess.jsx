@@ -3,8 +3,11 @@ import App from '@/Layouts/App';
 import PageBanner from '@/components/PageBanner';
 import { Button } from '@/components/ui/button';
 import { CheckCircle2, ArrowLeft } from 'lucide-react';
+import { formatMoney } from '@/lib/format';
 
 export default function CheckoutSuccess({ order, total }) {
+  const currency = order.currency || 'USD';
+
   return (
     <App
       hero={
@@ -33,7 +36,7 @@ export default function CheckoutSuccess({ order, total }) {
 
           <div style={{ display: 'inline-block', padding: '1rem 2rem', background: 'rgba(127,127,127,0.06)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--color-border)', margin: '0 auto 2rem' }}>
             <span style={{ fontSize: '0.9rem', color: 'var(--color-text-dim)', textTransform: 'uppercase', letterSpacing: 1, display: 'block', marginBottom: '0.25rem' }}>Total paid</span>
-            <span style={{ fontSize: '1.75rem', fontFamily: 'var(--font-mono)' }}>{order.currency} {order.formatted_total ?? Number(total).toFixed(2)}</span>
+            <span style={{ fontSize: '1.75rem', fontFamily: 'var(--font-mono)' }}>{formatMoney(order.total ?? total, currency)}</span>
           </div>
 
           <dl style={{ maxWidth: 420, margin: '0 auto 2rem', textAlign: 'left', display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '0.5rem 1rem', fontSize: '0.9rem' }}>
@@ -51,7 +54,7 @@ export default function CheckoutSuccess({ order, total }) {
             <dd style={{ margin: 0 }}>
               {(order.items || []).map((item, i) => (
                 <div key={i}>
-                  {item.quantity ?? 0} &times; {item.name ?? 'Item'}: {order.currency} {Number(item.line_total ?? 0).toFixed(2)}
+                  {item.quantity ?? 0} &times; {item.name ?? 'Item'}: {formatMoney(item.line_total ?? 0, currency)}
                 </div>
               ))}
             </dd>

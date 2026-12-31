@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import App from '@/Layouts/App';
 import PageBanner from '@/components/PageBanner';
@@ -7,16 +7,50 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card } from '@/components/ui/card';
 import { Trash2, ShoppingCart, Minus, Plus, ShieldCheck, Truck } from 'lucide-react';
+import { formatMoney } from '@/lib/format';
 
-export default function Cart({ items, total }) {
+export default function Cart({ items, total, currency = 'USD' }) {
   const { auth } = usePage().props;
   const checkout = useForm({ customer_email: auth?.user?.email || '' });
   const remove = useForm({});
   const [busySlug, setBusySlug] = useState(null);
   const [clearing, setClearing] = useState(false);
 
-  const removeItem = (slug) => {
-    remove.post(`/cart/remove/${slug}`, { preserveScroll: true });
+  /*
+   * Focus management for removals: the remove button that had focus unmounts
+   * together with its line item, which would drop keyboard focus to <body>.
+   * Remember the removed line's position and, once the new items have
+   * rendered, move focus to the next line's remove button - or to the
+   * empty-cart heading when no line is left.
+   */
+  const pendingFocusIndex = useRef(null);
+
+  useEffect(() => {
+    if (pendingFocusIndex.current === null) {
+      return;
+    }
+
+    const index = pendingFocusIndex.current;
+    pendingFocusIndex.current = null;
+
+    const buttons = document.querySelectorAll('[data-cart-remove]');
+
+    if (buttons.length === 0) {
+      document.getElementById('cart-empty-heading')?.focus();
+      return;
+    }
+
+    buttons[Math.min(index, buttons.length - 1)]?.focus();
+  }, [items]);
+
+  const removeItem = (slug, index) => {
+    pendingFocusIndex.current = index;
+    remove.post(`/cart/remove/${slug}`, {
+      preserveScroll: true,
+      onError: () => {
+        pendingFocusIndex.current = null;
+      },
+    });
   };
 
   const updateQuantity = (slug, quantity) => {
@@ -48,8 +82,6 @@ export default function Cart({ items, total }) {
     checkout.post('/checkout');
   };
 
-  const money = (n) => `$${Number(n).toFixed(2)}`;
-
   return (
     <App
       hero={
@@ -72,7 +104,7 @@ export default function Cart({ items, total }) {
         {items.length === 0 ? (
           <Card className="cart-empty">
             <ShoppingCart size={52} strokeWidth={1.5} style={{ display: 'block', margin: '0 auto 1rem' }} aria-hidden="true" />
-            <p className="cart-empty-title">Your cart is empty</p>
+            <p id="cart-empty-heading" tabIndex={-1} className="cart-empty-title">Your cart is empty</p>
             <p className="cart-empty-text">Nothing in it yet. Browse the marketplace and add a product to start a checkout.</p>
             <Button asChild className="mt-4">
               <Link href="/store">Browse the marketplace</Link>
@@ -81,7 +113,7 @@ export default function Cart({ items, total }) {
         ) : (
           <>
             <div>
-              {items.map(({ product, quantity, line_total }) => {
+              {items.map(({ product, quantity, line_total }, index) => {
                 const isBusy = busySlug === product.slug;
                 return (
                   <div className="cart-item" key={product.slug}>
@@ -94,16 +126,17 @@ export default function Cart({ items, total }) {
                       height="120"
                     />
                     <div className="cart-item-details">
-                      <h3>
+                      <h2 className="[font-family:var(--font-heading)] text-base mb-1">
                         <Link href={`/store/${product.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>{product.name}</Link>
-                      </h3>
+                      </h2>
                       <p>{product.category}</p>
                       <p style={{ marginTop: '0.5rem', fontFamily: 'var(--font-mono)', fontSize: '0.9rem' }}>
-                        ${product.formatted_price} each
+                        {formatMoney(product.price, currency)} each
                       </p>
 
                       <div
                         className="inline-flex items-center gap-2"
+                        role="group"
                         style={{
                           marginTop: '0.75rem',
                           border: 'var(--hairline)',
@@ -116,22 +149,19 @@ export default function Cart({ items, total }) {
                         <button
                           type="button"
                           onClick={() => updateQuantity(product.slug, quantity - 1)}
-                          disabled={isBusy}
+                          disabled={isBusy || quantity <= 1}
                           aria-label={`Decrease quantity of ${product.name}`}
+                          className="grid h-11 w-11 place-items-center cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
                           style={{
-                            width: 28,
-                            height: 28,
-                            display: 'grid',
-                            placeItems: 'center',
                             background: 'transparent',
                             border: 'none',
                             color: 'var(--color-text)',
-                            cursor: 'pointer',
                           }}
                         >
                           <Minus size={14} aria-hidden="true" />
                         </button>
                         <span
+                          aria-live="polite"
                           style={{
                             minWidth: 28,
                             textAlign: 'center',
@@ -147,15 +177,11 @@ export default function Cart({ items, total }) {
                           onClick={() => updateQuantity(product.slug, quantity + 1)}
                           disabled={isBusy}
                           aria-label={`Increase quantity of ${product.name}`}
+                          className="grid h-11 w-11 place-items-center cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
                           style={{
-                            width: 28,
-                            height: 28,
-                            display: 'grid',
-                            placeItems: 'center',
                             background: 'transparent',
                             border: 'none',
                             color: 'var(--color-text)',
-                            cursor: 'pointer',
                           }}
                         >
                           <Plus size={14} aria-hidden="true" />
@@ -163,10 +189,11 @@ export default function Cart({ items, total }) {
                       </div>
                     </div>
                     <div className="cart-item__actions" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '1rem' }}>
-                      <span className="cart-item-price">{money(line_total)}</span>
+                      <span className="cart-item-price">{formatMoney(line_total, currency)}</span>
                       <button
                         type="button"
-                        onClick={() => removeItem(product.slug)}
+                        data-cart-remove
+                        onClick={() => removeItem(product.slug, index)}
                         disabled={remove.processing || isBusy}
                         style={{ background: 'none', border: 'none', color: 'var(--color-red)', cursor: 'pointer', display: 'flex', alignItems: 'center', fontSize: '0.85rem' }}
                         aria-label={`Remove ${product.name} from cart`}
@@ -202,8 +229,8 @@ export default function Cart({ items, total }) {
             <div className="cart-summary">
               <h2>Order Summary</h2>
               <p style={{ fontFamily: 'var(--font-mono)' }}>Items: {items.reduce((s, l) => s + l.quantity, 0)}</p>
-              <p style={{ fontFamily: 'var(--font-mono)' }}>Subtotal: {money(total)}</p>
-              <p className="cart-summary-total">Total: {money(total)}</p>
+              <p style={{ fontFamily: 'var(--font-mono)' }}>Subtotal: {formatMoney(total, currency)}</p>
+              <p className="cart-summary-total">Total: {formatMoney(total, currency)}</p>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '1.5rem' }}>
                 {/* Checkout creates a real order and spends a gateway reference
@@ -219,11 +246,17 @@ export default function Cart({ items, total }) {
                       onChange={(e) => checkout.setData('customer_email', e.target.value)}
                       placeholder="you@example.com"
                       required
+                      aria-invalid={checkout.errors.customer_email ? true : undefined}
+                      aria-describedby={checkout.errors.customer_email ? 'customer_email-error' : undefined}
                     />
-                    {checkout.errors.customer_email && <p className="text-sm" style={{ color: 'var(--color-red-bright)' }}>{checkout.errors.customer_email}</p>}
+                    {checkout.errors.customer_email && (
+                      <p id="customer_email-error" role="alert" className="text-sm" style={{ color: 'var(--color-red-bright)' }}>
+                        {checkout.errors.customer_email}
+                      </p>
+                    )}
                   </div>
                   <Button type="submit" className="w-full" disabled={checkout.processing}>
-                    Proceed to Checkout
+                    {checkout.processing ? 'Redirecting to payment…' : 'Proceed to Checkout'}
                   </Button>
                 </form>
                 <Button asChild variant="outline" className="w-full">
@@ -246,7 +279,7 @@ export default function Cart({ items, total }) {
                     <ShieldCheck size={15} aria-hidden="true" style={{ color: 'var(--color-red-bright)', flexShrink: 0 }} />
                     <span>Secure checkout powered by <strong>Pesepay</strong></span>
                   </div>
-                  <div className="flex flex-wrap gap-1.5" aria-label="Accepted payment methods">
+                  <div className="flex flex-wrap gap-1.5" role="group" aria-label="Accepted payment methods">
                     {['EcoCash', 'Visa', 'Mastercard', 'InnBucks'].map((method) => (
                       <span
                         key={method}

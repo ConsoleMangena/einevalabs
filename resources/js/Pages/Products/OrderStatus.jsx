@@ -5,12 +5,19 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card } from '@/components/ui/card';
+import { formatMoney } from '@/lib/format';
 
+/*
+ * Status badge colors as Tailwind class pairs, not inline hex: the site
+ * defaults to the dark theme, and the previous hardcoded light-theme colors
+ * measured 1.7-3.4:1 contrast against it. Each pair below reaches >= 4.5:1
+ * in BOTH themes (light bg/text and dark bg/text variants).
+ */
 const STATUS_META = {
-  paid: { label: 'Paid', color: '#166534', bg: 'rgba(22, 101, 52, 0.1)', note: 'Payment confirmed. We will reach out regarding dispatch or pickup in Zimbabwe.' },
-  pending: { label: 'Pending Confirmation', color: '#b45309', bg: 'rgba(180, 83, 9, 0.1)', note: 'Awaiting payment confirmation from Pesepay.' },
-  failed: { label: 'Failed / Abandoned', color: '#b91c1c', bg: 'rgba(185, 28, 28, 0.1)', note: 'This order was not completed. Please start a new checkout or contact support.' },
-  refunded: { label: 'Refunded', color: '#374151', bg: 'rgba(55, 65, 81, 0.1)', note: 'This order has been refunded.' },
+  paid: { label: 'Paid', badgeClass: 'bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300', note: 'Payment confirmed. We will reach out regarding dispatch or pickup in Zimbabwe.' },
+  pending: { label: 'Pending Confirmation', badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300', note: 'Awaiting payment confirmation from Pesepay.' },
+  failed: { label: 'Failed / Abandoned', badgeClass: 'bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300', note: 'This order was not completed. Please start a new checkout or contact support.' },
+  refunded: { label: 'Refunded', badgeClass: 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300', note: 'This order has been refunded.' },
 };
 
 export default function OrderStatus({ order = null, lookup = { reference: '', email: '' }, notFound = false }) {
@@ -25,6 +32,7 @@ export default function OrderStatus({ order = null, lookup = { reference: '', em
   };
 
   const meta = order ? (STATUS_META[order.status] || STATUS_META.pending) : null;
+  const currency = order?.currency || 'USD';
 
   return (
     <App
@@ -58,9 +66,11 @@ export default function OrderStatus({ order = null, lookup = { reference: '', em
                 placeholder="e.g. 01J... or gateway reference"
                 required
                 className="mt-1"
+                aria-invalid={form.errors.reference ? true : undefined}
+                aria-describedby={form.errors.reference ? 'order-reference-error' : undefined}
               />
               {form.errors.reference && (
-                <p className="mt-1 text-sm" style={{ color: 'var(--color-red-bright)' }}>{form.errors.reference}</p>
+                <p id="order-reference-error" role="alert" className="mt-1 text-sm" style={{ color: 'var(--color-red-bright)' }}>{form.errors.reference}</p>
               )}
             </div>
 
@@ -74,9 +84,11 @@ export default function OrderStatus({ order = null, lookup = { reference: '', em
                 placeholder="you@example.com"
                 required
                 className="mt-1"
+                aria-invalid={form.errors.email ? true : undefined}
+                aria-describedby={form.errors.email ? 'order-email-error' : undefined}
               />
               {form.errors.email && (
-                <p className="mt-1 text-sm" style={{ color: 'var(--color-red-bright)' }}>{form.errors.email}</p>
+                <p id="order-email-error" role="alert" className="mt-1 text-sm" style={{ color: 'var(--color-red-bright)' }}>{form.errors.email}</p>
               )}
             </div>
 
@@ -107,13 +119,12 @@ export default function OrderStatus({ order = null, lookup = { reference: '', em
                 </p>
               </div>
               <span
+                className={meta.badgeClass}
                 style={{
                   fontSize: '0.8rem',
                   fontWeight: 600,
                   padding: '0.25rem 0.65rem',
                   borderRadius: 'var(--radius-sm)',
-                  color: meta.color,
-                  background: meta.bg,
                 }}
               >
                 {meta.label}
@@ -128,12 +139,12 @@ export default function OrderStatus({ order = null, lookup = { reference: '', em
               {(order.items || []).map((line, i) => (
                 <div key={`${line.slug || i}`} className="flex justify-between py-1.5">
                   <span>{line.name || 'Item'} &times; {line.quantity || 1}</span>
-                  <span style={{ fontFamily: 'var(--font-mono)' }}>${Number(line.line_total || 0).toFixed(2)}</span>
+                  <span style={{ fontFamily: 'var(--font-mono)' }}>{formatMoney(line.line_total ?? 0, currency)}</span>
                 </div>
               ))}
               <div className="flex justify-between pt-3 mt-2" style={{ borderTop: 'var(--hairline)', fontWeight: 700 }}>
-                <span>Total ({order.currency})</span>
-                <span style={{ fontFamily: 'var(--font-mono)' }}>${order.formatted_total}</span>
+                <span>Total</span>
+                <span style={{ fontFamily: 'var(--font-mono)' }}>{formatMoney(order.total ?? 0, currency)}</span>
               </div>
             </div>
           </Card>
