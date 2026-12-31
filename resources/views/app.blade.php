@@ -14,7 +14,11 @@
     (function () {
       try {
         var saved = localStorage.getItem('eineva-theme');
-        var theme = saved === 'light' ? 'light' : 'dark';
+        /* Tri-state contract with resources/js/lib/theme.js: a saved 'light'
+           or 'dark' wins; anything else ('system' or unset) follows the OS. */
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
         document.documentElement.dataset.theme = theme;
         document.documentElement.classList.toggle('dark', theme === 'dark');
         document.documentElement.style.colorScheme = theme;
@@ -28,20 +32,13 @@
     })();
   </script>
   <meta name="csrf-token" content="{{ csrf_token() }}">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="{{ $seo['canonical'] }}">
-  <meta property="og:title" content="{{ $seo['title'] }}">
-  <meta property="og:description" content="{{ $seo['description'] }}">
-  <meta property="og:image" content="{{ asset('assets/images/og-share.png') }}">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="EINEVA Labs: Secure Systems. Spatial Intelligence.">
+  @foreach ($seo['og'] as $key => $content)
+  <meta property="og:{{ str_replace('_', ':', $key) }}" content="{{ $content }}">
+  @endforeach
   <meta property="og:locale" content="en_ZW">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="EINEVA Labs | Technology &amp; Geospatial Company">
-  <meta name="twitter:description" content="Eineva Labs is a technology and geospatial company providing software engineering, cybersecurity, GIS configuration, remote sensing, and tracking systems that give organizations secure, real-time visibility over their operations and assets.">
-  <meta name="twitter:image" content="{{ asset('assets/images/og-share.png') }}">
+  @foreach ($seo['twitter'] as $key => $content)
+  <meta name="twitter:{{ $key }}" content="{{ $content }}">
+  @endforeach
   <link rel="manifest" href="{{ asset('manifest.json') }}">
   <link rel="alternate" type="application/rss+xml" title="EINEVA Labs — Field Notes &amp; Blog" href="{{ route('posts.feed') }}">
   <link rel="stylesheet" href="{{ asset('assets/vendor/bootstrap.min.css') }}">

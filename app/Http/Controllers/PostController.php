@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use Illuminate\Database\Eloquent\Builder;
 use Inertia\Inertia;
 use Illuminate\Support\Str;
 use League\CommonMark\Environment\Environment;
@@ -13,6 +14,14 @@ use League\CommonMark\MarkdownConverter;
 
 class PostController extends Controller
 {
+    /*
+     * One human date format everywhere a post date is shown ("Jan 5, 2025"):
+     * 'j' drops the leading zero 'd' would add, and the short month keeps
+     * cards compact. Previously index/related used 'M d, Y' while show used
+     * 'F d, Y', so the same date rendered three different ways.
+     */
+    private const PUBLISHED_DATE_FORMAT = 'M j, Y';
+
     private MarkdownConverter $markdown;
 
     public function __construct()
@@ -50,17 +59,22 @@ class PostController extends Controller
             ->published()
             ->latest('published_at')
             ->paginate(10)
-            ->withQueryString()
-            ->through(fn (Post $post) => [
-                'id' => $post->id,
-                'title' => $post->title,
-                'slug' => $post->slug,
-                'excerpt' => $post->excerpt ?? Str::limit(strip_tags($post->content), 140),
-                'image_url' => $post->image_url,
-                'published_at' => $post->published_at?->toIso8601String(),
-                'published_at_human' => $post->published_at?->format('M d, Y'),
-                'reading_time' => $this->readingTime((string) $post->content),
-            ]);
+            ->withQueryString();
+
+        // An out-of-range page (?page=999) is a 404, not the "No posts
+        // published yet" empty state. Page 1 of an empty blog still renders.
+        abort_if($posts->currentPage() > $posts->lastPage() && $posts->lastPage() > 0, 404);
+
+        $posts->through(fn (Post $post) => [
+            'id' => $post->id,
+            'title' => $post->title,
+            'slug' => $post->slug,
+            'excerpt' => $post->excerpt ?? Str::limit(strip_tags($post->content), 140),
+            'image_url' => $post->image_url,
+            'published_at' => $post->published_at?->toIso8601String(),
+            'published_at_human' => $post->published_at?->format(self::PUBLISHED_DATE_FORMAT),
+            'reading_time' => $this->readingTime((string) $post->content),
+        ]);
 
         return Inertia::render('Posts/Index', ['posts' => $posts]);
     }
@@ -90,10 +104,40 @@ class PostController extends Controller
                 'excerpt' => $related->excerpt ?? Str::limit(strip_tags((string) $related->content), 120),
                 'image_url' => $related->image_url,
                 'published_at' => $related->published_at?->toIso8601String(),
-                'published_at_human' => $related->published_at?->format('M d, Y'),
+                'published_at_human' => $related->published_at?->format(self::PUBLISHED_DATE_FORMAT),
                 'reading_time' => $this->readingTime((string) $related->content),
             ])
             ->all();
+
+        /*
+         * Adjacent published posts in published_at order (id breaks exact
+         * timestamp ties): previousPost is the next OLDER post, nextPost the
+         * next NEWER one. Each is null when no such neighbour exists, and
+         * drafts/scheduled posts are excluded by the published() scope.
+         */
+        $previousPost = Post::query()
+            ->published()
+            ->where(function (Builder $query) use ($post) {
+                $query->where('published_at', '<', $post->published_at)
+                    ->orWhere(function (Builder $tie) use ($post) {
+                        $tie->where('published_at', $post->published_at)->where('id', '<', $post->id);
+                    });
+            })
+            ->orderBy('published_at', 'desc')
+            ->orderBy('id', 'desc')
+            ->first();
+
+        $nextPost = Post::query()
+            ->published()
+            ->where(function (Builder $query) use ($post) {
+                $query->where('published_at', '>', $post->published_at)
+                    ->orWhere(function (Builder $tie) use ($post) {
+                        $tie->where('published_at', $post->published_at)->where('id', '>', $post->id);
+                    });
+            })
+            ->orderBy('published_at', 'asc')
+            ->orderBy('id', 'asc')
+            ->first();
 
         return Inertia::render('Posts/Show', [
             'post' => [
@@ -102,11 +146,19 @@ class PostController extends Controller
                 'excerpt' => $post->excerpt,
                 'image_url' => $post->image_url,
                 'published_at' => $post->published_at?->toIso8601String(),
-                'published_at_human' => $post->published_at?->format('F d, Y'),
+                'published_at_human' => $post->published_at?->format(self::PUBLISHED_DATE_FORMAT),
                 'reading_time' => $this->readingTime($source),
                 'content_html' => $contentHtml,
             ],
             'relatedPosts' => $relatedPosts,
+            'previousPost' => $previousPost === null ? null : [
+                'title' => $previousPost->title,
+                'slug' => $previousPost->slug,
+            ],
+            'nextPost' => $nextPost === null ? null : [
+                'title' => $nextPost->title,
+                'slug' => $nextPost->slug,
+            ],
         ]);
     }
 

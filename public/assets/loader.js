@@ -63,13 +63,12 @@
     });
   }
 
-  function bindFormSubmit() {
-    document.addEventListener('submit', function () { show(); });
-  }
-
   function onReady() {
     bindLinkClicks();
-    bindFormSubmit();
+    /* Safety net: every site form submits via an Inertia XHR visit, so no
+       load event follows and a loader shown mid-visit would otherwise stay
+       up forever. Dismiss it when the visit finishes. */
+    document.addEventListener('inertia:finish', hide);
   }
 
   if (document.readyState === 'complete') {
@@ -96,62 +95,6 @@
   window.bizLoader = { show: show, hide: hide };
 })();
 
-/* ===== Topbar: scroll state + mobile menu ===== */
-(function () {
-  'use strict';
-
-  function initTopbar() {
-    var bar = document.querySelector('.topbar');
-    if (!bar) return;
-    var toggle = bar.querySelector('.topbar__toggle');
-    var menu = bar.querySelector('.topbar__menu');
-
-    function onScroll() {
-      if (window.scrollY > 8) { bar.classList.add('is-scrolled'); }
-      else { bar.classList.remove('is-scrolled'); }
-    }
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-
-    if (!toggle || !menu) return;
-
-    /* Bootstrap's .collapse pairs with .show for visibility.
-       No Bootstrap JS is loaded; this drives the class directly. */
-    function setOpen(open) {
-      if (open) { menu.classList.add('show'); }
-      else { menu.classList.remove('show'); }
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    }
-
-    toggle.addEventListener('click', function () {
-      setOpen(!menu.classList.contains('show'));
-    });
-
-    menu.addEventListener('click', function (e) {
-      var el = e.target;
-      while (el && el !== menu) {
-        if (el.tagName === 'A') { setOpen(false); return; }
-        el = el.parentElement;
-      }
-    });
-
-    document.addEventListener('click', function (e) {
-      if (!bar.contains(e.target)) setOpen(false);
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') setOpen(false);
-    });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initTopbar);
-  } else {
-    initTopbar();
-  }
-})();
-
-
 /* ===== Scroll reveal =====
    The `.rv` class is only ever added from here, so with JavaScript disabled
    every element stays visible. Siblings cascade via a --rv-d delay, and
@@ -160,17 +103,17 @@
 (function () {
   'use strict';
 
+  /* Selectors that no longer match anything in the React shell ('.about-hero',
+     '.contact-hero', '.page-title', '.divider', '.timeline-item',
+     '.notify-band') were pruned; the rest are verified against resources/js. */
   var REVEAL = [
     '.hero-section > .row',
-    '.about-hero > .row',
-    '.contact-hero > .row',
     '.product-hero > .row',
-    '.page-title', '.logo',
-    '.divider', '.section-title',
-    '.stat-card', '.mv-card', '.timeline-item',
+    '.logo', '.section-title',
+    '.stat-card', '.mv-card',
     '.project-card', '.team-card',
     '.info-card', '.notice-card', '.hours-card', '.contact-form',
-    '.status-banner', '.category', '.notify-band', '.legal-section',
+    '.status-banner', '.category', '.legal-section',
     '.social', '.contact', '.error-code', '.error-actions'
   ].join(',');
 
