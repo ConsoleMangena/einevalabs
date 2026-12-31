@@ -4,8 +4,9 @@ import { Search, X } from 'lucide-react';
 import App from '@/Layouts/App';
 import PageBanner from '@/components/PageBanner';
 import Pagination from '@/components/Pagination';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { cn } from '@/lib/utils';
 
 export default function ProductsCategory({ products, category, filters = { q: '', sort: 'latest' } }) {
   const [query, setQuery] = useState(filters.q || '');
@@ -144,7 +145,17 @@ export default function ProductsCategory({ products, category, filters = { q: ''
                   <p className="product-price product-price--request">Price on request</p>
                 )}
                 <div className="product-footer">
-                  <Button variant="secondary" className="w-full">View Details</Button>
+                  {/* Styled span, not a nested <button>: the whole card is
+                      the single link and single tab stop, and a real button
+                      inside the link would be invalid HTML. buttonVariants +
+                      data-slot give the span the exact classes and CSS hooks
+                      the Button had. */}
+                  <span
+                    data-slot="button"
+                    className={cn(buttonVariants({ variant: 'secondary' }), 'w-full')}
+                  >
+                    View Details
+                  </span>
                 </div>
               </div>
             </Link>

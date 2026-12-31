@@ -10,10 +10,22 @@ export default function ProductShow({ product, relatedProducts = [] }) {
     .filter((url, i, all) => all.indexOf(url) === i);
   const [mainImage, setMainImage] = useState(gallery[0] || null);
   const cart = useForm({});
+  const [addedToCart, setAddedToCart] = useState(false);
 
   const addToCart = (e) => {
     e.preventDefault();
-    cart.post(`/store/${product.slug}/add-to-cart`, { preserveScroll: true });
+    cart.post(`/store/${product.slug}/add-to-cart`, {
+      preserveScroll: true,
+      // Keep this component instance (and the addedToCart flag) alive across
+      // the post/redirect round-trip.
+      preserveState: true,
+      // The server redirects back with a flash either way (also on failure,
+      // e.g. the per-line quantity cap), so only confirm when the success
+      // flash is actually present.
+      onSuccess: (page) => {
+        if (page.props.flash?.success) setAddedToCart(true);
+      },
+    });
   };
 
   const specs = Object.entries(product.specs || {});
@@ -103,7 +115,15 @@ export default function ProductShow({ product, relatedProducts = [] }) {
 
           <div className="detail-info">
             <span className="detail-category">{product.category}</span>
-            <h1>{product.name}</h1>
+            {/* h2, not h1: PageBanner already renders the page's single h1
+                with this same text. The inline styles mirror the
+                `.detail-info h1` rule in public/assets/styles.css (which
+                cannot target an h2) so the visual design is unchanged. */}
+            <h2
+              style={{ fontFamily: 'var(--font-heading)', fontSize: '2.5rem', marginBottom: '0.5rem' }}
+            >
+              {product.name}
+            </h2>
 
             {product.purchasable ? (
               <p className="detail-price">${product.formatted_price}</p>
@@ -134,9 +154,38 @@ export default function ProductShow({ product, relatedProducts = [] }) {
 
             <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
               {product.purchasable ? (
-                <form onSubmit={addToCart} style={{ display: 'inline' }}>
-                  <Button type="submit" disabled={cart.processing}>Add to Cart</Button>
-                </form>
+                <div>
+                  <form onSubmit={addToCart} style={{ display: 'inline' }}>
+                    <Button type="submit" disabled={cart.processing}>
+                      {cart.processing ? 'Adding…' : 'Add to Cart'}
+                    </Button>
+                  </form>
+                  {/* Persistent inline confirmation under the button: the
+                      sonner toast alone is easy to miss next to the WhatsApp
+                      floating button. The status paragraph stays mounted
+                      (empty until the first successful add) so screen readers
+                      announce the change. */}
+                  <p
+                    role="status"
+                    style={
+                      addedToCart
+                        ? { marginTop: '0.5rem', fontSize: '0.85rem', color: 'var(--color-text)' }
+                        : undefined
+                    }
+                  >
+                    {addedToCart && (
+                      <>
+                        Added to cart <span aria-hidden="true">✓</span>{' '}
+                        <Link
+                          href="/cart"
+                          style={{ color: 'var(--color-red-bright)', fontWeight: 600, textDecoration: 'underline' }}
+                        >
+                          View cart
+                        </Link>
+                      </>
+                    )}
+                  </p>
+                </div>
               ) : (
                 <p style={{ fontSize: '0.9rem', color: 'var(--color-text-dim)' }}>
                   This item is available on request.
