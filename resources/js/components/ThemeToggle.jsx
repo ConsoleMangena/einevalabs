@@ -1,9 +1,19 @@
-import { Moon, Sun } from 'lucide-react';
+import { Monitor, Moon, Sun } from 'lucide-react';
 import { useTheme } from '@/lib/theme';
 
+const ICONS = {
+  light: Sun,
+  dark: Moon,
+  system: Monitor,
+};
+
 export default function ThemeToggle({ className = '' }) {
-  const { isDark, toggleTheme } = useTheme();
-  const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+  const { theme, toggleTheme } = useTheme();
+  const Icon = ICONS[theme] ?? Monitor;
+  // Static-ish label that states the current state instead of a changing
+  // action label: no aria-pressed, so screen readers never announce a
+  // contradictory "pressed" state alongside it.
+  const label = `Theme: ${theme}. Activate to change.`;
 
   return (
     <button
@@ -12,13 +22,8 @@ export default function ThemeToggle({ className = '' }) {
       className={`el-theme-btn ${className}`.trim()}
       aria-label={label}
       title={label}
-      aria-pressed={isDark}
     >
-      {isDark ? (
-        <Sun size={17} strokeWidth={2} aria-hidden="true" />
-      ) : (
-        <Moon size={17} strokeWidth={2} aria-hidden="true" />
-      )}
+      <Icon size={17} strokeWidth={2} aria-hidden="true" />
     </button>
   );
 }

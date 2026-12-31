@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
@@ -102,4 +103,18 @@
    generated .container utility, which wins on source order otherwise. */
 .container {
   max-width: 1240px;
+}
+
+/* WhatsApp FAB vs. app-shell overlays. public/assets/styles.css gives the FAB
+   z-index:1000, which floats it above the topbar (z-45) and the sheet/dialog
+   overlays (z-50). app.css loads after styles.css, so this equal-specificity
+   rule wins; the FAB drops below the topbar and hides entirely while a sheet
+   or dialog is open (Radix portals the content to <body> with data-state). */
+.whatsapp-fab {
+  z-index: 40;
+}
+
+body:has([data-slot='sheet-content'][data-state='open']) .whatsapp-fab,
+body:has([data-slot='dialog-content'][data-state='open']) .whatsapp-fab {
+  display: none;
 }
