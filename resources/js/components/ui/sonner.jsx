@@ -8,7 +8,7 @@ function Toaster({ ...props }) {
     <SonnerToaster
       data-slot="toaster"
       theme={theme}
-      position="bottom-right"
+      position="bottom-left"
       className="toaster group"
       style={{
         '--normal-bg': 'var(--card)',
