@@ -4,6 +4,7 @@ import App from '@/Layouts/App';
 import PageBanner from '@/components/PageBanner';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { SITESURVEYOR_REPO_URL } from '@/data/businessPlan';
 
 const ARCHITECTURE = [
   {
@@ -66,7 +67,7 @@ export default function SiteSurveyor() {
             </p>
             <div className="hero-actions" style={{ marginTop: '1.5rem', marginBottom: 0 }}>
               <Button asChild variant="outline">
-                <a href="https://github.com/ConsoleMangena/sitesurveyor-framework" target="_blank" rel="noopener">
+                <a href={SITESURVEYOR_REPO_URL} target="_blank" rel="noopener">
                   View on GitHub
                 </a>
               </Button>
@@ -74,13 +75,13 @@ export default function SiteSurveyor() {
           </div>
           <div className="col-lg-5">
             <div className="product-hero-img">
-              <img src="/assets/images/logos/sitesurveyor.jpeg" alt="SiteSurveyor for Engineers" width="196" height="196" loading="eager" />
+              <img src="/assets/images/logos/sitesurveyor.jpeg" alt="SiteSurveyor Framework logo" width="196" height="196" loading="eager" />
             </div>
           </div>
         </div>
       </div>
 
-      <h2 className="section-title">Framework Architecture</h2>
+      <h2 className="m-h2" style={{ marginBottom: '1.5rem' }}>Framework Architecture</h2>
       <div className="row g-3" style={{ marginBottom: '3.5rem' }}>
         {ARCHITECTURE.map(({ icon: Icon, title, text }) => (
           <div className="col-md-6" key={title}>
@@ -98,7 +99,7 @@ export default function SiteSurveyor() {
           <div className="status-label">Open Source · MIT License</div>
           <p style={{ margin: 0 }}>
             Explore the repository on{' '}
-            <a href="https://github.com/ConsoleMangena/sitesurveyor-framework" target="_blank" rel="noopener">GitHub</a>{' '}
+            <a href={SITESURVEYOR_REPO_URL} target="_blank" rel="noopener">GitHub</a>{' '}
             or contact our team to discuss custom web GIS &amp; field mapping integrations.
           </p>
         </div>
