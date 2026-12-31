@@ -15,17 +15,9 @@ export default function PostsIndex({ posts }) {
         />
       }
     >
-      <Head
-        title="Field Notes & Blog"
-        description="Engineering notes across software, cybersecurity, GIS configuration, Sentinel-2 remote sensing, and fleet tracking from EINEVA Labs."
-      >
-        <link rel="canonical" href="https://eineva.co.zw/blog" />
-        <link rel="alternate" type="application/rss+xml" title="EINEVA Labs RSS Feed" href="https://eineva.co.zw/blog/feed.xml" />
-        <meta property="og:url" content="https://eineva.co.zw/blog" />
-        <meta property="og:title" content="Field Notes & Blog - EINEVA Labs" />
-        <meta property="og:description" content="Engineering notes across software, cybersecurity, GIS, remote sensing, and fleet telemetry from EINEVA Labs." />
-        <meta property="og:image" content="https://eineva.co.zw/assets/images/og/og-blog.png" />
-      </Head>
+      {/* Canonical, og/twitter and the RSS alternate link are all rendered
+          server-side now (app.blade.php); only the title stays here. */}
+      <Head title="Field Notes & Blog" />
 
       <div className="blog-container">
         <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '1.25rem' }}>
@@ -47,6 +39,8 @@ export default function PostsIndex({ posts }) {
         </div>
 
         <div className="posts-grid">
+          {/* With out-of-range ?page= now 404ing server-side, an empty data
+              array here means the blog genuinely has no published posts. */}
           {posts.data.length === 0 && (
             <div style={{ gridColumn: '1 / -1', textAlign: 'center', color: 'var(--color-text-dim)', padding: '4rem', border: '1px dashed var(--color-border)', borderRadius: 'var(--radius-md)' }}>
               <h3 style={{ color: 'var(--color-heading)' }}>No posts published yet.</h3>
@@ -56,7 +50,9 @@ export default function PostsIndex({ posts }) {
           {posts.data.map((post) => (
             <Link key={post.id} href={`/blog/${post.slug}`} className="post-card">
               {post.image_url ? (
-                <img src={post.image_url} alt={post.title} className="post-card-image" loading="lazy" />
+                /* alt="" on purpose: the adjacent <h2> already names the
+                   link, so a title alt would be announced twice. */
+                <img src={post.image_url} alt="" className="post-card-image" loading="lazy" />
               ) : (
                 <div className="post-card-image post-card-image--placeholder" aria-hidden="true">
                   <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
